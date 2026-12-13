@@ -200,6 +200,14 @@ body.theme-seoul .start-title .em{background:none}
 .vtable.solo td:last-child{text-align:center}
 .vtable.solo td{font-size:18px}
 @media (max-aspect-ratio:1/1){#arena.solo{grid-template-rows:minmax(0,1fr)}}
+
+.author{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;color:var(--muted);background:var(--btn2);border:1.5px solid var(--optB);border-radius:14px;padding:7px 14px}
+.author .a-name{color:var(--text)}
+.author .a-name b{color:var(--acc)}
+.author a{color:var(--acc);font-weight:800;text-decoration:none;border-bottom:1.5px dashed currentColor;-webkit-user-select:text;user-select:text}
+body.theme-pixar .author a{color:#0b6e6e}
+.author a:hover{filter:brightness(1.2)}
+.author.sm{margin-top:12px;font-size:13px;padding:5px 12px}
 </style></head><body class="theme-seoul">
 <div id="bg-layer"></div>
 <section id="start-screen" class="screen">
@@ -231,6 +239,7 @@ body.theme-seoul .start-title .em{background:none}
    <button class="btn ghost" id="btn-editor">✏️ Редактор вопросов</button>
    <button class="btn ghost" id="btn-rules">📜 Правила</button>
   </div>
+  <div class="author" id="author-start" data-gen></div>
  </div>
 </section>
 <section id="game-screen" class="screen hidden">
@@ -369,6 +378,17 @@ const DEFAULT_QUESTIONS=[
 'use strict';
 const A=window.EMBEDDED_ASSETS;
 const STORE='emc_mahjong_battle_v1';
+// ---------- АВТОР ----------
+const AUTHOR_NAME='Сагидуллина Надежда Юрьевна';
+const AUTHOR_WA_TEXT='+7 776 022 12 92';
+const AUTHOR_WA_URL='https://wa.me/77760221292';
+const AUTHOR_INSTAGRAM='https://www.instagram.com/skaibynadezhda/';
+const AUTHOR_INSTAGRAM_LABEL='@skaibynadezhda';
+function authorHtml(small){
+ return '<div class="author'+(small?' sm':'')+'"><span class="a-name">✍️ Автор: <b>'+AUTHOR_NAME+'</b></span>'+
+  '<span>💬 Заказать такую игру — WhatsApp: <a href="'+AUTHOR_WA_URL+'" target="_blank" rel="noopener">'+AUTHOR_WA_TEXT+'</a></span>'+
+  (AUTHOR_INSTAGRAM?'<span>📸 Instagram: <a href="'+AUTHOR_INSTAGRAM+'" target="_blank" rel="noopener">'+AUTHOR_INSTAGRAM_LABEL+'</a></span>':'')+'</div>';
+}
 const $=s=>document.querySelector(s);
 const SUBJ={};SUBJECTS.forEach(s=>SUBJ[s.id]=s);
 const TILE_SUBJ=[];SUBJECTS.forEach(s=>s.tiles.forEach(t=>TILE_SUBJ[t]=s.id));
@@ -583,7 +603,7 @@ function finish(W){
  const cell=(r,T)=>{const v=r[1](T),o=S.teams[1-T.i];let best=false;if(r[2]==='max')best=r[1](T)>r[1](o);if(r[2]==='min')best=r[1](T)<r[1](o);if(r[2]==='acc')best=acc(T)>acc(o);return '<td class="'+(best?'best':'')+'">'+v+(best?' ★':'')+'</td>';};
  $('#vcard').innerHTML='<div class="vtrophy">🏆</div><div class="vwin">Победа: «'+esc(S.teamNames[W.i])+'»!</div><div class="vsub">Все пары разобраны за '+fmt(t)+' · у соперников осталось пар: '+active(L).length/2+'</div><div class="orn" style="margin:6px 0 8px"></div>'+
  '<table class="vtable"><tr><td style="background:none"></td><th style="background:var(--t0)">'+(W.i===0?'🏆 ':'')+esc(S.teamNames[0])+'</th><th style="background:var(--t1)">'+(W.i===1?'🏆 ':'')+esc(S.teamNames[1])+'</th></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td>'+cell(r,S.teams[0])+cell(r,S.teams[1])+'</tr>').join('')+'</table>'+
- '<div class="vactions"><button class="btn big" id="v-again">🔁 Сыграть ещё раз</button><button class="btn ghost" id="v-menu">🏠 В меню</button></div>';
+ authorHtml(true)+'<div class="vactions"><button class="btn big" id="v-again">🔁 Сыграть ещё раз</button><button class="btn ghost" id="v-menu">🏠 В меню</button></div>';
  setTimeout(()=>{$('#victory').classList.remove('hidden');SoundFX.victory();confetti();$('#v-again').addEventListener('click',startBattle);$('#v-menu').addEventListener('click',toMenu);},700);
 }
 
@@ -596,7 +616,7 @@ function finishSolo(T,t){
  $('#vcard').innerHTML='<div class="vtrophy">🏆</div><div class="vwin">Отлично, «'+esc(T.name)+'»!</div><div class="vsub">Все '+MODES[S.mode].pairs+' пар разобраны за '+fmt(t)+'</div>'+
  (isNew?'<div class="rec">🏅 Новый рекорд!</div>'+(prev!==null?'<div class="vsub" style="margin-top:-4px">Прошлый рекорд: '+fmt(prev)+'</div>':''):'<div class="vsub">Личный рекорд: '+fmt(prev)+' — попробуйте побить его!</div>')+
  '<div class="orn" style="margin:6px 0 8px"></div><table class="vtable solo">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td class="'+(r[0].indexOf('рекорд')>0&&isNew?'best':'')+'">'+r[1]+'</td></tr>').join('')+'</table>'+
- '<div class="vactions"><button class="btn big" id="v-again">🔁 Сыграть ещё раз</button><button class="btn ghost" id="v-menu">🏠 В меню</button></div>';
+ authorHtml(true)+'<div class="vactions"><button class="btn big" id="v-again">🔁 Сыграть ещё раз</button><button class="btn ghost" id="v-menu">🏠 В меню</button></div>';
  setTimeout(()=>{$('#victory').classList.remove('hidden');SoundFX.victory();confetti();$('#v-again').addEventListener('click',startBattle);$('#v-menu').addEventListener('click',toMenu);},700);
 }
 function setPlay(p,silent){
@@ -694,7 +714,7 @@ function bind(){
  window.addEventListener('resize',()=>S.teams.forEach(layout));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal:not(.hidden):not(#victory)').forEach(m=>closeModal(m.id));});
 }
-loadState();renderThemeCards();edInit();
+loadState();$('#author-start').innerHTML=authorHtml(false).replace(/^<div class="author">|<\/div>$/g,'');renderThemeCards();edInit();
 $('#tn0').value=S.teamNames[0]||'Команда 1';$('#tn1').value=S.teamNames[1]||'Команда 2';
 document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.dataset.mode===S.mode));
 $('#pn').value=S.playerName;applyTheme(S.theme,true);bind();setPlay(S.play,true);
