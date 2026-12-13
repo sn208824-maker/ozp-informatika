@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>День 4. Элементы математической логики — Интерактивный тренажёр</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne base tokens adapted to Navy, Turquoise, Gold & White 3D Cartoon */
+      --background: #091326;
+      --surface-container-low: #0e1c36;
+      --surface-container: #132547;
+      --surface-container-high: #1a315c;
+      --surface-elevated: #203b6e;
+
+      /* Ink & White accents */
+      --on-surface: #f7f9fc;
+      --on-surface-variant: #b8c7e0;
+      --pure-white: #ffffff;
+
+      /* Borders & outlines */
+      --outline: #38588f;
+      --outline-variant: #223963;
+
+      /* Palette: Gold (Primary), Turquoise (Tertiary/Action), Navy (Ground) */
+      --primary: #f4c44e;
+      --primary-deep: #c9921c;
+      --primary-light: #ffe08a;
+      --on-primary: #091326;
+      --primary-container: #2c2618;
+      --on-primary-container: #ffe59e;
+
+      --secondary: #758eb8;
+      --tertiary: #2dd4bf;
+      --tertiary-deep: #0d9488;
+      --tertiary-light: #7ef2e3;
+      --on-tertiary: #061824;
+
+      --error: #ff6b7a;
+      --error-deep: #c82b3e;
+      --on-error: #ffffff;
+
+      /* Data & semantic */
+      --positive: #2dd4bf;
+      --positive-deep: #0f766e;
+      --warning: #f4c44e;
+      --focus: #2dd4bf;
+
+      --data-1: #f4c44e;
+      --data-2: #2dd4bf;
+      --data-3: #60a5fa;
+      --data-4: #ff7a8a;
+      --data-context: #47608c;
+
+      /* Fonts (Cyrillic-complete) */
+      --font-headline: 'Rubik', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Effects & 3D Cartoon tactile shadows */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --gold-border: 1.5px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      --turquoise-border: 1.5px solid color-mix(in srgb, var(--tertiary) 42%, transparent);
+
+      --panel-highlight: inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(4, 10, 22, 0.45);
+      --shadow-card: 0 14px 32px rgba(4, 9, 20, 0.48), 0 4px 10px rgba(4, 9, 20, 0.32);
+      --shadow-3d-gold: 0 5px 0 var(--primary-deep), 0 10px 20px rgba(4, 9, 20, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      --shadow-3d-turquoise: 0 5px 0 var(--tertiary-deep), 0 10px 20px rgba(4, 9, 20, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      --shadow-3d-navy: 0 4px 0 #060d1b, 0 8px 16px rgba(4, 9, 20, 0.35), inset 0 1.5px 0 rgba(255, 255, 255, 0.14);
+      --shadow-3d-coral: 0 5px 0 var(--error-deep), 0 10px 20px rgba(4, 9, 20, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+
+      --bg-mesh:
+        radial-gradient(circle at 12% 8%, rgba(45, 212, 191, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(244, 196, 78, 0.13), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(45, 212, 191, 0.08), transparent 45%);
+
+      --card-3d-grad: linear-gradient(165deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 48%), var(--surface-container);
+      --hero-3d-grad: linear-gradient(145deg, #172d55 0%, #0d1a33 55%, #0a1529 100%);
+      --gold-gloss: linear-gradient(180deg, var(--primary-light) 0%, var(--primary) 100%);
+      --turquoise-gloss: linear-gradient(180deg, var(--tertiary-light) 0%, var(--tertiary) 100%);
+      --coral-gloss: linear-gradient(180deg, #ff8f9b 0%, var(--error) 100%);
+
+      --sky-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 16%, transparent);
+
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.04em;
+
+      /* Type Scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Owl Mascot SVG colors */
+      --owl-body-top: #21437d;
+      --owl-body-bot: #10244a;
+      --owl-belly: #eef5ff;
+      --owl-wing: #16305e;
+      --owl-beak: #f4c44e;
+      --owl-ring: #2dd4bf;
+      --owl-shadow: rgba(4, 9, 20, 0.45);
+      --owl-highlight: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image: var(--bg-mesh);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Decorative Kazakh Ornament Banner ("қошқар мүйіз") */
+    .ornament-strip {
+      width: 100%;
+      height: 26px;
+      display: block;
+      opacity: 0.92;
+    }
+    .ornament-stroke-gold { stroke: var(--primary); fill: none; }
+    .ornament-fill-gold { fill: var(--primary); }
+    .ornament-fill-turq { fill: var(--tertiary); }
+
+    /* Hero Header Band */
+    .hero-band {
+      background: var(--hero-3d-grad);
+      border: var(--gold-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-card), var(--panel-highlight);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--sky-tint);
+      border: var(--turquoise-border);
+      color: var(--tertiary-light);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--pure-white);
+      text-shadow: 0 3px 12px rgba(4, 9, 20, 0.55);
+    }
+
+    .hero-title .accent-gold {
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      font-size: var(--body-size);
+    }
+
+    /* Mascot & Speech Card */
+    .mascot-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--card-3d-grad);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .mascot-avatar {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 14px rgba(4, 9, 20, 0.55));
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .mascot-avatar.cheer {
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .mascot-bubble {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mascot-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .mascot-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    /* Telemetry / Rank Bar */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding: 0 var(--space-xl) var(--space-lg);
+    }
+
+    .stat-pill {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--panel-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--pure-white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.gold { color: var(--primary); }
+    .stat-value.turq { color: var(--tertiary); }
+
+    .rank-track {
+      width: 100%;
+      height: 8px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--hairline);
+      margin-top: var(--space-xs);
+    }
+    .rank-fill {
+      height: 100%;
+      background: var(--turquoise-gloss);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Mode Selector + Reference Utility Row */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .mode-tab {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .mode-tab:hover {
+      background: var(--surface-container-high);
+      color: var(--pure-white);
+    }
+
+    .mode-tab.active {
+      background: var(--gold-gloss);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-3d-gold);
+      transform: translateY(-2px);
+    }
+
+    .mode-tab .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: rgba(9, 19, 38, 0.25);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* 3D Cartoon Buttons */
+    .btn-3d {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), filter var(--dur-short) var(--ease-out);
+    }
+
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold-gloss);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-3d-gold);
+    }
+    .btn-gold:active:not(:disabled) {
+      box-shadow: 0 2px 0 var(--primary-deep);
+    }
+
+    .btn-turq {
+      background: var(--turquoise-gloss);
+      color: var(--on-tertiary);
+      box-shadow: var(--shadow-3d-turquoise);
+    }
+    .btn-turq:active:not(:disabled) {
+      box-shadow: 0 2px 0 var(--tertiary-deep);
+    }
+
+    .btn-coral {
+      background: var(--coral-gloss);
+      color: var(--on-error);
+      box-shadow: var(--shadow-3d-coral);
+    }
+    .btn-coral:active:not(:disabled) {
+      box-shadow: 0 2px 0 var(--error-deep);
+    }
+
+    .btn-navy {
+      background: var(--surface-container-high);
+      color: var(--pure-white);
+      border: var(--hairline-strong);
+      box-shadow: var(--shadow-3d-navy);
+    }
+    .btn-navy:active:not(:disabled) {
+      box-shadow: 0 1px 0 #060d1b;
+    }
+
+    /* Collapsible Reference Sheet */
+    .ref-drawer {
+      background: var(--card-3d-grad);
+      border: var(--gold-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card), var(--panel-highlight);
+    }
+
+    .ref-drawer[hidden] { display: none; }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .ref-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .ref-card h3 {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .ref-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+    }
+
+    .ref-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+    .ref-list li:last-child { border-bottom: 0; }
+
+    .mono-formula {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--tertiary-light);
+    }
+
+    /* Main Workspace Card */
+    .stage-panel {
+      background: var(--card-3d-grad);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-card), var(--panel-highlight);
+      container-type: inline-size;
+    }
+
+    .mode-view[hidden] { display: none; }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stage-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--pure-white);
+    }
+
+    .stage-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+    }
+
+    /* Difficulty & Sub-mode Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--pure-white);
+    }
+
+    .chip-btn.active {
+      background: var(--sky-tint);
+      color: var(--tertiary-light);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+
+    /* ================= MODE 1: ЛОГИЧЕСКИЙ ДУЭЛЯНТ ================= */
+    .duel-hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hud-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--background);
+      border-radius: var(--rounded-full);
+      border: var(--hairline);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--turquoise-gloss);
+      width: 100%;
+      transition: width 250ms linear, background-color var(--dur-short) var(--ease-out);
+    }
+    .timer-bar-fill.urgent {
+      background: var(--coral-gloss);
+    }
+
+    .duel-arena {
+      background: var(--background);
+      border: var(--gold-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: inset 0 4px 18px rgba(3, 7, 16, 0.7);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .duel-active-panel {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .vars-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    .var-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .var-badge.val-1 {
+      border-color: var(--tertiary);
+      background: var(--sky-tint);
+      color: var(--tertiary-light);
+    }
+
+    .var-badge.val-0 {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      color: var(--primary-light);
+    }
+
+    .formula-display {
+      font-family: var(--font-label);
+      font-size: clamp(1.35rem, 1rem + 1.5vw, 2.15rem);
+      font-weight: 700;
+      color: var(--pure-white);
+      padding: var(--space-md) var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      letter-spacing: 0.03em;
+      word-break: break-word;
+      box-shadow: var(--shadow-card);
+    }
+
+    .duel-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      width: 100%;
+      max-width: 580px;
+    }
+
+    .duel-choice-btn {
+      min-height: 68px;
+      font-size: 1.15rem;
+      border-radius: var(--rounded-lg);
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .duel-choice-hint {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .feedback-banner {
+      width: 100%;
+      max-width: 680px;
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.94rem;
+    }
+    .feedback-banner[hidden] { display: none; }
+    .feedback-banner.ok {
+      background: var(--sky-tint);
+      border: var(--turquoise-border);
+      color: var(--on-surface);
+    }
+    .feedback-banner.bad {
+      background: var(--error-tint);
+      border: 1.5px solid color-mix(in srgb, var(--error) 55%, transparent);
+      color: var(--on-surface);
+    }
+
+    .duel-summary {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--gold-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: left;
+    }
+
+    /* ================= MODE 2: МАСТЕР ЗАКОНОВ БУЛЯ ================= */
+    .bool-layout {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-box {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .question-prompt {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .law-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--brass-tint);
+      border: var(--gold-border);
+      color: var(--primary-light);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-card {
+      min-height: 60px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--pure-white);
+      font-family: var(--font-label);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-3d-navy);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .option-card:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .option-card.correct {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary-light);
+    }
+
+    .option-card.wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Matching Pairs Board */
+    .match-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      z-index: 2;
+    }
+
+    .match-col-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .match-item {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--pure-white);
+      font-family: var(--font-label);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-3d-navy);
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .match-item:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      background: var(--surface-container-high);
+    }
+
+    .match-item.selected {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      color: var(--primary-light);
+      transform: scale(1.02);
+    }
+
+    .match-item.matched {
+      border-color: var(--tertiary);
+      background: var(--sky-tint);
+      color: var(--tertiary-light);
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .match-item.flash-error {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* ================= MODE 3: КОНСТРУКТОР ТАБЛИЦ ИСТИННОСТИ ================= */
+    .tt-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--background);
+      color: var(--pure-white);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+    }
+
+    .select-input {
+      padding-right: 2.2rem;
+    }
+
+    .op-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .op-chip {
+      min-height: 36px;
+      min-width: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--primary-light);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .op-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .tt-table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--gold-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: inset 0 3px 14px rgba(3, 7, 16, 0.65);
+    }
+
+    .tt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tt-table th, .tt-table td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      border-bottom: var(--hairline);
+    }
+
+    .tt-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tt-table thead th.final-col {
+      color: var(--primary);
+      background: var(--primary-container);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .tt-table thead th.inter-col {
+      color: var(--tertiary-light);
+    }
+
+    .tt-var-cell {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+
+    .tt-cell-btn {
+      min-width: 52px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .tt-cell-btn:hover {
+      border-color: var(--tertiary);
+      transform: scale(1.04);
+    }
+
+    .tt-cell-btn[data-val="1"] {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary-light);
+    }
+
+    .tt-cell-btn[data-val="0"] {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary-light);
+    }
+
+    .tt-cell-btn.cell-ok {
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+
+    .tt-cell-btn.cell-bad {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .tt-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .tt-status-msg {
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .tt-status-msg.ok { color: var(--tertiary-light); font-weight: 600; }
+    .tt-status-msg.bad { color: var(--error); font-weight: 600; }
+
+    /* Footer */
+    .source-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      padding: var(--space-md) 0 var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 680px) {
+      .duel-hud { grid-template-columns: 1fr; }
+      .duel-actions { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .match-board { grid-template-columns: 1fr; gap: var(--space-lg); }
+      .tt-controls { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; padding: var(--space-lg); }
+      .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 var(--space-lg) var(--space-lg); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .stage-panel { padding: var(--space-md); }
+      .stats-strip { grid-template-columns: 1fr; }
+      .mode-tabs { width: 100%; }
+      .mode-tab { flex: 1 1 100%; justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO BAND WITH KAZAKH ORNAMENT & 3D CARTOON MASCOT -->
+    <header class="hero-band">
+      <!-- Top Kazakh Ornament "Қошқар мүйіз" SVG Strip -->
+      <svg class="ornament-strip" viewBox="0 0 1200 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="koshkar-top" width="120" height="28" patternUnits="userSpaceOnUse">
+            <rect width="120" height="28" fill="none"/>
+            <path d="M0 14 H18 M102 14 H120" class="ornament-stroke-gold" stroke-width="1.5"/>
+            <!-- Central diamond -->
+            <polygon points="60,5 69,14 60,23 51,14" class="ornament-fill-turq" opacity="0.88"/>
+            <polygon points="60,9 65,14 60,19 55,14" class="ornament-fill-gold"/>
+            <!-- Left & Right Ram's Horns (Қошқар мүйіз) -->
+            <path d="M51 14 C44 14, 41 4, 31 5 C23 6, 22 14, 29 14 C34 14, 34 9, 30 9" class="ornament-stroke-gold" stroke-width="2" stroke-linecap="round"/>
+            <path d="M51 14 C44 14, 41 24, 31 23 C23 22, 22 14, 29 14" class="ornament-stroke-gold" stroke-width="2" stroke-linecap="round"/>
+            <path d="M69 14 C76 14, 79 4, 89 5 C97 6, 98 14, 91 14 C86 14, 86 9, 90 9" class="ornament-stroke-gold" stroke-width="2" stroke-linecap="round"/>
+            <path d="M69 14 C76 14, 79 24, 89 23 C97 22, 98 14, 91 14" class="ornament-stroke-gold" stroke-width="2" stroke-linecap="round"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="28" fill="url(#koshkar-top)"/>
+      </svg>
+
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker">
+            <i data-lucide="cpu" width="16" height="16" aria-hidden="true"></i>
+            <span>Спецификация ОЗП · Тема 03 · Информатика</span>
+          </div>
+          <h1 class="hero-title">День 4. <span class="accent-gold">Элементы математической логики</span></h1>
+          <p class="hero-lede">
+            Интерактивный тренажёр по логическим операциям, законам алгебры Буля и построению таблиц истинности для подготовки к аттестации педагогов.
+          </p>
+        </div>
+
+        <!-- 3D Cartoon Owl Mentor -->
+        <div class="mascot-card">
+          <svg id="mascot-svg" class="mascot-avatar" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <radialGradient id="owlGrad" cx="38%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color: var(--owl-body-top)"/>
+                <stop offset="100%" style="stop-color: var(--owl-body-bot)"/>
+              </radialGradient>
+              <linearGradient id="bellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--pure-white)"/>
+                <stop offset="100%" style="stop-color: var(--on-surface-variant)"/>
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--primary-light)"/>
+                <stop offset="100%" style="stop-color: var(--primary-deep)"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft 3D ground shadow -->
+            <ellipse cx="60" cy="111" rx="34" ry="6" fill="var(--owl-shadow)"/>
+            <!-- Ears / Horns motif -->
+            <path d="M28 32 C22 14, 38 14, 44 26 Z" fill="url(#goldGrad)"/>
+            <path d="M92 32 C98 14, 82 14, 76 26 Z" fill="url(#goldGrad)"/>
+            <!-- Body sphere -->
+            <ellipse cx="60" cy="64" rx="38" ry="42" fill="url(#owlGrad)" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <!-- Wings -->
+            <ellipse cx="23" cy="68" rx="9" ry="22" transform="rotate(14 23 68)" fill="var(--owl-wing)" stroke="var(--primary)" stroke-width="1.5"/>
+            <ellipse cx="97" cy="68" rx="9" ry="22" transform="rotate(-14 97 68)" fill="var(--owl-wing)" stroke="var(--primary)" stroke-width="1.5"/>
+            <!-- Belly -->
+            <ellipse cx="60" cy="78" rx="23" ry="23" fill="url(#bellyGrad)"/>
+            <!-- Kazakh mini ornament on chest -->
+            <path d="M60 68 L65 74 L60 80 L55 74 Z" fill="var(--tertiary-deep)"/>
+            <path d="M54 74 C49 74, 48 68, 44 70 M66 74 C71 74, 72 68, 76 70" stroke="var(--primary-deep)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Glasses / Eyes -->
+            <circle cx="44" cy="48" r="14" fill="var(--pure-white)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+            <circle cx="76" cy="48" r="14" fill="var(--pure-white)" stroke="url(#goldGrad)" stroke-width="3.5"/>
+            <line x1="58" y1="48" x2="62" y2="48" stroke="url(#goldGrad)" stroke-width="3.5"/>
+            <!-- Pupils with 3D catchlight -->
+            <circle cx="45" cy="48" r="6.5" fill="var(--background)"/>
+            <circle cx="75" cy="48" r="6.5" fill="var(--background)"/>
+            <circle cx="47.5" cy="45.5" r="2.3" fill="var(--pure-white)"/>
+            <circle cx="77.5" cy="45.5" r="2.3" fill="var(--pure-white)"/>
+            <!-- Beak -->
+            <polygon points="55,55 65,55 60,64" fill="url(#goldGrad)"/>
+            <!-- Specular forehead highlight -->
+            <ellipse cx="48" cy="27" rx="14" ry="5" fill="var(--owl-highlight)"/>
+          </svg>
+          <div class="mascot-bubble">
+            <div class="mascot-name">
+              <span>Үкі-Логик · Наставник</span>
+            </div>
+            <p id="mascot-speech" class="mascot-text">
+              Добро пожаловать! Выберите игровой режим ниже и проверьте свои навыки алгебры логики.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry / Progress Strip -->
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <span class="stat-label"><i data-lucide="sparkles" width="14" height="14" aria-hidden="true"></i> Опыт (XP)</span>
+          <span id="stat-xp" class="stat-value gold">0 XP</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label"><i data-lucide="flame" width="14" height="14" aria-hidden="true"></i> Лучшая серия</span>
+          <span id="stat-streak" class="stat-value turq">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label"><i data-lucide="check-circle-2" width="14" height="14" aria-hidden="true"></i> Точность ответов</span>
+          <span id="stat-accuracy" class="stat-value">—</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label"><i data-lucide="award" width="14" height="14" aria-hidden="true"></i> Уровень ОЗП</span>
+          <span id="stat-rank" class="stat-value gold">Старт (0%)</span>
+          <div class="rank-track" aria-hidden="true">
+            <div id="rank-fill" class="rank-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Ornament Strip -->
+      <svg class="ornament-strip" viewBox="0 0 1200 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1200" height="28" fill="url(#koshkar-top)"/>
+      </svg>
+    </header>
+
+    <!-- MODE SWITCHER & REFERENCE CONTROLS -->
+    <nav class="control-bar" aria-label="Выбор игрового режима">
+      <div class="mode-tabs" role="tablist">
+        <button id="tab-duel" type="button" class="mode-tab active" role="tab" aria-selected="true" onclick="switchMode('duel')">
+          <span class="tab-num">1</span>
+          <span>Логический дуэлянт</span>
+        </button>
+        <button id="tab-boolean" type="button" class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('boolean')">
+          <span class="tab-num">2</span>
+          <span>Мастер законов Буля</span>
+        </button>
+        <button id="tab-truth" type="button" class="mode-tab" role="tab" aria-selected="false" onclick="switchMode('truth')">
+          <span class="tab-num">3</span>
+          <span>Конструктор таблиц истинности</span>
+        </button>
+      </div>
+
+      <div class="utility-actions">
+        <button id="btn-ref-toggle" type="button" class="btn-3d btn-navy" aria-expanded="false" onclick="toggleReference()">
+          <i data-lucide="book-open" width="17" height="17" aria-hidden="true"></i>
+          <span>Шпаргалка логики</span>
+        </button>
+        <button id="btn-reset-all" type="button" class="btn-3d btn-navy" data-armed="false" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i>
+          <span>Сбросить прогресс</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- COLLAPSIBLE REFERENCE SHEET -->
+    <section id="ref-drawer" class="ref-drawer" hidden aria-label="Справочник по математической логике">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+        <h2 style="margin:0; font-family:var(--font-headline); font-size:var(--subhead-size); color:var(--pure-white);">
+          Основные операции и законы алгебры логики
+        </h2>
+        <button type="button" class="chip-btn" onclick="toggleReference()">Закрыть</button>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h3>Базовые операции</h3>
+          <ul class="ref-list">
+            <li><span>Инверсия (НЕ)</span><span class="mono-formula">¬A (0→1, 1→0)</span></li>
+            <li><span>Конъюнкция (И)</span><span class="mono-formula">A ∧ B (1 только при 1,1)</span></li>
+            <li><span>Дизъюнкция (ИЛИ)</span><span class="mono-formula">A ∨ B (0 только при 0,0)</span></li>
+            <li><span>Импликация (если… то)</span><span class="mono-formula">A → B (0 только при 1→0)</span></li>
+            <li><span>Эквивалентность</span><span class="mono-formula">A ↔ B (1 когда A = B)</span></li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h3>Законы де Моргана</h3>
+          <ul class="ref-list">
+            <li><span>Отрицание И</span><span class="mono-formula">¬(A ∧ B) ≡ ¬A ∨ ¬B</span></li>
+            <li><span>Отрицание ИЛИ</span><span class="mono-formula">¬(A ∨ B) ≡ ¬A ∧ ¬B</span></li>
+            <li><span>Выражение →</span><span class="mono-formula">A → B ≡ ¬A ∨ B</span></li>
+            <li><span>Отрицание →</span><span class="mono-formula">¬(A → B) ≡ A ∧ ¬B</span></li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h3>Законы Буля</h3>
+          <ul class="ref-list">
+            <li><span>Двойное отрицание</span><span class="mono-formula">¬(¬A) ≡ A</span></li>
+            <li><span>Поглощение</span><span class="mono-formula">A ∨ (A ∧ B) ≡ A</span></li>
+            <li><span>Исключённое третье</span><span class="mono-formula">A ∨ ¬A ≡ 1</span></li>
+            <li><span>Противоречие</span><span class="mono-formula">A ∧ ¬A ≡ 0</span></li>
+            <li><span>Дистрибутивность</span><span class="mono-formula">A ∧ (B ∨ C) ≡ (A∧B) ∨ (A∧C)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN INTERACTIVE STAGE -->
+    <main class="stage-panel">
+
+      <!-- ==================== MODE 1: ЛОГИЧЕСКИЙ ДУЭЛЯНТ ==================== -->
+      <section id="view-duel" class="mode-view" aria-labelledby="duel-heading">
+        <div class="stage-header">
+          <div>
+            <h2 id="duel-heading" class="stage-title">Режим 1. Логический дуэлянт</h2>
+            <p class="stage-subtitle">Экспресс-проверка истинности логических выражений на время (горячие клавиши: 1 и 0).</p>
+          </div>
+          <div class="chip-group" role="group" aria-label="Уровень сложности дуэли">
+            <button type="button" class="chip-btn active" data-duel-diff="A" onclick="setDuelDifficulty('A')">Уровень A (Базовый)</button>
+            <button type="button" class="chip-btn" data-duel-diff="B" onclick="setDuelDifficulty('B')">Уровень B (Средний)</button>
+            <button type="button" class="chip-btn" data-duel-diff="C" onclick="setDuelDifficulty('C')">Уровень C (Высокий)</button>
+          </div>
+        </div>
+
+        <div class="duel-hud">
+          <div class="hud-box">
+            <span class="stat-label"><i data-lucide="timer" width="14" height="14" aria-hidden="true"></i> Осталось времени</span>
+            <span id="duel-timer" class="stat-value turq">60 с</span>
+          </div>
+          <div class="hud-box">
+            <span class="stat-label"><i data-lucide="zap" width="14" height="14" aria-hidden="true"></i> Очки раунда / Множитель</span>
+            <span id="duel-score" class="stat-value gold">0 · x1</span>
+          </div>
+          <div class="hud-box">
+            <span class="stat-label"><i data-lucide="target" width="14" height="14" aria-hidden="true"></i> Решено в раунде</span>
+            <span id="duel-count" class="stat-value">0 (верно: 0)</span>
+          </div>
+        </div>
+
+        <div class="timer-bar-wrap" aria-hidden="true">
+          <div id="duel-timer-bar" class="timer-bar-fill"></div>
+        </div>
+
+        <div class="duel-arena">
+          <div id="duel-idle-panel" style="display:flex; flex-direction:column; align-items:center; gap:var(--space-md);">
+            <p style="margin:0; max-width:52ch; color:var(--on-surface-variant);">
+              Нажмите «Начать дуэль», чтобы запустить таймер. Вычисляйте значение выражения при заданных <span class="mono-formula">A, B, C</span> и накапливайте множитель серии!
+            </p>
+            <button type="button" class="btn-3d btn-gold" onclick="startDuel()">
+              <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+              <span>Начать дуэль</span>
+            </button>
+          </div>
+
+          <div id="duel-active-panel" class="duel-active-panel" hidden>
+            <div id="duel-vars" class="vars-row"></div>
+            <div id="duel-expr" class="formula-display"></div>
+
+            <div class="duel-actions">
+              <button id="btn-duel-true" type="button" class="btn-3d btn-turq duel-choice-btn" onclick="answerDuel(1)">
+                <span>1 — ИСТИНА</span>
+                <span class="duel-choice-hint">Клавиша [1]</span>
+              </button>
+              <button id="btn-duel-false" type="button" class="btn-3d btn-coral duel-choice-btn" onclick="answerDuel(0)">
+                <span>0 — ЛОЖЬ</span>
+                <span class="duel-choice-hint">Клавиша [0]</span>
+              </button>
+            </div>
+
+            <div id="duel-feedback" class="feedback-banner" hidden>
+              <div>
+                <strong id="duel-fb-title"></strong>
+                <div id="duel-fb-trace" style="margin-top:var(--space-xs); font-family:var(--font-label); font-size:0.86rem;"></div>
+              </div>
+              <button id="btn-duel-next" type="button" class="btn-3d btn-navy" onclick="nextDuelQuestion()">Далее →</button>
+            </div>
+          </div>
+
+          <div id="duel-summary" class="duel-summary" hidden></div>
+        </div>
+      </section>
+
+      <!-- ==================== MODE 2: МАСТЕР ЗАКОНОВ БУЛЯ ==================== -->
+      <section id="view-boolean" class="mode-view" hidden aria-labelledby="boolean-heading">
+        <div class="stage-header">
+          <div>
+            <h2 id="boolean-heading" class="stage-title">Режим 2. Мастер законов Буля</h2>
+            <p class="stage-subtitle">Сопоставляйте эквивалентные логические формулы и применяйте законы де Моргана.</p>
+          </div>
+          <div class="chip-group" role="group" aria-label="Подразделы режима законов Буля">
+            <button type="button" class="chip-btn active" data-bool-sub="quiz" onclick="switchBooleanSub('quiz')">Преобразования и де Морган</button>
+            <button type="button" class="chip-btn" data-bool-sub="match" onclick="switchBooleanSub('match')">Матрица эквивалентностей</button>
+          </div>
+        </div>
+
+        <!-- Submode A: Multiple-choice Equivalences -->
+        <div id="bool-sub-quiz" class="bool-layout">
+          <div class="quiz-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span id="bool-quiz-progress" class="stat-label">Задача 1 из 10</span>
+              <span id="bool-quiz-law" class="law-badge">Закон де Моргана</span>
+            </div>
+
+            <div class="question-prompt">
+              <div id="bool-quiz-prompt-text" style="color:var(--on-surface-variant);">Выберите формулу, равносильную данному выражению:</div>
+              <div id="bool-quiz-formula" class="formula-display" style="text-align:center;">¬(A ∧ B)</div>
+            </div>
+
+            <div id="bool-quiz-options" class="options-grid"></div>
+
+            <div id="bool-quiz-feedback" class="feedback-banner" hidden style="max-width:100%;">
+              <div>
+                <strong id="bool-quiz-fb-title"></strong>
+                <div id="bool-quiz-fb-desc" style="margin-top:var(--space-xs); color:var(--on-surface-variant);"></div>
+              </div>
+              <button type="button" class="btn-3d btn-gold" onclick="nextBooleanQuestion()">Следующая задача →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submode B: Matching Matrix -->
+        <div id="bool-sub-match" class="bool-layout" hidden>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div class="chip-group" role="group" aria-label="Набор карточек сопоставления">
+              <button type="button" class="chip-btn active" data-match-set="0" onclick="loadMatchSet(0)">Набор 1: Законы де Моргана</button>
+              <button type="button" class="chip-btn" data-match-set="1" onclick="loadMatchSet(1)">Набор 2: Законы Буля</button>
+              <button type="button" class="chip-btn" data-match-set="2" onclick="loadMatchSet(2)">Набор 3: Упрощение (B–C)</button>
+            </div>
+            <span id="match-progress-label" class="stat-label">Сопоставлено: 0 / 5</span>
+          </div>
+
+          <div class="quiz-box">
+            <p style="margin:0; color:var(--on-surface-variant); font-size:0.92rem;">
+              Нажмите на исходную формулу слева, а затем выберите её точную равносильную пару справа.
+            </p>
+            <div class="match-board">
+              <div class="match-col">
+                <h3 class="match-col-title">ИСХОДНЫЕ ВЫРАЖЕНИЯ</h3>
+                <div id="match-left-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+              </div>
+              <div class="match-col">
+                <h3 class="match-col-title">ЭКВИВАЛЕНТНЫЕ ФОРМУЛЫ</h3>
+                <div id="match-right-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+              </div>
+            </div>
+            <div id="match-feedback" class="feedback-banner" hidden style="max-width:100%;">
+              <div>
+                <strong id="match-fb-title"></strong>
+                <div id="match-fb-desc" style="margin-top:var(--space-xs); color:var(--on-surface-variant);"></div>
+              </div>
+              <button type="button" class="btn-3d btn-turq" onclick="loadMatchSet(currentMatchSet)">Повторить набор</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODE 3: КОНСТРУКТОР ТАБЛИЦ ИСТИННОСТИ ==================== -->
+      <section id="view-truth" class="mode-view" hidden aria-labelledby="truth-heading">
+        <div class="stage-header">
+          <div>
+            <h2 id="truth-heading" class="stage-title">Режим 3. Конструктор таблиц истинности</h2>
+            <p class="stage-subtitle">Заполняйте промежуточные и итоговые столбцы для сложных высказываний или задайте свою формулу.</p>
+          </div>
+          <span id="tt-difficulty-badge" class="law-badge">Уровень A · 2 переменные</span>
+        </div>
+
+        <div class="tt-controls">
+          <div class="field-group">
+            <label for="tt-preset-select" class="field-label">Выберите учебную задачу</label>
+            <select id="tt-preset-select" class="select-input" onchange="selectTruthPreset(this.value)">
+              <option value="0">1. [A] ¬A ∨ B (Дизъюнкция с отрицанием)</option>
+              <option value="1">2. [A] (A ∧ B) ∨ ¬A (Комбинированная операция)</option>
+              <option value="2">3. [B] ¬(A ∨ B) ↔ (¬A ∧ ¬B) (Проверка закона де Моргана)</option>
+              <option value="3">4. [B] (A → B) ∧ ¬B (Правило отрицания следствия)</option>
+              <option value="4">5. [C] (A ∧ B) → (A ∨ C) (3 переменные · 8 строк)</option>
+              <option value="5">6. [C] (A ∨ ¬B) ∧ (B → C) (Сложное условие ОЗП)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tt-custom-input" class="field-label">Или введите своё выражение (A, B, C)</label>
+            <div class="input-row">
+              <input id="tt-custom-input" type="text" class="text-input" value="¬(A ∧ B) ∨ C" aria-describedby="tt-custom-help">
+              <button type="button" class="btn-3d btn-turq" onclick="buildCustomTruthTable()">Построить</button>
+            </div>
+            <div id="tt-custom-help" class="op-palette" aria-label="Кнопки вставки логических операторов">
+              <button type="button" class="op-chip" onclick="insertLogicOp('¬')">¬</button>
+              <button type="button" class="op-chip" onclick="insertLogicOp('∧')">∧</button>
+              <button type="button" class="op-chip" onclick="insertLogicOp('∨')">∨</button>
+              <button type="button" class="op-chip" onclick="insertLogicOp('→')">→</button>
+              <button type="button" class="op-chip" onclick="insertLogicOp('↔')">↔</button>
+              <button type="button" class="op-chip" onclick="insertLogicOp('(')">(</button>
+              <button type="button" class="op-chip" onclick="insertLogicOp(')')">)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tt-parse-error" class="feedback-banner bad" hidden style="margin-bottom:var(--space-md); max-width:100%;">
+          <div id="tt-parse-error-text"></div>
+        </div>
+
+        <div class="tt-table-wrap">
+          <table class="tt-table" id="tt-table">
+            <thead id="tt-thead"></thead>
+            <tbody id="tt-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="tt-footer-bar">
+          <p id="tt-status-msg" class="tt-status-msg">
+            Нажимайте на ячейки со знаком «?», чтобы переключать значения 0 (ложь) и 1 (истина).
+          </p>
+          <div class="utility-actions">
+            <button type="button" class="btn-3d btn-navy" onclick="hintTruthRow()">
+              <i data-lucide="lightbulb" width="16" height="16" aria-hidden="true"></i>
+              <span>Подсказка (1 строка)</span>
+            </button>
+            <button type="button" class="btn-3d btn-navy" onclick="clearTruthTable()">
+              <i data-lucide="eraser" width="16" height="16" aria-hidden="true"></i>
+              <span>Очистить</span>
+            </button>
+            <button type="button" class="btn-3d btn-gold" onclick="checkTruthTable()">
+              <i data-lucide="check-check" width="17" height="17" aria-hidden="true"></i>
+              <span>Проверить таблицу</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="source-footer">
+      Материал составлен на основе Спецификации теста по предмету «Информатика» для Оценки знаний педагогов (Тема 03 «Логические операции. Таблица истинности») и правил формата ОЗП.
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      activeMode: 'duel',
+      xp: 0,
+      bestStreak: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      duelDiff: 'A',
+      booleanSub: 'quiz',
+      booleanQuizIndex: 0,
+      currentMatchSet: 0,
+      truthPresetIndex: 0,
+      completedTruthPresets: []
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Graceful fallback in non-host preview
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        }
+      } catch (e) {
+        // Keep defaults
+      }
+    }
+
+    function updateTelemetryUI() {
+      const xpEl = document.getElementById('stat-xp');
+      const streakEl = document.getElementById('stat-streak');
+      const accEl = document.getElementById('stat-accuracy');
+      const rankEl = document.getElementById('stat-rank');
+      const rankFill = document.getElementById('rank-fill');
+
+      if (xpEl) xpEl.textContent = `${appState.xp} XP`;
+      if (streakEl) streakEl.textContent = `${appState.bestStreak}`;
+      if (accEl) {
+        if (appState.totalAnswered === 0) {
+          accEl.textContent = `—`;
+        } else {
+          const pct = Math.round((appState.totalCorrect / appState.totalAnswered) * 100);
+          accEl.textContent = `${pct}% (${appState.totalCorrect}/${appState.totalAnswered})`;
+        }
+      }
+
+      // Rank based on XP (mapped to OZP attestation thresholds: 50%..90%)
+      const progressPct = Math.min(100, Math.round((appState.xp / 500) * 100));
+      let rankLabel = `Старт (${progressPct}%)`;
+      if (progressPct >= 90) rankLabel = `Педагог-мастер (${progressPct}%)`;
+      else if (progressPct >= 80) rankLabel = `Исследователь (${progressPct}%)`;
+      else if (progressPct >= 70) rankLabel = `Педагог-эксперт (${progressPct}%)`;
+      else if (progressPct >= 60) rankLabel = `Педагог-модератор (${progressPct}%)`;
+      else if (progressPct >= 50) rankLabel = `Педагог (${progressPct}%)`;
+      else if (progressPct > 0) rankLabel = `Кандидат (${progressPct}%)`;
+
+      if (rankEl) rankEl.textContent = rankLabel;
+      if (rankFill) rankFill.style.width = `${progressPct}%`;
+    }
+
+    function setMascotMessage(text, cheer) {
+      const bubble = document.getElementById('mascot-speech');
+      const svg = document.getElementById('mascot-svg');
+      if (bubble) bubble.textContent = text;
+      if (svg) {
+        svg.classList.remove('cheer');
+        if (cheer) {
+          void svg.offsetWidth;
+          svg.classList.add('cheer');
+        }
+      }
+    }
+
+    function recordAnswer(isCorrect, xpGain) {
+      appState.totalAnswered += 1;
+      if (isCorrect) {
+        appState.totalCorrect += 1;
+        appState.xp += xpGain;
+      }
+      updateTelemetryUI();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="17" height="17" aria-hidden="true"></i><span>Нажмите ещё раз для сброса</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i><span>Сбросить прогресс</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i><span>Сбросить прогресс</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = Object.assign({}, DEFAULT_STATE);
+      updateTelemetryUI();
+      saveAppState();
+      setMascotMessage(`Прогресс очищен. Начнём тренировку с чистого листа!`, false);
+      renderBooleanQuiz();
+      loadMatchSet(0);
+      selectTruthPreset(0);
+    }
+
+    function toggleReference() {
+      const drawer = document.getElementById('ref-drawer');
+      const btn = document.getElementById('btn-ref-toggle');
+      if (!drawer || !btn) return;
+      const isHidden = drawer.hasAttribute('hidden');
+      if (isHidden) {
+        drawer.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      const modes = ['duel', 'boolean', 'truth'];
+      modes.forEach((m) => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (view) {
+          if (m === mode) view.removeAttribute('hidden');
+          else view.setAttribute('hidden', '');
+        }
+        if (tab) {
+          const active = m === mode;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      });
+
+      if (mode === 'duel') {
+        setMascotMessage(`Режим «Логический дуэлянт»: определяйте 1 (истина) или 0 (ложь) как можно быстрее!`, false);
+      } else if (mode === 'boolean') {
+        setMascotMessage(`Режим «Мастер законов Буля»: применяйте законы де Моргана и упрощайте формулы.`, false);
+      } else {
+        setMascotMessage(`Режим «Конструктор таблиц истинности»: заполните все ячейки и проверьте каждый шаг.`, false);
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       SAFE RECURSIVE-DESCENT BOOLEAN EXPRESSION ENGINE
+       ========================================================================= */
+    function normalizeFormula(str) {
+      return String(str || '')
+        .replace(/<->|<=>|≡|=/g, '↔')
+        .replace(/->|=>/g, '→')
+        .replace(/&&|\*|&/g, '∧')
+        .replace(/\|\||\+|\|/g, '∨')
+        .replace(/!|~/g, '¬')
+        .replace(/\bNOT\b/gi, '¬')
+        .replace(/\bAND\b/gi, '∧')
+        .replace(/\bOR\b/gi, '∨')
+        .toUpperCase()
+        .replace(/\s+/g, '');
+    }
+
+    function tokenizeFormula(norm) {
+      const tokens = [];
+      for (let i = 0; i < norm.length; i++) {
+        const ch = norm[i];
+        if (ch === 'A' || ch === 'B' || ch === 'C') {
+          tokens.push({ type: 'VAR', value: ch });
+        } else if (ch === '0' || ch === '1') {
+          tokens.push({ type: 'CONST', value: Number(ch) });
+        } else if (ch === '¬' || ch === '∧' || ch === '∨' || ch === '→' || ch === '↔' || ch === '(' || ch === ')') {
+          tokens.push({ type: 'OP', value: ch });
+        } else {
+          throw new Error(`Неизвестный символ «${ch}». Допустимы переменные A, B, C и операторы ¬, ∧, ∨, →, ↔.`);
+        }
+      }
+      if (tokens.length === 0) throw new Error(`Введите логическое выражение.`);
+      return tokens;
+    }
+
+    function parseLogicFormula(raw) {
+      const norm = normalizeFormula(raw);
+      const tokens = tokenizeFormula(norm);
+      let pos = 0;
+
+      function peek() { return tokens[pos] || null; }
+      function consume() { return tokens[pos++]; }
+
+      function parseEquiv() {
+        let node = parseImp();
+        while (peek() && peek().value === '↔') {
+          consume();
+          const right = parseImp();
+          node = { type: 'BIN', op: '↔', left: node, right: right };
+        }
+        return node;
+      }
+
+      function parseImp() {
+        let node = parseOr();
+        if (peek() && peek().value === '→') {
+          consume();
+          const right = parseImp();
+          node = { type: 'BIN', op: '→', left: node, right: right };
+        }
+        return node;
+      }
+
+      function parseOr() {
+        let node = parseAnd();
+        while (peek() && peek().value === '∨') {
+          consume();
+          const right = parseAnd();
+          node = { type: 'BIN', op: '∨', left: node, right: right };
+        }
+        return node;
+      }
+
+      function parseAnd() {
+        let node = parseNot();
+        while (peek() && peek().value === '∧') {
+          consume();
+          const right = parseNot();
+          node = { type: 'BIN', op: '∧', left: node, right: right };
+        }
+        return node;
+      }
+
+      function parseNot() {
+        if (peek() && peek().value === '¬') {
+          consume();
+          const child = parseNot();
+          return { type: 'NOT', child: child };
+        }
+        return parsePrimary();
+      }
+
+      function parsePrimary() {
+        const t = peek();
+        if (!t) throw new Error(`Неожиданный конец выражения. Проверьте скобки и операнды.`);
+        if (t.type === 'VAR') {
+          consume();
+          return { type: 'VAR', name: t.value };
+        }
+        if (t.type === 'CONST') {
+          consume();
+          return { type: 'CONST', value: t.value };
+        }
+        if (t.value === '(') {
+          consume();
+          const inner = parseEquiv();
+          if (!peek() || peek().value !== ')') {
+            throw new Error(`Отсутствует закрывающая скобка «)».`);
+          }
+          consume();
+          return inner;
+        }
+        throw new Error(`Неожиданный токен «${t.value}».`);
+      }
+
+      const ast = parseEquiv();
+      if (pos < tokens.length) {
+        throw new Error(`Лишний фрагмент начиная с «${tokens[pos].value}».`);
+      }
+      return ast;
+    }
+
+    function evalAst(node, env) {
+      if (node.type === 'VAR') return env[node.name] ? 1 : 0;
+      if (node.type === 'CONST') return node.value ? 1 : 0;
+      if (node.type === 'NOT') return evalAst(node.child, env) ? 0 : 1;
+      const l = evalAst(node.left, env);
+      const r = evalAst(node.right, env);
+      if (node.op === '∧') return (l && r) ? 1 : 0;
+      if (node.op === '∨') return (l || r) ? 1 : 0;
+      if (node.op === '→') return (!l || r) ? 1 : 0;
+      if (node.op === '↔') return (l === r) ? 1 : 0;
+      return 0;
+    }
+
+    function formatAst(node, isRoot) {
+      if (node.type === 'VAR') return node.name;
+      if (node.type === 'CONST') return String(node.value);
+      if (node.type === 'NOT') {
+        const inner = node.child.type === 'BIN' ? `(${formatAst(node.child, true)})` : formatAst(node.child, false);
+        return `¬${inner}`;
+      }
+      const str = `${formatAst(node.left, false)} ${node.op} ${formatAst(node.right, false)}`;
+      return isRoot ? str : `(${str})`;
+    }
+
+    function collectVars(node, set) {
+      if (node.type === 'VAR') set.add(node.name);
+      else if (node.type === 'NOT') collectVars(node.child, set);
+      else if (node.type === 'BIN') {
+        collectVars(node.left, set);
+        collectVars(node.right, set);
+      }
+    }
+
+    function collectSubExpressions(node, list, seen) {
+      if (node.type === 'VAR' || node.type === 'CONST') return;
+      if (node.type === 'NOT') {
+        collectSubExpressions(node.child, list, seen);
+      } else if (node.type === 'BIN') {
+        collectSubExpressions(node.left, list, seen);
+        collectSubExpressions(node.right, list, seen);
+      }
+      const label = formatAst(node, true);
+      if (!seen.has(label)) {
+        seen.add(label);
+        list.push({ label: label, ast: node });
+      }
+    }
+
+    /* =========================================================================
+       MODE 1: ЛОГИЧЕСКИЙ ДУЭЛЯНТ
+       ========================================================================= */
+    const DUEL_BANK = {
+      A: [
+        { expr: `¬A ∨ B`, vars: ['A', 'B'] },
+        { expr: `A ∧ ¬B`, vars: ['A', 'B'] },
+        { expr: `¬(A ∧ B)`, vars: ['A', 'B'] },
+        { expr: `¬(A ∨ B)`, vars: ['A', 'B'] },
+        { expr: `(A ∨ B) ∧ ¬A`, vars: ['A', 'B'] },
+        { expr: `¬A ∧ ¬B`, vars: ['A', 'B'] },
+        { expr: `(A ∧ B) ∨ B`, vars: ['A', 'B'] },
+        { expr: `¬(¬A ∨ B)`, vars: ['A', 'B'] }
+      ],
+      B: [
+        { expr: `A → ¬B`, vars: ['A', 'B'] },
+        { expr: `(A ∨ B) → C`, vars: ['A', 'B', 'C'] },
+        { expr: `(A ↔ B) ∧ C`, vars: ['A', 'B', 'C'] },
+        { expr: `¬(A → B) ∨ C`, vars: ['A', 'B', 'C'] },
+        { expr: `(A ∧ ¬B) ∨ (¬A ∧ B)`, vars: ['A', 'B'] },
+        { expr: `(A ∨ ¬C) → B`, vars: ['A', 'B', 'C'] },
+        { expr: `¬(A ∧ B) ↔ (¬A ∨ C)`, vars: ['A', 'B', 'C'] },
+        { expr: `(A → B) ∧ (B → A)`, vars: ['A', 'B'] }
+      ],
+      C: [
+        { expr: `¬((A ∧ B) → ¬C)`, vars: ['A', 'B', 'C'] },
+        { expr: `((A ∨ ¬B) ∧ C) ↔ (¬A → B)`, vars: ['A', 'B', 'C'] },
+        { expr: `¬(A → ¬B) ∧ (B ∨ ¬C)`, vars: ['A', 'B', 'C'] },
+        { expr: `(A ↔ ¬B) → (B ∧ C)`, vars: ['A', 'B', 'C'] },
+        { expr: `¬(¬A ∨ B) ∨ (A ∧ ¬C)`, vars: ['A', 'B', 'C'] },
+        { expr: `(A ∧ (B ∨ ¬C)) ↔ ¬(A → C)`, vars: ['A', 'B', 'C'] }
+      ]
+    };
+
+    let duelState = {
+      active: false,
+      diff: 'A',
+      timeLeft: 60,
+      maxTime: 60,
+      timerId: null,
+      score: 0,
+      streak: 0,
+      solved: 0,
+      correct: 0,
+      currentQ: null,
+      awaitingNext: false,
+      history: []
+    };
+
+    function setDuelDifficulty(diff) {
+      if (duelState.active) return;
+      duelState.diff = diff;
+      appState.duelDiff = diff;
+      const btns = document.querySelectorAll('[data-duel-diff]');
+      btns.forEach((b) => {
+        b.classList.toggle('active', b.dataset.duelDiff === diff);
+      });
+      const dur = diff === 'C' ? 75 : 60;
+      duelState.maxTime = dur;
+      duelState.timeLeft = dur;
+      const timerEl = document.getElementById('duel-timer');
+      if (timerEl) timerEl.textContent = `${dur} с`;
+      saveAppState();
+    }
+
+    function generateDuelQuestion() {
+      const bank = DUEL_BANK[duelState.diff] || DUEL_BANK.A;
+      const item = bank[Math.floor(Math.random() * bank.length)];
+      const env = {};
+      item.vars.forEach((v) => {
+        env[v] = Math.random() < 0.5 ? 0 : 1;
+      });
+      const ast = parseLogicFormula(item.expr);
+      const expected = evalAst(ast, env);
+
+      // Build human-readable evaluation trace
+      const subs = [];
+      collectSubExpressions(ast, subs, new Set());
+      const traceParts = subs.map((s) => `${s.label} = ${evalAst(s.ast, env)}`);
+
+      return {
+        expr: item.expr,
+        vars: item.vars,
+        env: env,
+        expected: expected,
+        trace: traceParts.join('  →  ')
+      };
+    }
+
+    function renderDuelQuestion() {
+      const q = generateDuelQuestion();
+      duelState.currentQ = q;
+      duelState.awaitingNext = false;
+
+      const varsEl = document.getElementById('duel-vars');
+      const exprEl = document.getElementById('duel-expr');
+      const fbEl = document.getElementById('duel-feedback');
+      const btnT = document.getElementById('btn-duel-true');
+      const btnF = document.getElementById('btn-duel-false');
+
+      if (varsEl) {
+        varsEl.innerHTML = q.vars.map((v) => {
+          const val = q.env[v];
+          return `<span class="var-badge val-${val}">${v} = ${val}</span>`;
+        }).join('');
+      }
+      if (exprEl) exprEl.textContent = q.expr;
+      if (fbEl) fbEl.setAttribute('hidden', '');
+      if (btnT) btnT.disabled = false;
+      if (btnF) btnF.disabled = false;
+    }
+
+    function updateDuelHud() {
+      const timerEl = document.getElementById('duel-timer');
+      const barEl = document.getElementById('duel-timer-bar');
+      const scoreEl = document.getElementById('duel-score');
+      const countEl = document.getElementById('duel-count');
+
+      const mult = duelState.streak >= 6 ? 3 : (duelState.streak >= 3 ? 2 : 1);
+      if (timerEl) timerEl.textContent = `${duelState.timeLeft} с`;
+      if (barEl) {
+        const pct = Math.max(0, Math.round((duelState.timeLeft / duelState.maxTime) * 100));
+        barEl.style.width = `${pct}%`;
+        barEl.classList.toggle('urgent', duelState.timeLeft <= 12);
+      }
+      if (scoreEl) scoreEl.textContent = `${duelState.score} · x${mult}`;
+      if (countEl) countEl.textContent = `${duelState.solved} (верно: ${duelState.correct})`;
+    }
+
+    function startDuel() {
+      clearInterval(duelState.timerId);
+      const dur = duelState.diff === 'C' ? 75 : 60;
+      duelState.active = true;
+      duelState.maxTime = dur;
+      duelState.timeLeft = dur;
+      duelState.score = 0;
+      duelState.streak = 0;
+      duelState.solved = 0;
+      duelState.correct = 0;
+      duelState.history = [];
+
+      const idle = document.getElementById('duel-idle-panel');
+      const active = document.getElementById('duel-active-panel');
+      const summary = document.getElementById('duel-summary');
+      if (idle) idle.setAttribute('hidden', '');
+      if (summary) summary.setAttribute('hidden', '');
+      if (active) active.removeAttribute('hidden');
+
+      renderDuelQuestion();
+      updateDuelHud();
+
+      duelState.timerId = setInterval(() => {
+        duelState.timeLeft -= 1;
+        updateDuelHud();
+        if (duelState.timeLeft <= 0) {
+          finishDuel();
+        }
+      }, 1000);
+    }
+
+    function answerDuel(choice) {
+      if (!duelState.active || duelState.awaitingNext || !duelState.currentQ) return;
+      duelState.awaitingNext = true;
+
+      const q = duelState.currentQ;
+      const isCorrect = choice === q.expected;
+      duelState.solved += 1;
+
+      const mult = duelState.streak >= 6 ? 3 : (duelState.streak >= 3 ? 2 : 1);
+      if (isCorrect) {
+        duelState.correct += 1;
+        duelState.streak += 1;
+        const pts = 10 * mult;
+        duelState.score += pts;
+        if (duelState.streak > appState.bestStreak) appState.bestStreak = duelState.streak;
+        recordAnswer(true, pts);
+        setMascotMessage(`Отлично! Серия ${duelState.streak} (+${pts} XP). Двигаемся дальше!`, true);
+      } else {
+        duelState.streak = 0;
+        recordAnswer(false, 0);
+        setMascotMessage(`Ошибка! Проверьте пошаговый разбор и переходите к следующему заданию.`, false);
+      }
+
+      duelState.history.push({
+        expr: q.expr,
+        envText: q.vars.map((v) => `${v}=${q.env[v]}`).join(', '),
+        expected: q.expected,
+        chosen: choice,
+        ok: isCorrect,
+        trace: q.trace
+      });
+
+      const btnT = document.getElementById('btn-duel-true');
+      const btnF = document.getElementById('btn-duel-false');
+      if (btnT) btnT.disabled = true;
+      if (btnF) btnF.disabled = true;
+
+      const fbEl = document.getElementById('duel-feedback');
+      const fbTitle = document.getElementById('duel-fb-title');
+      const fbTrace = document.getElementById('duel-fb-trace');
+      if (fbEl && fbTitle && fbTrace) {
+        fbEl.className = `feedback-banner ${isCorrect ? 'ok' : 'bad'}`;
+        fbTitle.textContent = isCorrect
+          ? `Верно! Значение выражения = ${q.expected} (${q.expected ? 'ИСТИНА' : 'ЛОЖЬ'}).`
+          : `Неверно. Правильный ответ: ${q.expected} (${q.expected ? 'ИСТИНА' : 'ЛОЖЬ'}).`;
+        fbTrace.textContent = `Разбор: ${q.trace}`;
+        fbEl.removeAttribute('hidden');
+      }
+
+      updateDuelHud();
+    }
+
+    function nextDuelQuestion() {
+      if (!duelState.active) return;
+      renderDuelQuestion();
+    }
+
+    function finishDuel() {
+      clearInterval(duelState.timerId);
+      duelState.active = false;
+
+      const active = document.getElementById('duel-active-panel');
+      const summary = document.getElementById('duel-summary');
+      if (active) active.setAttribute('hidden', '');
+      if (!summary) return;
+
+      const acc = duelState.solved ? Math.round((duelState.correct / duelState.solved) * 100) : 0;
+      const mistakes = duelState.history.filter((h) => !h.ok);
+      const mistakesHtml = mistakes.length
+        ? `<div style="margin-top:var(--space-md);">
+            <h4 style="margin:0 0 var(--space-sm) 0; color:var(--primary);">Разбор ошибок (${mistakes.length}):</h4>
+            <ul class="ref-list">${mistakes.map((m) =>
+              `<li><span><strong class="mono-formula">${m.expr}</strong> при ${m.envText}</span><span class="mono-formula">Ответ: ${m.expected} (${m.trace})</span></li>`
+            ).join('')}</ul>
+          </div>`
+        : `<p style="color:var(--tertiary-light); margin-top:var(--space-sm);">Безупречный раунд — ни одной ошибки!</p>`;
+
+      summary.innerHTML = `
+        <h3 style="margin:0 0 var(--space-sm) 0; font-family:var(--font-headline); color:var(--pure-white);">Дуэль завершена!</h3>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          Уровень <strong>${duelState.diff}</strong> · Решено задач: <strong>${duelState.solved}</strong> · Верно: <strong>${duelState.correct} (${acc}%)</strong> · Очки раунда: <strong style="color:var(--primary);">${duelState.score} XP</strong>
+        </p>
+        ${mistakesHtml}
+        <div style="margin-top:var(--space-lg); display:flex; gap:var(--space-md); flex-wrap:wrap;">
+          <button type="button" class="btn-3d btn-gold" onclick="startDuel()">Сыграть ещё раз</button>
+        </div>
+      `;
+      summary.removeAttribute('hidden');
+      setMascotMessage(`Раунд завершён! Вы набрали ${duelState.score} XP с точностью ${acc}%.`, acc >= 70);
+    }
+
+    /* =========================================================================
+       MODE 2: МАСТЕР ЗАКОНОВ БУЛЯ
+       ========================================================================= */
+    const BOOLEAN_QUIZ = [
+      {
+        law: `Первый закон де Моргана`,
+        expr: `¬(A ∧ B)`,
+        options: [`¬A ∨ ¬B`, `¬A ∧ ¬B`, `A ∨ ¬B`, `¬(A ∨ B)`],
+        answer: 0,
+        explain: `По закону де Моргана отрицание конъюнкции превращается в дизъюнкцию отрицаний: ¬(A ∧ B) ≡ ¬A ∨ ¬B.`
+      },
+      {
+        law: `Второй закон де Моргана`,
+        expr: `¬(A ∨ B)`,
+        options: [`¬A ∨ ¬B`, `¬A ∧ ¬B`, `A ∧ ¬B`, `¬A ∧ B`],
+        answer: 1,
+        explain: `Отрицание дизъюнкции равно конъюнкции отрицаний: ¬(A ∨ B) ≡ ¬A ∧ ¬B.`
+      },
+      {
+        law: `Де Морган + Двойное отрицание`,
+        expr: `¬(¬A ∨ B)`,
+        options: [`A ∨ ¬B`, `¬A ∧ ¬B`, `A ∧ ¬B`, `¬A ∨ B`],
+        answer: 2,
+        explain: `Применяем закон де Моргана: ¬(¬A) ∧ ¬B, а по закону двойного отрицания ¬(¬A) ≡ A. Итог: A ∧ ¬B.`
+      },
+      {
+        law: `Выражение импликации`,
+        expr: `A → B`,
+        options: [`A ∧ ¬B`, `¬A ∧ B`, `¬A ∨ B`, `A ∨ ¬B`],
+        answer: 2,
+        explain: `Импликация A → B ложна лишь при A=1, B=0, что полностью совпадает с формулой ¬A ∨ B.`
+      },
+      {
+        law: `Отрицание импликации`,
+        expr: `¬(A → B)`,
+        options: [`¬A ∧ B`, `A ∧ ¬B`, `¬A ∨ ¬B`, `B → A`],
+        answer: 1,
+        explain: `Так как A → B ≡ ¬A ∨ B, то ¬(¬A ∨ B) по закону де Моргана даёт A ∧ ¬B.`
+      },
+      {
+        law: `Закон поглощения`,
+        expr: `A ∨ (A ∧ B)`,
+        options: [`B`, `A ∧ B`, `A`, `1`],
+        answer: 2,
+        explain: `По закону поглощения дизъюнкция A с конъюнкцией (A ∧ B) всегда равна A.`
+      },
+      {
+        law: `Закон поглощения (конъюнкция)`,
+        expr: `A ∧ (A ∨ B)`,
+        options: [`A ∨ B`, `A`, `B`, `0`],
+        answer: 1,
+        explain: `Если A = 0, всё выражение 0; если A = 1, вторая скобка равна 1 и итог 1. Значит A ∧ (A ∨ B) ≡ A.`
+      },
+      {
+        law: `Закон склеивания`,
+        expr: `(A ∧ B) ∨ (A ∧ ¬B)`,
+        options: [`B`, `A ∧ B`, `A`, `A ∨ B`],
+        answer: 2,
+        explain: `Выносим A за скобки: A ∧ (B ∨ ¬B). По закону исключённого третьего B ∨ ¬B ≡ 1, следовательно A ∧ 1 ≡ A.`
+      },
+      {
+        law: `Контрапозиция импликации`,
+        expr: `A → B`,
+        options: [`B → A`, `¬B → ¬A`, `¬A → ¬B`, `¬A ∧ B`],
+        answer: 1,
+        explain: `Контрапозиция ¬B → ¬A равносильна B ∨ ¬A ≡ ¬A ∨ B ≡ A → B.`
+      },
+      {
+        law: `Сложное преобразование де Моргана`,
+        expr: `¬(¬A ∧ ¬B) ∧ A`,
+        options: [`A`, `B`, `A ∧ B`, `0`],
+        answer: 0,
+        explain: `¬(¬A ∧ ¬B) ≡ A ∨ B. Далее (A ∨ B) ∧ A по закону поглощения равно A.`
+      }
+    ];
+
+    const MATCH_SETS = [
+      {
+        title: `Законы де Моргана`,
+        pairs: [
+          { id: 'm1', left: `¬(A ∧ B)`, right: `¬A ∨ ¬B` },
+          { id: 'm2', left: `¬(A ∨ B)`, right: `¬A ∧ ¬B` },
+          { id: 'm3', left: `¬(¬A ∧ B)`, right: `A ∨ ¬B` },
+          { id: 'm4', left: `¬(A ∨ ¬B)`, right: `¬A ∧ B` },
+          { id: 'm5', left: `¬(¬A ∨ ¬B)`, right: `A ∧ B` }
+        ]
+      },
+      {
+        title: `Базовые законы Буля`,
+        pairs: [
+          { id: 'b1', left: `A ∨ ¬A`, right: `1 (Исключённое третье)` },
+          { id: 'b2', left: `A ∧ ¬A`, right: `0 (Противоречие)` },
+          { id: 'b3', left: `A ∨ (A ∧ B)`, right: `A (Поглощение)` },
+          { id: 'b4', left: `¬(¬A)`, right: `A (Двойное отрицание)` },
+          { id: 'b5', left: `A ∧ A`, right: `A (Идемпотентность)` }
+        ]
+      },
+      {
+        title: `Упрощение (Уровень B–C)`,
+        pairs: [
+          { id: 'c1', left: `A → B`, right: `¬A ∨ B` },
+          { id: 'c2', left: `¬(A → B)`, right: `A ∧ ¬B` },
+          { id: 'c3', left: `(A ∧ B) ∨ (A ∧ ¬B)`, right: `A` },
+          { id: 'c4', left: `A ∧ (B ∨ C)`, right: `(A ∧ B) ∨ (A ∧ C)` },
+          { id: 'c5', left: `¬B → ¬A`, right: `A → B` }
+        ]
+      }
+    ];
+
+    let boolQuizAnswered = false;
+    let currentMatchSet = 0;
+    let matchSelectedLeft = null;
+    let matchMatchedIds = new Set();
+    let matchShuffledRight = [];
+
+    function switchBooleanSub(sub) {
+      appState.booleanSub = sub;
+      const btns = document.querySelectorAll('[data-bool-sub]');
+      btns.forEach((b) => b.classList.toggle('active', b.dataset.boolSub === sub));
+
+      const quizBox = document.getElementById('bool-sub-quiz');
+      const matchBox = document.getElementById('bool-sub-match');
+      if (quizBox && matchBox) {
+        if (sub === 'quiz') {
+          quizBox.removeAttribute('hidden');
+          matchBox.setAttribute('hidden', '');
+        } else {
+          quizBox.setAttribute('hidden', '');
+          matchBox.removeAttribute('hidden');
+        }
+      }
+      saveAppState();
+    }
+
+    function renderBooleanQuiz() {
+      const idx = appState.booleanQuizIndex % BOOLEAN_QUIZ.length;
+      const q = BOOLEAN_QUIZ[idx];
+      boolQuizAnswered = false;
+
+      const prog = document.getElementById('bool-quiz-progress');
+      const law = document.getElementById('bool-quiz-law');
+      const formula = document.getElementById('bool-quiz-formula');
+      const opts = document.getElementById('bool-quiz-options');
+      const fb = document.getElementById('bool-quiz-feedback');
+
+      if (prog) prog.textContent = `Задача ${idx + 1} из ${BOOLEAN_QUIZ.length}`;
+      if (law) law.textContent = q.law;
+      if (formula) formula.textContent = q.expr;
+      if (fb) fb.setAttribute('hidden', '');
+
+      if (opts) {
+        opts.innerHTML = q.options.map((opt, i) => `
+          <button type="button" class="option-card" data-opt-idx="${i}" onclick="selectBooleanOption(${i})">
+            <span>${opt}</span>
+            <span style="font-size:0.78rem; color:var(--on-surface-variant);">${String.fromCharCode(65 + i)}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function selectBooleanOption(idx) {
+      if (boolQuizAnswered) return;
+      boolQuizAnswered = true;
+      const q = BOOLEAN_QUIZ[appState.booleanQuizIndex % BOOLEAN_QUIZ.length];
+      const isCorrect = idx === q.answer;
+
+      const btns = document.querySelectorAll('#bool-quiz-options .option-card');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer) b.classList.add('correct');
+        else if (i === idx && !isCorrect) b.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('bool-quiz-feedback');
+      const fbTitle = document.getElementById('bool-quiz-fb-title');
+      const fbDesc = document.getElementById('bool-quiz-fb-desc');
+      if (fb && fbTitle && fbDesc) {
+        fb.className = `feedback-banner ${isCorrect ? 'ok' : 'bad'}`;
+        fbTitle.textContent = isCorrect ? `Верно! +15 XP` : `Не совсем так. Правильный вариант: ${q.options[q.answer]}`;
+        fbDesc.textContent = q.explain;
+        fb.removeAttribute('hidden');
+      }
+
+      if (isCorrect) {
+        recordAnswer(true, 15);
+        setMascotMessage(`Превосходно! Вы точно применили ${q.law.toLowerCase()}.`, true);
+      } else {
+        recordAnswer(false, 0);
+        setMascotMessage(`Обратите внимание на преобразование: ${q.explain}`, false);
+      }
+    }
+
+    function nextBooleanQuestion() {
+      appState.booleanQuizIndex = (appState.booleanQuizIndex + 1) % BOOLEAN_QUIZ.length;
+      saveAppState();
+      renderBooleanQuiz();
+    }
+
+    function loadMatchSet(setIdx) {
+      currentMatchSet = setIdx;
+      appState.currentMatchSet = setIdx;
+      matchSelectedLeft = null;
+      matchMatchedIds = new Set();
+
+      const btns = document.querySelectorAll('[data-match-set]');
+      btns.forEach((b) => b.classList.toggle('active', Number(b.dataset.matchSet) === setIdx));
+
+      const set = MATCH_SETS[setIdx];
+      // Deterministic-feeling shuffle that avoids identity alignment
+      matchShuffledRight = set.pairs.slice().sort(() => Math.random() - 0.5);
+
+      renderMatchBoard();
+      const fb = document.getElementById('match-feedback');
+      if (fb) fb.setAttribute('hidden', '');
+      saveAppState();
+    }
+
+    function renderMatchBoard() {
+      const set = MATCH_SETS[currentMatchSet];
+      const leftEl = document.getElementById('match-left-list');
+      const rightEl = document.getElementById('match-right-list');
+      const progEl = document.getElementById('match-progress-label');
+
+      if (progEl) progEl.textContent = `Сопоставлено: ${matchMatchedIds.size} / ${set.pairs.length}`;
+
+      if (leftEl) {
+        leftEl.innerHTML = set.pairs.map((p) => {
+          const isMatched = matchMatchedIds.has(p.id);
+          const isSelected = matchSelectedLeft === p.id;
+          const cls = isMatched ? 'matched' : (isSelected ? 'selected' : '');
+          return `
+            <button type="button" class="match-item ${cls}" ${isMatched ? 'disabled' : ''} onclick="selectMatchLeft('${p.id}')">
+              <span>${p.left}</span>
+              ${isMatched ? '<i data-lucide="check" width="16" height="16" aria-hidden="true"></i>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (rightEl) {
+        rightEl.innerHTML = matchShuffledRight.map((p) => {
+          const isMatched = matchMatchedIds.has(p.id);
+          const cls = isMatched ? 'matched' : '';
+          return `
+            <button type="button" class="match-item ${cls}" data-right-id="${p.id}" ${isMatched ? 'disabled' : ''} onclick="selectMatchRight('${p.id}', this)">
+              <span>${p.right}</span>
+              ${isMatched ? '<i data-lucide="check" width="16" height="16" aria-hidden="true"></i>' : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectMatchLeft(id) {
+      if (matchMatchedIds.has(id)) return;
+      matchSelectedLeft = (matchSelectedLeft === id) ? null : id;
+      renderMatchBoard();
+    }
+
+    function selectMatchRight(rightId, btnEl) {
+      if (!matchSelectedLeft || matchMatchedIds.has(rightId)) return;
+      if (matchSelectedLeft === rightId) {
+        matchMatchedIds.add(rightId);
+        matchSelectedLeft = null;
+        recordAnswer(true, 12);
+        renderMatchBoard();
+        setMascotMessage(`Точное совпадение! +12 XP.`, true);
+
+        const set = MATCH_SETS[currentMatchSet];
+        if (matchMatchedIds.size === set.pairs.length) {
+          const fb = document.getElementById('match-feedback');
+          const fbTitle = document.getElementById('match-fb-title');
+          const fbDesc = document.getElementById('match-fb-desc');
+          if (fb && fbTitle && fbDesc) {
+            fb.className = `feedback-banner ok`;
+            fbTitle.textContent = `Набор «${set.title}» полностью пройден!`;
+            fbDesc.textContent = `Все 5 логических эквивалентностей определены верно. Переходите к следующему набору или проверьте себя в таблицах истинности.`;
+            fb.removeAttribute('hidden');
+          }
+        }
+      } else {
+        recordAnswer(false, 0);
+        if (btnEl) {
+          btnEl.classList.add('flash-error');
+          setTimeout(() => btnEl.classList.remove('flash-error'), 500);
+        }
+        setMascotMessage(`Эти формулы не эквивалентны. Попробуйте подставить A=1, B=0 для проверки!`, false);
+      }
+    }
+
+    /* =========================================================================
+       MODE 3: КОНСТРУКТОР ТАБЛИЦ ИСТИННОСТИ
+       ========================================================================= */
+    const TRUTH_PRESETS = [
+      { expr: `¬A ∨ B`, level: `Уровень A · 2 переменные` },
+      { expr: `(A ∧ B) ∨ ¬A`, level: `Уровень A · 2 переменные` },
+      { expr: `¬(A ∨ B) ↔ (¬A ∧ ¬B)`, level: `Уровень B · Проверка закона де Моргана` },
+      { expr: `(A → B) ∧ ¬B`, level: `Уровень B · Правило вывода` },
+      { expr: `(A ∧ B) → (A ∨ C)`, level: `Уровень C · 3 переменные (8 строк)` },
+      { expr: `(A ∨ ¬B) ∧ (B → C)`, level: `Уровень C · Сложное условие ОЗП` }
+    ];
+
+    let ttModel = {
+      vars: [],
+      cols: [],
+      rows: [],
+      userGrid: [],
+      checked: false
+    };
+
+    function buildTruthModelFromFormula(rawFormula, levelText) {
+      const errBanner = document.getElementById('tt-parse-error');
+      const errText = document.getElementById('tt-parse-error-text');
+      const badge = document.getElementById('tt-difficulty-badge');
+
+      try {
+        const ast = parseLogicFormula(rawFormula);
+        const varSet = new Set();
+        collectVars(ast, varSet);
+        const vars = Array.from(varSet).sort();
+        if (vars.length === 0) {
+          throw new Error(`В выражении должна быть хотя бы одна переменная (A, B или C).`);
+        }
+
+        const subs = [];
+        collectSubExpressions(ast, subs, new Set());
+        if (subs.length === 0) {
+          subs.push({ label: formatAst(ast, true), ast: ast });
+        }
+
+        const numRows = Math.pow(2, vars.length);
+        const rows = [];
+        const userGrid = [];
+
+        for (let r = 0; r < numRows; r++) {
+          const env = {};
+          vars.forEach((v, idx) => {
+            const bit = (r >> (vars.length - 1 - idx)) & 1;
+            env[v] = bit;
+          });
+          const expectedCols = subs.map((s) => evalAst(s.ast, env));
+          rows.push({ env: env, expected: expectedCols });
+          userGrid.push(subs.map(() => null));
+        }
+
+        ttModel = {
+          vars: vars,
+          cols: subs.map((s) => s.label),
+          rows: rows,
+          userGrid: userGrid,
+          checked: false
+        };
+
+        if (errBanner) errBanner.setAttribute('hidden', '');
+        if (badge) badge.textContent = levelText || `Пользовательское выражение · ${vars.length} перем.`;
+        renderTruthTable();
+        setTruthStatus(`Нажимайте на ячейки со знаком «?», чтобы переключать 0 и 1.`, '');
+      } catch (err) {
+        if (errBanner && errText) {
+          errText.textContent = `Ошибка разбора формулы: ${err.message}`;
+          errBanner.removeAttribute('hidden');
+        }
+      }
+    }
+
+    function selectTruthPreset(idxStr) {
+      const idx = Number(idxStr) || 0;
+      appState.truthPresetIndex = idx;
+      const preset = TRUTH_PRESETS[idx] || TRUTH_PRESETS[0];
+      const selectEl = document.getElementById('tt-preset-select');
+      const inputEl = document.getElementById('tt-custom-input');
+      if (selectEl) selectEl.value = String(idx);
+      if (inputEl) inputEl.value = preset.expr;
+      buildTruthModelFromFormula(preset.expr, preset.level);
+      saveAppState();
+    }
+
+    function insertLogicOp(op) {
+      const inputEl = document.getElementById('tt-custom-input');
+      if (!inputEl) return;
+      const start = inputEl.selectionStart || inputEl.value.length;
+      const end = inputEl.selectionEnd || inputEl.value.length;
+      const val = inputEl.value;
+      inputEl.value = val.slice(0, start) + op + val.slice(end);
+      inputEl.focus();
+      const caret = start + op.length;
+      inputEl.setSelectionRange(caret, caret);
+    }
+
+    function buildCustomTruthTable() {
+      const inputEl = document.getElementById('tt-custom-input');
+      if (!inputEl) return;
+      buildTruthModelFromFormula(inputEl.value, `Своя формула`);
+    }
+
+    function renderTruthTable() {
+      const thead = document.getElementById('tt-thead');
+      const tbody = document.getElementById('tt-tbody');
+      if (!thead || !tbody) return;
+
+      const varHeaders = ttModel.vars.map((v) => `<th>${v}</th>`).join('');
+      const colHeaders = ttModel.cols.map((c, idx) => {
+        const isLast = idx === ttModel.cols.length - 1;
+        return `<th class="${isLast ? 'final-col' : 'inter-col'}">${c}</th>`;
+      }).join('');
+      thead.innerHTML = `<tr>${varHeaders}${colHeaders}</tr>`;
+
+      tbody.innerHTML = ttModel.rows.map((row, rIdx) => {
+        const varCells = ttModel.vars.map((v) => `<td class="tt-var-cell">${row.env[v]}</td>`).join('');
+        const editCells = ttModel.cols.map((c, cIdx) => {
+          const val = ttModel.userGrid[rIdx][cIdx];
+          const display = val === null ? '?' : String(val);
+          let statusCls = '';
+          if (ttModel.checked) {
+            statusCls = (val === row.expected[cIdx]) ? 'cell-ok' : 'cell-bad';
+          }
+          return `
+            <td>
+              <button type="button"
+                class="tt-cell-btn ${statusCls}"
+                data-val="${val === null ? '' : val}"
+                aria-label="Строка ${rIdx + 1}, столбец ${c}, значение ${val === null ? 'не задано' : val}"
+                onclick="toggleTruthCell(${rIdx}, ${cIdx})">${display}</button>
+            </td>
+          `;
+        }).join('');
+        return `<tr>${varCells}${editCells}</tr>`;
+      }).join('');
+    }
+
+    function toggleTruthCell(rIdx, cIdx) {
+      const cur = ttModel.userGrid[rIdx][cIdx];
+      ttModel.userGrid[rIdx][cIdx] = cur === null ? 0 : (cur === 0 ? 1 : 0);
+      ttModel.checked = false;
+      renderTruthTable();
+    }
+
+    function clearTruthTable() {
+      ttModel.userGrid = ttModel.rows.map(() => ttModel.cols.map(() => null));
+      ttModel.checked = false;
+      renderTruthTable();
+      setTruthStatus(`Ячейки очищены. Заполните таблицу заново.`, '');
+    }
+
+    function hintTruthRow() {
+      // Find first incomplete or incorrect row
+      let targetRow = -1;
+      for (let r = 0; r < ttModel.rows.length; r++) {
+        for (let c = 0; c < ttModel.cols.length; c++) {
+          if (ttModel.userGrid[r][c] !== ttModel.rows[r].expected[c]) {
+            targetRow = r;
+            break;
+          }
+        }
+        if (targetRow !== -1) break;
+      }
+      if (targetRow === -1) {
+        setTruthStatus(`Все строки уже заполнены абсолютно верно!`, 'ok');
+        return;
+      }
+      ttModel.userGrid[targetRow] = ttModel.rows[targetRow].expected.slice();
+      ttModel.checked = false;
+      renderTruthTable();
+      const envDesc = ttModel.vars.map((v) => `${v}=${ttModel.rows[targetRow].env[v]}`).join(', ');
+      setTruthStatus(`Подсказка: заполнена строка ${targetRow + 1} (${envDesc}).`, 'ok');
+      setMascotMessage(`Я заполнил строку ${targetRow + 1} для набора (${envDesc}). Попробуйте продолжить по аналогии!`, false);
+    }
+
+    function setTruthStatus(msg, cls) {
+      const el = document.getElementById('tt-status-msg');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `tt-status-msg ${cls || ''}`;
+    }
+
+    function checkTruthTable() {
+      let totalCells = 0;
+      let emptyCells = 0;
+      let correctCells = 0;
+
+      for (let r = 0; r < ttModel.rows.length; r++) {
+        for (let c = 0; c < ttModel.cols.length; c++) {
+          totalCells += 1;
+          const u = ttModel.userGrid[r][c];
+          if (u === null) emptyCells += 1;
+          else if (u === ttModel.rows[r].expected[c]) correctCells += 1;
+        }
+      }
+
+      if (emptyCells > 0) {
+        ttModel.checked = true;
+        renderTruthTable();
+        setTruthStatus(`Остались незаполненные ячейки (${emptyCells}). Заполните все «?» и проверьте снова.`, 'bad');
+        return;
+      }
+
+      ttModel.checked = true;
+      renderTruthTable();
+
+      if (correctCells === totalCells) {
+        recordAnswer(true, 30);
+        setTruthStatus(`Браво! Все ${totalCells} ячеек заполнены безошибочно (+30 XP)!`, 'ok');
+        setMascotMessage(`Идеальная таблица истинности! Вы уверенно справляетесь с составными высказываниями.`, true);
+      } else {
+        recordAnswer(false, 0);
+        setTruthStatus(`Верно ${correctCells} из ${totalCells} ячеек. Ошибки подсвечены красным — исправьте их и проверьте снова.`, 'bad');
+        setMascotMessage(`Есть небольшие неточности в ${totalCells - correctCells} ячейках. Проверьте приоритет операций: ¬ → ∧ → ∨ → → → ↔.`, false);
+      }
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS & INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('keydown', (e) => {
+      if (appState.activeMode !== 'duel' || !duelState.active) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === '1' || e.key === 'ArrowLeft') {
+        if (!duelState.awaitingNext) answerDuel(1);
+      } else if (e.key === '0' || e.key === 'ArrowRight') {
+        if (!duelState.awaitingNext) answerDuel(0);
+      } else if (e.key === 'Enter' && duelState.awaitingNext) {
+        nextDuelQuestion();
+      }
+    });
+
+    async function initApp() {
+      await loadAppState();
+      updateTelemetryUI();
+      setDuelDifficulty(appState.duelDiff || 'A');
+      renderBooleanQuiz();
+      loadMatchSet(appState.currentMatchSet || 0);
+      switchBooleanSub(appState.booleanSub || 'quiz');
+      selectTruthPreset(appState.truthPresetIndex || 0);
+      switchMode(appState.activeMode || 'duel');
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

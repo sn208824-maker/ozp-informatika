@@ -1,0 +1,3464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>День 3. Архитектура ЭВМ и операционные системы — Интерактивная игра</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Core Palette: NAVY, Turquoise, White, Noble Gold */
+      --background: #F4F7FB;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #E9EFF8;
+      --surface-container-high: #DCE6F4;
+
+      /* Navy Hero & Dark Console Wells */
+      --navy-deep: #0D1B3E;
+      --navy-mid: #162B5B;
+      --navy-light: #243F7D;
+      --on-navy: #FFFFFF;
+      --on-navy-muted: #CBD7EE;
+
+      /* Ink on Light Surfaces */
+      --on-surface: #0F1D3A;
+      --on-surface-variant: #46587A;
+
+      /* Borders & Rules */
+      --outline: #9FB1CE;
+      --outline-variant: #D5E0F0;
+
+      /* Turquoise Accents (Primary) */
+      --primary: #0E7490;
+      --primary-hover: #0B5D74;
+      --primary-bright: #14B8A6;
+      --primary-glow: #2DD4BF;
+      --on-primary: #FFFFFF;
+      --primary-container: #CCFBF1;
+      --on-primary-container: #0B4F5C;
+
+      /* Secondary (Navy Action) */
+      --secondary: #162B5B;
+      --on-secondary: #FFFFFF;
+
+      /* Noble Gold (Tertiary / Ornament / Achievement) */
+      --tertiary: #D4AF37;
+      --gold-bright: #F4CE59;
+      --gold-deep: #9E7812;
+      --gold-text: #8A6406;
+      --gold-soft: #FEF6DC;
+      --on-gold: #0D1B3E;
+
+      /* Semantic */
+      --positive: #0F766E;
+      --positive-bg: #CCFBF1;
+      --warning: #B45309;
+      --warning-bg: #FEF3C7;
+      --error: #C53030;
+      --error-bg: #FEE2E2;
+      --on-error: #FFFFFF;
+
+      /* Data Series */
+      --data-1: #0E7490;
+      --data-2: #D4AF37;
+      --data-3: #162B5B;
+      --data-4: #14B8A6;
+      --data-context: #B8C7DF;
+
+      /* Focus Ring */
+      --focus: #14B8A6;
+
+      /* Typography */
+      --font-headline: 'Nunito', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & 3D Cartoon Depth */
+      --rounded: 1rem;
+      --rounded-lg: 1.5rem;
+      --rounded-full: 9999px;
+
+      --shadow-card: 0 10px 26px rgba(13, 27, 62, 0.08), 0 4px 0 rgba(22, 43, 91, 0.08);
+      --shadow-card-hover: 0 14px 32px rgba(14, 116, 144, 0.16), 0 5px 0 rgba(14, 116, 144, 0.16);
+      --shadow-turquoise: 0 8px 22px rgba(14, 116, 144, 0.22), 0 4px 0 rgba(11, 93, 116, 0.35);
+      --shadow-gold: 0 8px 22px rgba(212, 175, 55, 0.28), 0 4px 0 rgba(158, 120, 18, 0.38);
+      --shadow-navy: 0 10px 26px rgba(13, 27, 62, 0.32), 0 4px 0 rgba(8, 18, 41, 0.45);
+      --inner-highlight: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      --inner-dark-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --board-glow: radial-gradient(circle at 50% 25%, rgba(20, 184, 166, 0.22), transparent 65%);
+      --hero-glow: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.22), transparent 45%),
+                   radial-gradient(circle at 12% 85%, rgba(212, 175, 55, 0.16), transparent 45%);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Banner — Premium 3D Navy + Kazakh Ornament + Mascot */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy-mid) 65%, var(--navy-light) 100%);
+      background-image: var(--hero-glow), linear-gradient(145deg, var(--navy-deep) 0%, var(--navy-mid) 65%, var(--navy-light) 100%);
+      color: var(--on-navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-navy), var(--inner-dark-highlight);
+      border: 2px solid var(--tertiary);
+      overflow: hidden;
+    }
+
+    .ornament-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 22px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .ornament-strip.top { top: 0; }
+    .ornament-strip.bottom { bottom: 0; transform: scaleY(-1); }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: center;
+      padding-block: var(--space-sm);
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--gold-soft);
+      color: var(--on-gold);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--gold-bright);
+      box-shadow: var(--inner-highlight);
+    }
+
+    .kicker-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: rgba(20, 184, 166, 0.16);
+      color: var(--primary-glow);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-navy);
+      letter-spacing: -0.015em;
+    }
+    .hero-title span.gold-accent {
+      color: var(--gold-bright);
+    }
+
+    .hero-subtitle {
+      color: var(--on-navy-muted);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+      font-size: var(--body-size);
+    }
+
+    /* Mastery HUD Bar */
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .hud-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--inner-dark-highlight);
+    }
+
+    .hud-chip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-navy-muted);
+      display: block;
+    }
+
+    .hud-chip-value {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .hud-chip-value.teal {
+      color: var(--primary-glow);
+    }
+
+    .mascot-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: center;
+      min-width: 190px;
+      box-shadow: var(--inner-dark-highlight);
+    }
+
+    .mascot-speech {
+      font-size: 0.8125rem;
+      color: var(--on-navy);
+      background: rgba(14, 116, 144, 0.45);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      max-width: 210px;
+      line-height: 1.35;
+    }
+
+    /* Kazakh Divider */
+    .kazakh-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--gold-text);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .kazakh-divider::before,
+    .kazakh-divider::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--tertiary), transparent);
+    }
+
+    /* Top Control Bar & Mode Switcher */
+    .mode-nav-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .mode-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+
+    .mode-tab:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--primary-bright);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(145deg, var(--navy-deep), var(--navy-mid));
+      color: var(--on-navy);
+      border-color: var(--tertiary);
+      box-shadow: var(--shadow-navy), var(--inner-dark-highlight);
+    }
+
+    .mode-tab-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--inner-highlight);
+    }
+
+    .mode-tab.active .mode-tab-icon {
+      background: linear-gradient(145deg, var(--primary-bright), var(--primary));
+      color: var(--on-primary);
+    }
+
+    .mode-tab-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .mode-tab-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .mode-tab.active .mode-tab-kicker {
+      color: var(--gold-bright);
+    }
+
+    .mode-tab-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .mode-tab-status {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .mode-tab.active .mode-tab-status {
+      color: var(--on-navy-muted);
+    }
+
+    /* Utility Actions Row */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+    }
+
+    .ozp-rank-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border: 1px solid var(--tertiary);
+    }
+
+    .utility-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tactile 3D Cartoon Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded-full);
+      padding: 0.625rem 1.25rem;
+      min-height: 44px;
+      border: 0;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--primary-bright) 0%, var(--primary) 100%);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-turquoise), var(--inner-highlight);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, var(--primary-bright) 0%, var(--primary-hover) 100%);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--tertiary) 100%);
+      color: var(--on-gold);
+      box-shadow: var(--shadow-gold), var(--inner-highlight);
+    }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background: linear-gradient(180deg, var(--navy-light) 0%, var(--navy-deep) 100%);
+      color: var(--on-navy);
+      box-shadow: var(--shadow-navy), var(--inner-dark-highlight);
+    }
+    .btn-navy:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      padding: 0.5rem 1rem;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.375rem 0.875rem;
+      font-size: 0.8125rem;
+    }
+
+    /* Mode Panels */
+    .mode-panel {
+      display: none;
+      animation: panelEnter var(--dur-long) var(--ease-out);
+    }
+    .mode-panel.active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3D Card Container */
+    .card-3d {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: 0.9375rem;
+    }
+
+    /* Sub-mode Segmented Pill */
+    .segmented-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      gap: var(--space-xs);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.875rem;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      min-height: 38px;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .seg-btn.active {
+      background: var(--navy-deep);
+      color: var(--gold-bright);
+      box-shadow: 0 3px 8px rgba(13, 27, 62, 0.25);
+    }
+
+    /* ============================================================
+       MODE 1: СБОРЩИК ПК И АРХИТЕКТУРА
+       ============================================================ */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .motherboard-stage {
+      position: relative;
+      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      background-image: var(--board-glow), linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--tertiary);
+      box-shadow: var(--shadow-navy), var(--inner-dark-highlight);
+      color: var(--on-navy);
+    }
+
+    .board-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .board-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-glow);
+      font-weight: 700;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    .board-slot {
+      position: relative;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px dashed rgba(45, 212, 191, 0.45);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-navy);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .board-slot:hover {
+      background: rgba(20, 184, 166, 0.14);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    .board-slot.ready-target {
+      border-style: solid;
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.16);
+      box-shadow: 0 0 0 3px rgba(244, 206, 89, 0.25);
+    }
+
+    .board-slot.filled {
+      border-style: solid;
+      border-color: var(--primary-bright);
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.45), rgba(13, 27, 62, 0.85));
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.22), var(--inner-dark-highlight);
+    }
+
+    .board-slot.cycle-active {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(244, 206, 89, 0.55), 0 8px 24px rgba(212, 175, 55, 0.35);
+      transform: scale(1.02);
+    }
+
+    .board-slot.wrong-shake {
+      animation: gentleShake 320ms var(--ease-out);
+      border-color: var(--error);
+      background: rgba(197, 48, 48, 0.25);
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .slot-code {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .slot-role {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-navy-muted);
+      line-height: 1.35;
+    }
+
+    .slot-filled-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-navy);
+    }
+
+    /* Bus Visual Strip */
+    .bus-strip {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: rgba(13, 27, 62, 0.75);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-glow);
+    }
+
+    .tray-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .component-tray {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .part-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .part-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .part-card.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-turquoise);
+      transform: translateY(-3px);
+    }
+
+    .part-card.placed {
+      opacity: 0.45;
+      background: var(--surface-container);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .part-card-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .part-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--navy-mid), var(--navy-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--inner-dark-highlight);
+    }
+
+    .part-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+    }
+
+    .part-tag {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 5px solid var(--primary);
+      background: var(--surface-container);
+      font-size: 0.9375rem;
+    }
+    .feedback-banner.success {
+      background: var(--positive-bg);
+      border-left-color: var(--positive);
+      color: var(--on-primary-container);
+    }
+    .feedback-banner.error {
+      background: var(--error-bg);
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+    .feedback-banner.gold {
+      background: var(--gold-soft);
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    /* Cycle Simulator Bar */
+    .cycle-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .cycle-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .cycle-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .cycle-pill.active {
+      background: var(--gold-bright);
+      color: var(--on-gold);
+      border-color: var(--gold-deep);
+    }
+
+    /* Stage 1B: Principles & Generations Matching */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .match-column {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .match-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .match-item:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .match-item.selected {
+      background: var(--gold-soft);
+      border-color: var(--tertiary);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .match-item.matched {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* ============================================================
+       MODE 2: ТАКТОВЫЙ ВИКТОРИННЫЙ СПРИНТ
+       ============================================================ */
+    .sprint-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .sprint-hud {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .metric-val.teal { color: var(--primary); }
+    .metric-val.gold { color: var(--gold-text); }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary-bright), var(--gold-bright));
+      border-radius: var(--rounded-full);
+      transition: width 250ms linear;
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .diff-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .diff-A { background: var(--positive-bg); color: var(--on-primary-container); border: 1px solid var(--primary-bright); }
+    .diff-B { background: var(--gold-soft); color: var(--gold-text); border: 1px solid var(--tertiary); }
+    .diff-C { background: var(--navy-deep); color: var(--gold-bright); border: 1px solid var(--tertiary); }
+
+    .quiz-question-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 56px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--surface-container);
+    }
+
+    .option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+    }
+
+    .option-btn.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .option-key {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--navy-deep);
+      color: var(--gold-bright);
+      font-family: var(--font-label);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       MODE 3: СИСТЕМНЫЙ ДИСПЕТЧЕР (СИМУЛЯТОР ОС)
+       ============================================================ */
+    .dispatcher-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .os-console {
+      background: linear-gradient(160deg, var(--navy-deep), var(--navy-mid));
+      color: var(--on-navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--tertiary);
+      box-shadow: var(--shadow-navy), var(--inner-dark-highlight);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .os-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .telemetry-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .telemetry-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .telemetry-fill {
+      height: 100%;
+      background: var(--primary-bright);
+      border-radius: var(--rounded-full);
+      transition: width 250ms var(--ease-out), background-color 250ms;
+    }
+    .telemetry-fill.warn { background: var(--gold-bright); }
+    .telemetry-fill.danger { background: var(--error); }
+
+    .cores-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .cpu-core-slot {
+      background: rgba(13, 27, 62, 0.78);
+      border: 2px solid var(--primary-bright);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .cpu-core-slot.idle {
+      border-style: dashed;
+      border-color: rgba(203, 215, 238, 0.35);
+    }
+
+    .process-queue-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .proc-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .proc-card.critical {
+      border-color: var(--tertiary);
+      background: var(--gold-soft);
+    }
+
+    .proc-card.rogue {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .proc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .proc-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .proc-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .proc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .event-log {
+      background: rgba(13, 27, 62, 0.85);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-navy-muted);
+      max-height: 170px;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Footer & Grounding Note */
+    .source-footer {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .achievement-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .ach-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .ach-pill.unlocked {
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border-color: var(--tertiary);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-inner,
+      .builder-layout,
+      .dispatcher-layout {
+        grid-template-columns: 1fr;
+      }
+      .mode-nav-bar {
+        grid-template-columns: 1fr;
+      }
+      .sprint-hud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-banner,
+      .card-3d,
+      .quiz-card {
+        padding: var(--space-md);
+      }
+      .board-grid,
+      .component-tray,
+      .matching-grid,
+      .options-grid,
+      .os-telemetry-grid,
+      .cores-row {
+        grid-template-columns: 1fr;
+      }
+      .sprint-hud {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO HEADER: NAVY + GOLD KAZAKH ORNAMENT + 3D CARTOON MASCOT -->
+    <header class="hero-banner">
+      <!-- Top Repeating Kazakh "Қошқар мүйіз" Border -->
+      <svg class="ornament-strip top" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="koshkar-border-top" width="60" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0,18 L10,18 C15,18 18,12 14,7 C11,4 6,5 6,9 C6,12 9,13 11,11 M30,4 L24,12 L30,18 L36,12 Z M60,18 L50,18 C45,18 42,12 46,7 C49,4 54,5 54,9 C54,12 51,13 49,11" fill="none" stroke="var(--gold-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="30" cy="11" r="2.2" fill="var(--primary-glow)"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="22" fill="url(#koshkar-border-top)"/>
+      </svg>
+
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker-row">
+            <span class="kicker-pill">День 3 • Закрепление материала</span>
+            <span class="kicker-outline">ОЗП «Информатика» • Тема 02: Компьютерные системы</span>
+          </div>
+          <h1 class="hero-title">Архитектура ЭВМ и <span class="gold-accent">операционные системы</span></h1>
+          <p class="hero-subtitle">
+            Трёхрежимный образовательный тренажёр в стиле 3D-лаборатории: соберите компьютер по принципам фон Неймана, проверьте скорость реакции на уровнях сложности А, В и С и удержите ядро ОС под нагрузкой.
+          </p>
+
+          <div class="hud-stats">
+            <div class="hud-chip">
+              <div>
+                <span class="hud-chip-label">ОБЩИЙ ОПЫТ (XP)</span>
+                <span class="hud-chip-value" id="hud-xp">0 XP</span>
+              </div>
+            </div>
+            <div class="hud-chip">
+              <div>
+                <span class="hud-chip-label">ГОТОВНОСТЬ К ОЗП</span>
+                <span class="hud-chip-value teal" id="hud-readiness">0%</span>
+              </div>
+            </div>
+            <div class="hud-chip">
+              <div>
+                <span class="hud-chip-label">КВАЛИФИКАЦИЯ ДНЯ 3</span>
+                <span class="hud-chip-value" id="hud-rank">Старт</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Educational Cartoon Mascot ("Айбар-CPU") -->
+        <div class="mascot-card">
+          <svg width="118" height="118" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <radialGradient id="bot-body" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="var(--primary-glow)"/>
+                <stop offset="55%" stop-color="var(--primary)"/>
+                <stop offset="100%" stop-color="var(--navy-deep)"/>
+              </radialGradient>
+              <linearGradient id="gold-trim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--gold-bright)"/>
+                <stop offset="100%" stop-color="var(--gold-deep)"/>
+              </linearGradient>
+              <linearGradient id="visor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--navy-mid)"/>
+                <stop offset="100%" stop-color="var(--navy-deep)"/>
+              </linearGradient>
+            </defs>
+            <!-- Gold Kazakh Crown Ornament on Helmet -->
+            <path d="M40,22 C33,12 24,18 28,25 C31,29 36,27 37,24 M80,22 C87,12 96,18 92,25 C89,29 84,27 83,24" fill="none" stroke="url(#gold-trim)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="60" cy="14" r="5" fill="url(#gold-trim)"/>
+            <line x1="60" y1="19" x2="60" y2="27" stroke="url(#gold-trim)" stroke-width="3"/>
+            <!-- Pins -->
+            <rect x="14" y="45" width="10" height="7" rx="3" fill="url(#gold-trim)"/>
+            <rect x="14" y="60" width="10" height="7" rx="3" fill="url(#gold-trim)"/>
+            <rect x="96" y="45" width="10" height="7" rx="3" fill="url(#gold-trim)"/>
+            <rect x="96" y="60" width="10" height="7" rx="3" fill="url(#gold-trim)"/>
+            <!-- 3D Rounded CPU Head -->
+            <rect x="24" y="27" width="72" height="64" rx="18" fill="url(#bot-body)" stroke="url(#gold-trim)" stroke-width="3.5"/>
+            <!-- Specular Gloss -->
+            <ellipse cx="45" cy="35" rx="14" ry="4" fill="var(--on-navy)" opacity="0.28"/>
+            <!-- Visor Screen -->
+            <rect x="33" y="40" width="54" height="34" rx="10" fill="url(#visor-grad)" stroke="var(--primary-glow)" stroke-width="1.8"/>
+            <!-- Expressive Pixar-like Eyes -->
+            <circle cx="48" cy="55" r="6.5" fill="var(--primary-glow)"/>
+            <circle cx="72" cy="55" r="6.5" fill="var(--primary-glow)"/>
+            <circle cx="46" cy="53" r="2.2" fill="var(--on-navy)"/>
+            <circle cx="70" cy="53" r="2.2" fill="var(--on-navy)"/>
+            <!-- Friendly Smile -->
+            <path d="M52,65 Q60,71 68,65" fill="none" stroke="var(--gold-bright)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Collar / Torso Base -->
+            <rect x="38" y="92" width="44" height="16" rx="8" fill="url(#gold-trim)"/>
+            <path d="M48,100 Q54,95 60,100 Q66,105 72,100" fill="none" stroke="var(--navy-deep)" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div class="mascot-speech" id="mascot-speech">Привет! Я Айбар-CPU. Выбирай режим и прокачай архитектуру ЭВМ!</div>
+        </div>
+      </div>
+
+      <!-- Bottom Repeating Kazakh Border -->
+      <svg class="ornament-strip bottom" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="1200" height="22" fill="url(#koshkar-border-top)"/>
+      </svg>
+    </header>
+
+    <!-- UTILITY BAR: ОЗП THRESHOLD TRACK + SOUND + EXPORT + RESET -->
+    <div class="utility-bar">
+      <div class="ozp-rank-track">
+        <span class="rank-badge" id="ozp-next-goal">Пороги ОЗП: Педагог 50% • Модератор 60% • Эксперт 70% • Исследователь 80% • Мастер 90%</span>
+      </div>
+      <div class="utility-buttons">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-sound-toggle" onclick="toggleSound()">
+          <i data-lucide="volume-2" width="16" height="16" aria-hidden="true"></i>
+          <span id="sound-label">Звук: Вкл</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="exportProgressCsv()">
+          <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+          <span>Экспорт CSV</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-all" onclick="resetAllProgress(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          <span>Сбросить прогресс</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-MODE SELECTOR -->
+    <nav class="mode-nav-bar" aria-label="Режимы игры">
+      <button type="button" class="mode-tab active" id="tab-mode-1" onclick="switchMode(1)">
+        <div class="mode-tab-icon">
+          <i data-lucide="cpu" width="24" height="24" aria-hidden="true"></i>
+        </div>
+        <div class="mode-tab-meta">
+          <span class="mode-tab-kicker">РЕЖИМ 1 • ТРЕНАЖЁР</span>
+          <span class="mode-tab-title">Сборщик ПК и архитектура</span>
+          <span class="mode-tab-status" id="status-mode-1">Узлы: 0/8 • Принципы: 0/5</span>
+        </div>
+      </button>
+
+      <button type="button" class="mode-tab" id="tab-mode-2" onclick="switchMode(2)">
+        <div class="mode-tab-icon">
+          <i data-lucide="zap" width="24" height="24" aria-hidden="true"></i>
+        </div>
+        <div class="mode-tab-meta">
+          <span class="mode-tab-kicker">РЕЖИМ 2 • НА ВРЕМЯ</span>
+          <span class="mode-tab-title">Тактовый викторинный спринт</span>
+          <span class="mode-tab-status" id="status-mode-2">Рекорд: 0 баллов</span>
+        </div>
+      </button>
+
+      <button type="button" class="mode-tab" id="tab-mode-3" onclick="switchMode(3)">
+        <div class="mode-tab-icon">
+          <i data-lucide="sliders" width="24" height="24" aria-hidden="true"></i>
+        </div>
+        <div class="mode-tab-meta">
+          <span class="mode-tab-kicker">РЕЖИМ 3 • СИМУЛЯТОР ОС</span>
+          <span class="mode-tab-title">Системный диспетчер</span>
+          <span class="mode-tab-status" id="status-mode-3">Лучшая смена: 0 задач</span>
+        </div>
+      </button>
+    </nav>
+
+    <div class="kazakh-divider" aria-hidden="true">ҚОШҚАР МҮЙІЗ • АРЕНА ТРЕНАЖЁРОВ</div>
+
+    <!-- ============================================================
+         MODE 1 PANEL: СБОРЩИК ПК И АРХИТЕКТУРА
+         ============================================================ -->
+    <section class="mode-panel active" id="panel-mode-1" aria-labelledby="tab-mode-1">
+      <div class="card-3d">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Режим 1. Сборщик ПК и архитектура фон Неймана</h2>
+            <p class="section-lede">Установите все 8 узлов ЭВМ на системную плату (кликом или перетаскиванием) и сопоставьте принципы фон Неймана с поколениями вычислительной техники.</p>
+          </div>
+          <div class="segmented-pills" role="tablist" aria-label="Этапы режима 1">
+            <button type="button" class="seg-btn active" id="subtab-1a" onclick="switchMode1Stage('board')">1А. Сборка платы (0/8)</button>
+            <button type="button" class="seg-btn" id="subtab-1b" onclick="switchMode1Stage('principles')">1Б. Принципы и поколения</button>
+          </div>
+        </div>
+
+        <!-- Stage 1A: Motherboard Assembly -->
+        <div id="stage-1a">
+          <div class="builder-layout">
+            <!-- Left: Interactive Navy Motherboard -->
+            <div class="motherboard-stage">
+              <div class="board-topbar">
+                <span class="board-badge">АРХИТЕКТУРНАЯ ПЛАТА • МАГИСТРАЛЬНО-МОДУЛЬНЫЙ ПРИНЦИП</span>
+                <button type="button" class="btn btn-gold btn-sm" onclick="resetBoardStage()">Очистить плату</button>
+              </div>
+              <div class="board-grid" id="motherboard-grid">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- Right: Component Tray + Feedback + Fetch-Decode-Execute Stepper -->
+            <div class="tray-panel">
+              <div class="feedback-banner gold" id="builder-feedback">
+                Выберите компонент ниже (или перетащите мышью) и нажмите на подходящий слот на синей плате.
+              </div>
+
+              <div class="component-tray" id="component-tray">
+                <!-- Populated dynamically by JS -->
+              </div>
+
+              <div class="cycle-panel">
+                <div>
+                  <strong style="display:block; font-family:var(--font-headline);">Командный цикл процессора</strong>
+                  <span style="font-size:0.8125rem; color:var(--on-surface-variant);" id="cycle-caption">Соберите АЛУ, УУ и ОЗУ, чтобы запустить пошаговый такт команды.</span>
+                </div>
+                <div class="cycle-steps" id="cycle-steps">
+                  <span class="cycle-pill" data-step="0">1. Выборка (Fetch)</span>
+                  <span class="cycle-pill" data-step="1">2. Декодирование</span>
+                  <span class="cycle-pill" data-step="2">3. Исполнение (АЛУ)</span>
+                  <span class="cycle-pill" data-step="3">4. Запись результата</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-cycle-step" onclick="stepInstructionCycle()">
+                  <i data-lucide="play" width="15" height="15" aria-hidden="true"></i>
+                  <span>Следующий такт</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 1B: Von Neumann Principles & Generations Matching -->
+        <div id="stage-1b" style="display:none;">
+          <div class="section-header-row">
+            <div class="feedback-banner gold" id="principles-feedback" style="flex:1;">
+              Выберите принцип фон Неймана или поколение ЭВМ слева, затем подберите точное описание справа.
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetPrinciplesStage()">Перемешать карточки</button>
+          </div>
+          <div class="matching-grid">
+            <div class="match-column" id="match-left-col"></div>
+            <div class="match-column" id="match-right-col"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 2 PANEL: ТАКТОВЫЙ ВИКТОРИННЫЙ СПРИНТ
+         ============================================================ -->
+    <section class="mode-panel" id="panel-mode-2" aria-labelledby="tab-mode-2">
+      <div class="sprint-shell">
+        <div class="card-3d">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title">Режим 2. Тактовый викторинный спринт</h2>
+              <p class="section-lede">Тренировка в темпе ОЗП (в среднем 1–1,6 мин на задание). Вопросы разделены по спецификации на уровни А (26%), В (60%) и С (14%).</p>
+            </div>
+            <div class="segmented-pills">
+              <button type="button" class="seg-btn active" id="sprint-len-10" onclick="selectSprintMode(10)">Блиц (10 вопросов • 120 с)</button>
+              <button type="button" class="seg-btn" id="sprint-len-15" onclick="selectSprintMode(15)">Марафон ОЗП (15 вопросов • 180 с)</button>
+            </div>
+          </div>
+
+          <div class="sprint-hud">
+            <div class="metric-tile">
+              <span class="metric-label">ОСТАТОК ТАКТОВ</span>
+              <span class="metric-val teal" id="sprint-timer">120 с</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">ВОПРОС</span>
+              <span class="metric-val" id="sprint-progress">0 / 10</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">БАЛЛЫ (ОЗП)</span>
+              <span class="metric-val gold" id="sprint-score">0</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">ТУРБО-СЕРИЯ</span>
+              <span class="metric-val teal" id="sprint-streak">x1</span>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-md);">
+            <div class="timer-bar-track">
+              <div class="timer-bar-fill" id="sprint-timer-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Arena -->
+        <div class="quiz-card" id="sprint-arena">
+          <div id="sprint-start-view" style="display:grid; gap:var(--space-md); justify-items:start;">
+            <h3 style="margin:0; font-family:var(--font-headline); font-size:1.35rem;">Готовы проверить скорость и точность?</h3>
+            <p style="margin:0; color:var(--on-surface-variant); max-width:65ch;">
+              За каждый правильный ответ начисляется 1 балл ОЗП и бонусный опыт XP за серию без ошибок. После ответа сразу открывается методический разбор. Можно отвечать клавишами 1–4.
+            </p>
+            <button type="button" class="btn btn-primary" onclick="startSprint()">
+              <i data-lucide="play" width="18" height="18" aria-hidden="true"></i>
+              <span>Запустить тактовый спринт</span>
+            </button>
+          </div>
+
+          <div id="sprint-question-view" style="display:none; gap:var(--space-lg);">
+            <div class="quiz-meta-row">
+              <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:center;">
+                <span class="diff-badge diff-A" id="q-diff-badge">Уровень А (Базовый)</span>
+                <span class="kicker-outline" style="color:var(--primary); border-color:var(--outline);" id="q-topic-badge">Процессор</span>
+              </div>
+              <span style="font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant);" id="q-number-label">Задание 1</span>
+            </div>
+
+            <h3 class="quiz-question-text" id="q-text">Текст вопроса</h3>
+
+            <div class="options-grid" id="q-options"></div>
+
+            <div class="feedback-banner" id="q-explanation" style="display:none;"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="abortSprint()">Завершить досрочно</button>
+              <button type="button" class="btn btn-gold" id="btn-next-question" style="display:none;" onclick="nextSprintQuestion()">
+                <span>Следующий вопрос</span>
+                <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="sprint-result-view" style="display:none; gap:var(--space-lg);">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 3 PANEL: СИСТЕМНЫЙ ДИСПЕТЧЕР (СИМУЛЯТОР ОС)
+         ============================================================ -->
+    <section class="mode-panel" id="panel-mode-3" aria-labelledby="tab-mode-3">
+      <div class="card-3d">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Режим 3. Системный диспетчер — Ядро ОС</h2>
+            <p class="section-lede">Управляйте 2 ядрами ЦП и 16 ГБ оперативной памяти: запускайте критичные задачи, переводите ожидание I/O в фон, завершайте зависшие процессы и не допускайте перегрузки Swap.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+            <button type="button" class="btn btn-primary" id="btn-os-start" onclick="toggleOsSimulation()">
+              <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+              <span id="os-start-label">Запустить смену (60 с)</span>
+            </button>
+            <button type="button" class="btn btn-navy btn-sm" id="btn-os-step" onclick="stepOsTick()">
+              <i data-lucide="step-forward" width="15" height="15" aria-hidden="true"></i>
+              <span>+1 такт</span>
+            </button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-os-gc" onclick="clearOsCache()">
+              <i data-lucide="sparkles" width="15" height="15" aria-hidden="true"></i>
+              <span>Очистить кэш</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dispatcher-layout">
+          <!-- Left: Deep Navy Kernel Console -->
+          <div class="os-console">
+            <div class="os-telemetry-grid">
+              <div class="telemetry-box">
+                <span class="hud-chip-label">ОЗУ (RAM 16 ГБ)</span>
+                <span class="hud-chip-value teal" id="os-ram-text">2.0 / 16 ГБ</span>
+                <div class="telemetry-bar"><div class="telemetry-fill" id="os-ram-bar" style="width:12.5%"></div></div>
+              </div>
+              <div class="telemetry-box">
+                <span class="hud-chip-label">СТАБИЛЬНОСТЬ ОС</span>
+                <span class="hud-chip-value" id="os-health-text">100%</span>
+                <div class="telemetry-bar"><div class="telemetry-fill" id="os-health-bar" style="width:100%"></div></div>
+              </div>
+              <div class="telemetry-box">
+                <span class="hud-chip-label">СМЕНА • ВЫПОЛНЕНО</span>
+                <span class="hud-chip-value" id="os-score-text">60 с • 0 задач</span>
+                <div class="telemetry-bar"><div class="telemetry-fill" id="os-time-bar" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <div class="cores-row">
+              <div class="cpu-core-slot idle" id="os-core-0">
+                <span class="slot-code">ЯДРО ЦП #1</span>
+                <span class="slot-role">Свободно — назначьте задачу из очереди</span>
+              </div>
+              <div class="cpu-core-slot idle" id="os-core-1">
+                <span class="slot-code">ЯДРО ЦП #2</span>
+                <span class="slot-role">Свободно — назначьте задачу из очереди</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span style="font-family:var(--font-label); font-size:0.75rem; color:var(--primary-glow);" id="os-swap-status">Swap-файл: не активен (быстрый доступ в ОЗУ)</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-auto-rr" onclick="toggleAutoRoundRobin()">
+                <span>Авто-планировщик (Round-Robin): Выкл</span>
+              </button>
+            </div>
+
+            <div>
+              <span class="hud-chip-label" style="margin-bottom:var(--space-xs);">ЖУРНАЛ ЯДРА (KERNEL LOG)</span>
+              <div class="event-log" id="os-event-log">
+                <div>[00:00] Ядро ОС инициализировано. Базовые службы занимают 2.0 ГБ RAM.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Ready Queue & Incoming Processes -->
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="feedback-banner gold" id="os-mentor-tip">
+              Нажмите «Запустить смену» или используйте «+1 такт» для пошагового разбора. Критичные задачи требуют быстрого запуска, а зависшие процессы с утечкой памяти — немедленного завершения (Kill).
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-family:var(--font-headline); font-size:1.05rem;">Очередь процессов (<span id="os-queue-count">0</span>)</strong>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetOsSimulation()">Сброс смены</button>
+            </div>
+
+            <div class="process-queue-list" id="os-queue-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & SOURCE FOOTER -->
+    <footer class="source-footer">
+      <div style="display:grid; gap:var(--space-sm);">
+        <strong style="color:var(--on-surface); font-family:var(--font-headline);">Значки мастерства Дня 3</strong>
+        <div class="achievement-row" id="achievement-row">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      <div style="max-width:52ch;">
+        <strong>Методическая основа:</strong> Спецификация теста по предмету «Информатика» для Оценки знаний педагогов (2026), тема 02 «Компьютерные системы» (подтемы 03–04), распределение заданий по уровням А (26%), В (60%), С (14%) и пороговые уровни НЦТ РК.
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA DEFINITIONS (All strings in backticks for safety)
+       ============================================================ */
+    const HARDWARE_NODES = [
+      {
+        id: `alu`,
+        slotCode: `СЛОТ 01 • ЦП`,
+        name: `АЛУ`,
+        fullName: `Арифметико-логическое устройство`,
+        roleHint: `Выполняет вычисления (+, −, *, /) и логические сравнения (И, ИЛИ, НЕ)`,
+        tag: `Процессор`,
+        pedNote: `АЛУ — вычислительное ядро процессора. Вместе с УУ и регистрами оно образует сердце архитектуры фон Неймана.`,
+        iconType: `alu`
+      },
+      {
+        id: `cu`,
+        slotCode: `СЛОТ 02 • ЦП`,
+        name: `УУ (Устройство управления)`,
+        fullName: `Устройство управления`,
+        roleHint: `Считывает команды из памяти, декодирует их и рассылает управляющие сигналы узлам`,
+        tag: `Процессор`,
+        pedNote: `УУ реализует принцип программного управления: оно определяет порядок выборки команд и синхронизирует работу по тактам.`,
+        iconType: `cu`
+      },
+      {
+        id: `cache`,
+        slotCode: `СЛОТ 03 • ВНУТРЕННЯЯ ПАМЯТЬ`,
+        name: `Регистры и Кэш (L1/L2)`,
+        fullName: `Регистры и Кэш-память`,
+        roleHint: `Сверхбыстрая память внутри ЦП для текущих операндов и часто используемых инструкций`,
+        tag: `Память ЦП`,
+        pedNote: `Наличие многоуровневого кэша (L1, L2, L3) сокращает простой процессора при ожидании данных из более медленной ОЗУ.`,
+        iconType: `cache`
+      },
+      {
+        id: `ram`,
+        slotCode: `СЛОТ 04 • ОСНОВНАЯ ПАМЯТЬ`,
+        name: `ОЗУ (RAM)`,
+        fullName: `Оперативное запоминающее устройство`,
+        roleHint: `Энергозависимая адресная память, где одновременно хранятся активная программа и её данные`,
+        tag: `Хранимая программа`,
+        pedNote: `Принцип однородности памяти фон Неймана: и команды, и данные хранятся в одной и той же адресуемой ОЗУ в двоичном коде.`,
+        iconType: `ram`
+      },
+      {
+        id: `rom`,
+        slotCode: `СЛОТ 05 • ЭНЕРГОНЕЗАВИСИМАЯ`,
+        name: `ПЗУ (ROM / UEFI)`,
+        fullName: `Постоянное запоминающее устройство`,
+        roleHint: `Хранит программу самотестирования (POST) и начального запуска ОС при включении питания`,
+        tag: `Загрузка ПК`,
+        pedNote: `ПЗУ сохраняет код даже при полном отключении питания и передаёт управление загрузчику операционной системы.`,
+        iconType: `rom`
+      },
+      {
+        id: `bus`,
+        slotCode: `СЛОТ 06 • МАГИСТРАЛЬ`,
+        name: `Системная шина`,
+        fullName: `Шина данных, адреса и управления`,
+        roleHint: `Объединяет процессор, память и контроллеры для передачи битов, адресов ячеек и тактовых сигналов`,
+        tag: `Магистраль`,
+        pedNote: `Разрядность шины адреса (n бит) определяет максимальный объём адресуемой памяти: 2^n ячеек.`,
+        iconType: `bus`
+      },
+      {
+        id: `ssd`,
+        slotCode: `СЛОТ 07 • ВНЕШНЯЯ ПАМЯТЬ`,
+        name: `Накопитель (SSD / HDD)`,
+        fullName: `Внешняя долговременная память`,
+        roleHint: `Долговременно хранит файлы, программы, базу данных и файлы операционной системы`,
+        tag: `Хранение`,
+        pedNote: `При нехватке ОЗУ операционная система использует часть внешнего накопителя как файл подкачки (виртуальную память).`,
+        iconType: `ssd`
+      },
+      {
+        id: `io`,
+        slotCode: `СЛОТ 08 • ПЕРИФЕРИЯ`,
+        name: `Устройства ввода-вывода`,
+        fullName: `Интерфейсы ввода-вывода (I/O)`,
+        roleHint: `Обеспечивают обмен информацией между ЭВМ, человеком и внешними сетями`,
+        tag: `Периферия`,
+        pedNote: `ОС управляет устройствами ввода-вывода через специальные программы — драйверы и механизм прерываний (IRQ).`,
+        iconType: `io`
+      }
+    ];
+
+    const MATCHING_PAIRS = [
+      {
+        id: `p1`,
+        left: `Принцип двоичного кодирования`,
+        right: `Вся информация (числа, текст, команды) представляется и обрабатывается с помощью цифр 0 и 1`
+      },
+      {
+        id: `p2`,
+        left: `Принцип однородности памяти`,
+        right: `Программы и данные хранятся в одной памяти и неразличимы по внешнему виду двоичных кодов`
+      },
+      {
+        id: `p3`,
+        left: `Принцип адресности памяти`,
+        right: `Основная память состоит из пронумерованных ячеек, к любой из которых процессор обращается по номеру`
+      },
+      {
+        id: `p4`,
+        left: `Принцип программного управления`,
+        right: `ЭВМ автоматически выполняет заданную последовательность команд без вмешательства человека на каждом шаге`
+      },
+      {
+        id: `g1`,
+        left: `I поколение ЭВМ (1940–1950-е)`,
+        right: `Элементная база — электровакуумные лампы; программирование в машинных кодах`
+      },
+      {
+        id: `g2`,
+        left: `II поколение ЭВМ (1950–1960-е)`,
+        right: `Переход на полупроводниковые транзисторы и первые языки высокого уровня (Фортран, Алгол)`
+      },
+      {
+        id: `g3`,
+        left: `III поколение ЭВМ (1960–1970-е)`,
+        right: `Интегральные микросхемы (ИС), появление полноценных многозадачных ОС`
+      },
+      {
+        id: `g4`,
+        left: `IV поколение ЭВМ (с 1970-х)`,
+        right: `БИС и СБИС, создание микропроцессора и массовых персональных компьютеров`
+      }
+    ];
+
+    const QUIZ_BANK = [
+      // Level A (Базовый — 26%)
+      {
+        id: `q1`,
+        level: `A`,
+        topic: `Процессор`,
+        text: `Какой узел процессора непосредственно выполняет сложение, умножение и логические операции над двоичными данными?`,
+        options: [
+          `Арифметико-логическое устройство (АЛУ)`,
+          `Постоянное запоминающее устройство (ПЗУ)`,
+          `Сетевая карта (NIC)`,
+          `Блок питания ЭВМ`
+        ],
+        correct: 0,
+        explanation: `АЛУ отвечает за арифметические и логические операции, тогда как УУ координирует выборку и декодирование инструкций.`
+      },
+      {
+        id: `q2`,
+        level: `A`,
+        topic: `Характеристики ЦП`,
+        text: `В каких единицах в современных компьютерах измеряется тактовая частота процессора?`,
+        options: [
+          `Мегабайты в секунду (МБ/с)`,
+          `Гигагерцы (ГГц)`,
+          `Миллиампер-часы (мА·ч)`,
+          `Пиксели на дюйм (PPI)`
+        ],
+        correct: 1,
+        explanation: `Тактовая частота показывает количество элементарных тактов синхронизации в секунду и измеряется в герцах (МГц, ГГц).`
+      },
+      {
+        id: `q3`,
+        level: `A`,
+        topic: `Память ЭВМ`,
+        text: `Какой вид памяти теряет всё своё содержимое при выключении питания компьютера?`,
+        options: [
+          `Твердотельный накопитель (SSD)`,
+          `Постоянное запоминающее устройство (ПЗУ / ROM)`,
+          `Оперативное запоминающее устройство (ОЗУ / RAM)`,
+          `Оптический диск (DVD)`
+        ],
+        correct: 2,
+        explanation: `Оперативная память (RAM) энергозависима: она хранит активные программы и данные только пока подаётся питание.`
+      },
+      {
+        id: `q4`,
+        level: `A`,
+        topic: `Операционные системы`,
+        text: `Какая специальная программа позволяет операционной системе взаимодействовать с конкретным устройством (принтером, видеокартой)?`,
+        options: [
+          `Архиватор`,
+          `Драйвер устройства`,
+          `Транслятор HTML`,
+          `Текстовый редактор`
+        ],
+        correct: 1,
+        explanation: `Драйвер преобразует стандартные команды ОС в сигналы, понятные конкретной модели аппаратного устройства.`
+      },
+      {
+        id: `q5`,
+        level: `A`,
+        topic: `История ЭВМ`,
+        text: `Что являлось основной элементной базой ЭВМ второго поколения?`,
+        options: [
+          `Электронные вакуумные лампы`,
+          `Полупроводниковые транзисторы`,
+          `Сверхбольшие интегральные схемы (СБИС)`,
+          `Механические зубчатые колёса`
+        ],
+        correct: 1,
+        explanation: `Второе поколение ЭВМ перешло с громоздких ламп на транзисторы, что резко снизило энергопотребление и габариты.`
+      },
+      // Level B (Средний — 60%)
+      {
+        id: `q6`,
+        level: `B`,
+        topic: `Архитектура фон Неймана`,
+        text: `В чём заключается принцип однородности памяти в архитектуре фон Неймана?`,
+        options: [
+          `Все ячейки памяти имеют одинаковый физический размер в нанометрах`,
+          `И команды программы, и обрабатываемые данные хранятся в одной и той же адресуемой памяти`,
+          `ОЗУ и жёсткий диск работают на одинаковой тактовой частоте`,
+          `Пользователь не может отличать файлы разных расширений`
+        ],
+        correct: 1,
+        explanation: `Однородность означает, что машинные команды и данные хранятся в общей памяти в виде двоичных кодов и могут обрабатываться единообразно.`
+      },
+      {
+        id: `q7`,
+        level: `B`,
+        topic: `Память и адресация`,
+        text: `Шина адреса процессора имеет разрядность 32 бита. Какой максимальный объём оперативной памяти (в байтах при побайтовой адресации) можно адресовать напрямую?`,
+        options: [
+          `512 МБ`,
+          `2 ГБ`,
+          `4 ГБ (2^32 байт)`,
+          `16 ГБ`
+        ],
+        correct: 2,
+        explanation: `2^32 = 4 294 967 296 байт, что составляет ровно 4 Гибибайта (4 ГБ) адресуемого пространства.`
+      },
+      {
+        id: `q8`,
+        level: `B`,
+        topic: `Кэш-память`,
+        text: `Расположите виды памяти ЭВМ в порядке УМЕНЬШЕНИЯ скорости доступа (от самой быстрой к самой медленной):`,
+        options: [
+          `Регистры ЦП → Кэш L1/L2 → ОЗУ (RAM) → SSD`,
+          `Кэш L1/L2 → Регистры ЦП → SSD → ОЗУ (RAM)`,
+          `ОЗУ (RAM) → Регистры ЦП → Кэш L1/L2 → SSD`,
+          `SSD → ОЗУ (RAM) → Кэш L1/L2 → Регистры ЦП`
+        ],
+        correct: 0,
+        explanation: `Иерархия памяти строится от самых быстрых и малых по объёму регистров внутри ядра ЦП к кэшу, затем ОЗУ и внешним накопителям.`
+      },
+      {
+        id: `q9`,
+        level: `B`,
+        topic: `Операционные системы`,
+        text: `Что такое «вытесняющая многозадачность» в современной операционной системе?`,
+        options: [
+          `Пользователь вручную закрывает одно окно перед открытием другого`,
+          `ОС сама выделяет процессам кванты времени ЦП и принудительно переключает их по таймеру или приоритету`,
+          `Процессор выполняет все программы строго по очереди до полного завершения каждой`,
+          `Операционная система удаляет старые файлы с диска при нехватке места`
+        ],
+        correct: 1,
+        explanation: `При вытесняющей многозадачности (например, алгоритм Round-Robin с приоритетами) ядро ОС не позволяет одному зависшему процессу захватить ЦП навсегда.`
+      },
+      {
+        id: `q10`,
+        level: `B`,
+        topic: `Характеристики ЦП`,
+        text: `Что определяет разрядность процессора (например, 64-битная архитектура)?`,
+        options: [
+          `Максимальное количество физических ядер на кристалле`,
+          `Длину двоичного слова (число бит), которое процессор способен обработать за один такт`,
+          `Частоту обновления подключённого монитора`,
+          `Ёмкость кэш-памяти третьего уровня в мегабайтах`
+        ],
+        correct: 1,
+        explanation: `Разрядность процессора задаёт размер его регистров общего назначения и ширину данных, обрабатываемых за одну операцию.`
+      },
+      {
+        id: `q11`,
+        level: `B`,
+        topic: `Операционные системы`,
+        text: `Какая из перечисленных задач НЕ относится к основным функциям ядра операционной системы?`,
+        options: [
+          `Управление процессами и распределение времени ЦП`,
+          `Управление оперативной и виртуальной памятью`,
+          `Организация файловой системы и прав доступа`,
+          `Автоматическая проверка орфографии в тексте презентации`
+        ],
+        correct: 3,
+        explanation: `Проверка орфографии — задача прикладного программного обеспечения (офисного редактора), а не ядра ОС.`
+      },
+      {
+        id: `q12`,
+        level: `B`,
+        topic: `Магистраль ЭВМ`,
+        text: `Какие три логические группы линий входят в состав классической системной шины компьютера?`,
+        options: [
+          `Шина графики, шина звука и шина питания`,
+          `Шина данных, шина адреса и шина управления`,
+          `Шина ввода, шина вывода и шина кэширования`,
+          `Шина BIOS, шина драйверов и шина файлов`
+        ],
+        correct: 1,
+        explanation: `По шине адреса передаётся номер ячейки, по шине данных — сами биты информации, по шине управления — сигналы чтения/записи и синхронизации.`
+      },
+      {
+        id: `q13`,
+        level: `B`,
+        topic: `Загрузка ЭВМ`,
+        text: `В какой последовательности происходит запуск компьютера после нажатия кнопки питания?`,
+        options: [
+          `Рабочий стол ОС → Загрузчик ОС → Тест POST в BIOS/UEFI`,
+          `BIOS/UEFI (POST) → Загрузчик ОС с накопителя → Инициализация ядра ОС`,
+          `Инициализация ядра ОС → BIOS/UEFI → Выбор устройства вывода`,
+          `Драйверы принтера → Форматирование ОЗУ → Включение ПЗУ`
+        ],
+        correct: 1,
+        explanation: `Сначала выполняется код из энергонезависимого ПЗУ (BIOS/UEFI и тест POST), затем передаётся управление загрузчику ОС на диске.`
+      },
+      {
+        id: `q14`,
+        level: `B`,
+        topic: `Операционные системы`,
+        text: `Для чего операционная система использует таблицу размещения файлов (файловую систему, например NTFS, ext4, APFS)?`,
+        options: [
+          `Для ускорения тактовой частоты АЛУ`,
+          `Для именования, структурирования в каталоги и отслеживания занятых кластеров на диске`,
+          `Для увеличения разрядности регистров процессора`,
+          `Для охлаждения видеочипа под нагрузкой`
+        ],
+        correct: 1,
+        explanation: `Файловая система связывает понятные человеку имена и папки с физическими секторами/кластерами на внешнем накопителе.`
+      },
+      // Level C (Высокий — 14%)
+      {
+        id: `q15`,
+        level: `C`,
+        topic: `Виртуальная память (Контекст)`,
+        text: `На ПК с 8 ГБ ОЗУ запущены видеоредактор (5 ГБ), браузер (3.5 ГБ) и ОС (2 ГБ). Нагрузка на диск резко выросла до 100%, а интерфейс стал «замирать». Какое явление в ОС это объясняет?`,
+        options: [
+          `Перегрев ПЗУ из-за увеличения разрядности шины`,
+          `Активный свопинг (thrashing): нехватка ОЗУ вынудила ОС постоянно перебрасывать страницы памяти в файл подкачки на медленном диске`,
+          `Остановка АЛУ из-за завершения всех потоков`,
+          `Автоматическое понижение разрядности процессора с 64 до 16 бит`
+        ],
+        correct: 1,
+        explanation: `Суммарный запрос (10.5 ГБ) превысил физические 8 ГБ RAM. ОС задействовала виртуальную память (Swap), и постоянный обмен страницами с диском вызвал деградацию скорости.`
+      },
+      {
+        id: `q16`,
+        level: `C`,
+        topic: `Взаимодействие процессов`,
+        text: `Процесс А удерживает доступ к принтеру и ждёт освобождения файла от процесса Б. Одновременно процесс Б удерживает этот файл и ждёт принтер от процесса А. Как называется эта ситуация?`,
+        options: [
+          `Кэш-промах (Cache Miss)`,
+          `Взаимная блокировка (Deadlock / Тупик)`,
+          `Конвейерная обработка команд`,
+          `Аппаратное прерывание (IRQ)`
+        ],
+        correct: 1,
+        explanation: `Deadlock возникает при циклическом взаимном ожидании ресурсов. ОС должна распознать тупик и принудительно завершить или откатить один из процессов.`
+      },
+      {
+        id: `q17`,
+        level: `C`,
+        topic: `Производительность ЭВМ`,
+        text: `Шина данных работает на частоте 200 МГц, имеет ширину 64 бита и передаёт 2 пакета за такт (DDR). Какова её теоретическая пропускная способность?`,
+        options: [
+          `1.6 ГБ/с`,
+          `3.2 ГБ/с`,
+          `6.4 ГБ/с`,
+          `12.8 ГБ/с`
+        ],
+        correct: 1,
+        explanation: `64 бита = 8 байт. При DDR эффективная частота = 200 × 2 = 400 млн передач/с. 400 млн × 8 байт = 3 200 000 000 байт/с ≈ 3.2 ГБ/с.`
+      },
+      {
+        id: `q18`,
+        level: `C`,
+        topic: `Архитектура ЦП`,
+        text: `Почему добавление 2-го ядра к процессору не всегда ускоряет выполнение одиночной программы ровно в 2 раза?`,
+        options: [
+          `Второе ядро всегда используется только для работы мыши и клавиатуры`,
+          `Последовательные участки алгоритма нельзя распараллелить (закон Амдала), а также возникают накладные расходы на синхронизацию и общую шину памяти`,
+          `Второе ядро работает на другой системе счисления`,
+          `Операционная система не поддерживает более одного потока в одном процессе`
+        ],
+        correct: 1,
+        explanation: `Согласно закону Амдала, ускорение ограничено долей кода, которая выполняется строго последовательно, а также конкуренцией ядер за кэш L3 и шину ОЗУ.`
+      }
+    ];
+
+    const OS_PROCESS_TEMPLATES = [
+      { name: `Компилятор Python`, ram: 2.0, ticks: 3, priority: `normal`, rogue: false, ioRisk: false },
+      { name: `Аудит безопасности ядра`, ram: 1.5, ticks: 2, priority: `critical`, rogue: false, ioRisk: false },
+      { name: `Видеорендер урока 4K`, ram: 4.5, ticks: 4, priority: `normal`, rogue: false, ioRisk: false },
+      { name: `Драйвер печати (Очередь I/O)`, ram: 1.0, ticks: 2, priority: `critical`, rogue: false, ioRisk: true },
+      { name: `Браузер (18 вкладок)`, ram: 3.5, ticks: 3, priority: `normal`, rogue: false, ioRisk: false },
+      { name: `Утечка памяти: while True`, ram: 3.0, ticks: 9, priority: `rogue`, rogue: true, ioRisk: false },
+      { name: `Обновление базы ОЗП`, ram: 2.5, ticks: 3, priority: `normal`, rogue: false, ioRisk: true },
+      { name: `Зависший скрипт парсинга`, ram: 4.0, ticks: 9, priority: `rogue`, rogue: true, ioRisk: false }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: `ach_board`, title: `Сборщик ЭВМ (8/8 узлов)` },
+      { id: `ach_principles`, title: `Магистр фон Неймана` },
+      { id: `ach_sprint`, title: `Спринтер ОЗП (≥ 70% точности)` },
+      { id: `ach_os`, title: `Диспетчер ядра ОС (≥ 6 задач)` }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE
+       ============================================================ */
+    const DEFAULT_STATE = {
+      activeMode: 1,
+      soundEnabled: true,
+      xp: 0,
+      mode1: {
+        stage: `board`,
+        placedSlots: {},
+        selectedPartId: null,
+        cycleStep: -1,
+        cycleCompleted: false,
+        matchedIds: []
+      },
+      mode2: {
+        bestScore: 0,
+        bestPct: 0,
+        attempts: 0,
+        lastStats: null
+      },
+      mode3: {
+        bestTasks: 0,
+        bestHealth: 100
+      },
+      unlockedAchievements: []
+    };
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    var appState = cloneObj(DEFAULT_STATE);
+
+    // Ephemeral runtime state for Mode 1B, Mode 2, Mode 3
+    var selectedMatchLeft = null;
+    var shuffledRightPairs = [];
+
+    var sprintConfigCount = 10;
+    var sprintState = {
+      running: false,
+      questions: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      timeLeft: 120,
+      totalTime: 120,
+      timerId: null,
+      answered: false,
+      statsByLevel: { A: [0, 0], B: [0, 0], C: [0, 0] }
+    };
+
+    var osState = {
+      running: false,
+      timerId: null,
+      timeLeft: 60,
+      baseRam: 2.0,
+      maxRam: 16.0,
+      health: 100,
+      tasksDone: 0,
+      autoRR: false,
+      rrCounter: 0,
+      nextPid: 101,
+      cores: [null, null],
+      queue: [],
+      logs: []
+    };
+
+    /* ============================================================
+       SYNTHESIZED 3D CARTOON AUDIO (Web Audio API — zero external files)
+       ============================================================ */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === `success`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === `error`) {
+          osc.type = `sawtooth`;
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === `click`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(660, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === `fanfare`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          osc.frequency.setValueAtTime(1046.5, now + 0.27);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.52);
+        }
+      } catch (e) {
+        // Ignore audio errors safely
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundButton();
+      saveState();
+      if (appState.soundEnabled) playTone(`click`);
+    }
+
+    function updateSoundButton() {
+      const lbl = document.getElementById(`sound-label`);
+      if (lbl) lbl.textContent = appState.soundEnabled ? `Звук: Вкл` : `Звук: Выкл`;
+    }
+
+    /* ============================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ============================================================ */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Fallback silently
+      }
+    }
+
+    function unlockAchievement(id) {
+      if (!appState.unlockedAchievements.includes(id)) {
+        appState.unlockedAchievements.push(id);
+        appState.xp += 50;
+        playTone(`fanfare`);
+        renderAchievements();
+        updateHud();
+        saveState();
+      }
+    }
+
+    function setMascotSpeech(text) {
+      const el = document.getElementById(`mascot-speech`);
+      if (el) el.textContent = text;
+    }
+
+    /* ============================================================
+       HUD, READINESS & ACHIEVEMENTS
+       ============================================================ */
+    function computeReadinessPercent() {
+      const placedCount = Object.keys(appState.mode1.placedSlots).length;
+      const m1BoardPct = (placedCount / HARDWARE_NODES.length) * 25;
+      const m1MatchPct = (appState.mode1.matchedIds.length / MATCHING_PAIRS.length) * 20;
+      const m2Pct = (Math.min(appState.mode2.bestPct, 100) / 100) * 35;
+      const m3Pct = Math.min(appState.mode3.bestTasks / 8, 1) * 20;
+      return Math.round(m1BoardPct + m1MatchPct + m2Pct + m3Pct);
+    }
+
+    function getOzpRankTitle(pct) {
+      if (pct >= 90) return `Педагог-мастер`;
+      if (pct >= 80) return `Исследователь`;
+      if (pct >= 70) return `Педагог-эксперт`;
+      if (pct >= 60) return `Модератор`;
+      if (pct >= 50) return `Педагог (порог)`;
+      return `Подготовка`;
+    }
+
+    function updateHud() {
+      const pct = computeReadinessPercent();
+      const xpEl = document.getElementById(`hud-xp`);
+      const readyEl = document.getElementById(`hud-readiness`);
+      const rankEl = document.getElementById(`hud-rank`);
+      if (xpEl) xpEl.textContent = `${appState.xp} XP`;
+      if (readyEl) readyEl.textContent = `${pct}%`;
+      if (rankEl) rankEl.textContent = getOzpRankTitle(pct);
+
+      const s1 = document.getElementById(`status-mode-1`);
+      const s2 = document.getElementById(`status-mode-2`);
+      const s3 = document.getElementById(`status-mode-3`);
+      const placed = Object.keys(appState.mode1.placedSlots).length;
+      const matched = appState.mode1.matchedIds.length;
+      if (s1) s1.textContent = `Узлы: ${placed}/${HARDWARE_NODES.length} • Пары: ${matched}/${MATCHING_PAIRS.length}`;
+      if (s2) s2.textContent = `Рекорд: ${appState.mode2.bestScore} б. (${appState.mode2.bestPct}%)`;
+      if (s3) s3.textContent = `Лучшая смена: ${appState.mode3.bestTasks} задач`;
+
+      const sub1a = document.getElementById(`subtab-1a`);
+      if (sub1a) sub1a.textContent = `1А. Сборка платы (${placed}/8)`;
+    }
+
+    function renderAchievements() {
+      const row = document.getElementById(`achievement-row`);
+      if (!row) return;
+      row.innerHTML = ACHIEVEMENTS.map(a => {
+        const unlocked = appState.unlockedAchievements.includes(a.id);
+        return `<span class="ach-pill ${unlocked ? `unlocked` : ``}">${unlocked ? `★` : `○`} ${a.title}</span>`;
+      }).join(``);
+    }
+
+    function switchMode(modeNum) {
+      appState.activeMode = modeNum;
+      [1, 2, 3].forEach(n => {
+        const tab = document.getElementById(`tab-mode-${n}`);
+        const panel = document.getElementById(`panel-mode-${n}`);
+        if (tab) tab.classList.toggle(`active`, n === modeNum);
+        if (panel) panel.classList.toggle(`active`, n === modeNum);
+      });
+      playTone(`click`);
+      if (modeNum === 1) setMascotSpeech(`Собери материнскую плату и проверь 4 такта команды!`);
+      if (modeNum === 2) setMascotSpeech(`Режим ОЗП: отвечай быстро и без ошибок для комбо!`);
+      if (modeNum === 3) setMascotSpeech(`Ты — ядро ОС! Следи за ОЗУ и отключай зависшие скрипты.`);
+      saveState();
+      refreshIcons();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Нажмите ещё раз для сброса`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `Сбросить прогресс`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Сбросить прогресс`;
+
+      appState = cloneObj(DEFAULT_STATE);
+      resetOsSimulation();
+      abortSprint();
+      initMatchingPairs();
+      renderBuilder();
+      renderMatching();
+      renderAchievements();
+      updateSoundButton();
+      updateHud();
+      switchMode(1);
+      setMascotSpeech(`Прогресс очищен. Начнём тренировку Дня 3 заново!`);
+      saveState();
+    }
+
+    function exportProgressCsv() {
+      const pct = computeReadinessPercent();
+      const placed = Object.keys(appState.mode1.placedSlots).length;
+      const matched = appState.mode1.matchedIds.length;
+      const lines = [
+        `Показатель,Значение`,
+        `Тема,День 3. Архитектура ЭВМ и операционные системы`,
+        `Общий опыт XP,${appState.xp}`,
+        `Готовность к ОЗП (%),${pct}%`,
+        `Текущий уровень ОЗП,${getOzpRankTitle(pct)}`,
+        `Режим 1А - Установлено узлов ЭВМ,${placed} из ${HARDWARE_NODES.length}`,
+        `Режим 1Б - Сопоставлено принципов и поколений,${matched} из ${MATCHING_PAIRS.length}`,
+        `Режим 2 - Лучший балл спринта,${appState.mode2.bestScore}`,
+        `Режим 2 - Лучшая точность (%),${appState.mode2.bestPct}%`,
+        `Режим 3 - Максимум задач диспетчера ОС,${appState.mode3.bestTasks}`
+      ];
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `day3_architecture_os_progress.csv`
+        });
+      }
+      playTone(`success`);
+      setMascotSpeech(`Отчёт CSV сформирован! Отличная методическая фиксация.`);
+    }
+
+    /* ============================================================
+       3D MINI SVG ICONS FOR HARDWARE PARTS
+       ============================================================ */
+    function getHardwareSvg(type) {
+      if (type === `alu` || type === `cu`) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="5" width="14" height="14" rx="3" fill="var(--primary-bright)" stroke="var(--gold-bright)" stroke-width="1.8"/>
+          <rect x="9" y="9" width="6" height="6" rx="1" fill="var(--navy-deep)"/>
+          <path d="M9,2 V5 M15,2 V5 M9,19 V22 M15,19 V22 M2,9 H5 M2,15 H5 M19,9 H22 M19,15 H22" stroke="var(--gold-bright)" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === `ram` || type === `cache` || type === `rom`) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="7" width="18" height="10" rx="2" fill="var(--gold-bright)" stroke="var(--on-navy)" stroke-width="1.2"/>
+          <rect x="6" y="9.5" width="3" height="5" rx="0.8" fill="var(--navy-deep)"/>
+          <rect x="10.5" y="9.5" width="3" height="5" rx="0.8" fill="var(--navy-deep)"/>
+          <rect x="15" y="9.5" width="3" height="5" rx="0.8" fill="var(--navy-deep)"/>
+        </svg>`;
+      }
+      if (type === `bus`) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3,7 H21 M3,12 H21 M3,17 H21" stroke="var(--primary-glow)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="8" cy="7" r="2" fill="var(--gold-bright)"/>
+          <circle cx="15" cy="12" r="2" fill="var(--gold-bright)"/>
+          <circle cx="11" cy="17" r="2" fill="var(--gold-bright)"/>
+        </svg>`;
+      }
+      if (type === `ssd`) {
+        return `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" fill="var(--primary)" stroke="var(--gold-bright)" stroke-width="1.6"/>
+          <circle cx="12" cy="11" r="4" fill="var(--navy-deep)" stroke="var(--primary-glow)" stroke-width="1.5"/>
+          <circle cx="12" cy="11" r="1.3" fill="var(--gold-bright)"/>
+        </svg>`;
+      }
+      return `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="12" rx="2.5" fill="var(--primary-bright)" stroke="var(--gold-bright)" stroke-width="1.6"/>
+        <path d="M8,20 H16 M12,17 V20" stroke="var(--gold-bright)" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    /* ============================================================
+       MODE 1: СБОРЩИК ПК И АРХИТЕКТУРА
+       ============================================================ */
+    function switchMode1Stage(stage) {
+      appState.mode1.stage = stage;
+      const s1a = document.getElementById(`stage-1a`);
+      const s1b = document.getElementById(`stage-1b`);
+      const t1a = document.getElementById(`subtab-1a`);
+      const t1b = document.getElementById(`subtab-1b`);
+      if (s1a) s1a.style.display = stage === `board` ? `block` : `none`;
+      if (s1b) s1b.style.display = stage === `principles` ? `block` : `none`;
+      if (t1a) t1a.classList.toggle(`active`, stage === `board`);
+      if (t1b) t1b.classList.toggle(`active`, stage === `principles`);
+      playTone(`click`);
+      saveState();
+    }
+
+    let shuffledTrayOrder = HARDWARE_NODES.map(n => n.id);
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderBuilder() {
+      const board = document.getElementById(`motherboard-grid`);
+      const tray = document.getElementById(`component-tray`);
+      if (!board || !tray) return;
+
+      const cycleMap = { 0: `cu`, 1: `cu`, 2: `alu`, 3: `ram` };
+      const activeCycleNode = cycleMap[appState.mode1.cycleStep] || null;
+
+      let boardHtml = ``;
+      HARDWARE_NODES.forEach((node, idx) => {
+        if (idx === 4) {
+          boardHtml += `<div class="bus-strip">
+            <span>СИСТЕМНАЯ МАГИСТРАЛЬ: ШИНА ДАННЫХ ⇄ ШИНА АДРЕСА → ШИНА УПРАВЛЕНИЯ</span>
+            <span>64-BIT • СИНХРОННЫЙ ТАКТ</span>
+          </div>`;
+        }
+        const isFilled = Boolean(appState.mode1.placedSlots[node.id]);
+        const isReadyTarget = Boolean(appState.mode1.selectedPartId) && !isFilled;
+        const isCycle = activeCycleNode === node.id;
+        const classes = [
+          `board-slot`,
+          isFilled ? `filled` : ``,
+          isReadyTarget ? `ready-target` : ``,
+          isCycle ? `cycle-active` : ``
+        ].filter(Boolean).join(` `);
+
+        if (isFilled) {
+          boardHtml += `<button type="button" class="${classes}" data-slot-id="${node.id}" onclick="handleSlotClick('${node.id}')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, '${node.id}')">
+            <span class="slot-code">${node.slotCode} • УСТАНОВЛЕНО ✓</span>
+            <span class="slot-filled-title">${getHardwareSvg(node.iconType)} <span>${node.name}</span></span>
+            <span class="slot-role" style="font-size:0.78rem;">${node.tag}</span>
+          </button>`;
+        } else {
+          boardHtml += `<button type="button" class="${classes}" data-slot-id="${node.id}" onclick="handleSlotClick('${node.id}')" ondragover="handleDragOver(event)" ondrop="handleDrop(event, '${node.id}')">
+            <span class="slot-code">${node.slotCode}</span>
+            <span class="slot-role">${node.roleHint}</span>
+          </button>`;
+        }
+      });
+      board.innerHTML = boardHtml;
+
+      let trayHtml = ``;
+      shuffledTrayOrder.forEach(nodeId => {
+        const node = HARDWARE_NODES.find(n => n.id === nodeId);
+        if (!node) return;
+        const isPlaced = Boolean(appState.mode1.placedSlots[node.id]);
+        const isSelected = appState.mode1.selectedPartId === node.id;
+        const classes = [`part-card`, isPlaced ? `placed` : ``, isSelected ? `selected` : ``].filter(Boolean).join(` `);
+        trayHtml += `<button type="button" class="${classes}" ${isPlaced ? `disabled` : ``} draggable="${!isPlaced}" ondragstart="handleDragStart(event, '${node.id}')" onclick="selectPart('${node.id}')">
+          <div class="part-card-head">
+            <div class="part-icon-box">${getHardwareSvg(node.iconType)}</div>
+            <div>
+              <div class="part-title">${node.name}</div>
+              <div class="part-tag">${isPlaced ? `Установлен` : node.tag}</div>
+            </div>
+          </div>
+        </button>`;
+      });
+      tray.innerHTML = trayHtml;
+
+      updateCyclePills();
+    }
+
+    function selectPart(partId) {
+      if (appState.mode1.placedSlots[partId]) return;
+      appState.mode1.selectedPartId = appState.mode1.selectedPartId === partId ? null : partId;
+      playTone(`click`);
+      renderBuilder();
+    }
+
+    function handleDragStart(ev, partId) {
+      if (appState.mode1.placedSlots[partId]) return;
+      appState.mode1.selectedPartId = partId;
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData(`text/plain`, partId);
+      }
+    }
+
+    function handleDragOver(ev) {
+      ev.preventDefault();
+    }
+
+    function handleDrop(ev, slotId) {
+      ev.preventDefault();
+      const droppedId = ev.dataTransfer ? ev.dataTransfer.getData(`text/plain`) : appState.mode1.selectedPartId;
+      if (droppedId) appState.mode1.selectedPartId = droppedId;
+      handleSlotClick(slotId);
+    }
+
+    function handleSlotClick(slotId) {
+      const fb = document.getElementById(`builder-feedback`);
+      const node = HARDWARE_NODES.find(n => n.id === slotId);
+      if (!node) return;
+
+      if (appState.mode1.placedSlots[slotId]) {
+        if (fb) {
+          fb.className = `feedback-banner gold`;
+          fb.innerHTML = `<strong>${node.fullName}:</strong> ${node.pedNote}`;
+        }
+        return;
+      }
+
+      const selectedId = appState.mode1.selectedPartId;
+      if (!selectedId) {
+        if (fb) {
+          fb.className = `feedback-banner gold`;
+          fb.textContent = `Сначала выберите карточку компонента справа, затем нажмите на нужный слот платы.`;
+        }
+        return;
+      }
+
+      if (selectedId === slotId) {
+        appState.mode1.placedSlots[slotId] = true;
+        appState.mode1.selectedPartId = null;
+        appState.xp += 15;
+        playTone(`success`);
+        if (fb) {
+          fb.className = `feedback-banner success`;
+          fb.innerHTML = `<strong>Верно! Установлен узел «${node.fullName}».</strong> ${node.pedNote}`;
+        }
+        const placedTotal = Object.keys(appState.mode1.placedSlots).length;
+        if (placedTotal === HARDWARE_NODES.length) {
+          unlockAchievement(`ach_board`);
+          setMascotSpeech(`Браво! Все 8 узлов на месте! Запусти тактовый цикл процессора.`);
+        } else {
+          setMascotSpeech(`Отлично! Узел ${node.name} подключён к системной магистрали (+15 XP).`);
+        }
+        renderBuilder();
+        updateHud();
+        saveState();
+      } else {
+        playTone(`error`);
+        const slotBtn = document.querySelector(`.board-slot[data-slot-id="${slotId}"]`);
+        if (slotBtn) {
+          slotBtn.classList.add(`wrong-shake`);
+          setTimeout(() => slotBtn.classList.remove(`wrong-shake`), 360);
+        }
+        const chosen = HARDWARE_NODES.find(n => n.id === selectedId);
+        if (fb) {
+          fb.className = `feedback-banner error`;
+          fb.textContent = `Не подходит: выбранный модуль «${chosen ? chosen.name : selectedId}» выполняет другую функцию, а ${node.slotCode} ждёт узел для задачи: «${node.roleHint}».`;
+        }
+      }
+    }
+
+    function resetBoardStage() {
+      appState.mode1.placedSlots = {};
+      appState.mode1.selectedPartId = null;
+      appState.mode1.cycleStep = -1;
+      shuffledTrayOrder = shuffleArray(HARDWARE_NODES.map(n => n.id));
+      const fb = document.getElementById(`builder-feedback`);
+      if (fb) {
+        fb.className = `feedback-banner gold`;
+        fb.textContent = `Плата очищена! Установите 8 узлов архитектуры ЭВМ заново.`;
+      }
+      renderBuilder();
+      updateHud();
+      saveState();
+    }
+
+    function stepInstructionCycle() {
+      const hasCore = appState.mode1.placedSlots.alu && appState.mode1.placedSlots.cu && appState.mode1.placedSlots.ram;
+      const cap = document.getElementById(`cycle-caption`);
+      if (!hasCore) {
+        playTone(`error`);
+        if (cap) cap.textContent = `Сначала установите на плату АЛУ, УУ и ОЗУ (RAM)!`;
+        return;
+      }
+      appState.mode1.cycleStep = (appState.mode1.cycleStep + 1) % 4;
+      playTone(`click`);
+      const descriptions = [
+        `Шаг 1 (Fetch): Устройство управления берёт адрес следующей команды из счётчика и загружает её из ОЗУ по шине.`,
+        `Шаг 2 (Decode): УУ расшифровывает код операции (например, ADD R1, R2) и подготавливает операнды из регистров.`,
+        `Шаг 3 (Execute): АЛУ выполняет сложение и обновляет флаги состояния процессора.`,
+        `Шаг 4 (Writeback): Результат записывается обратно в регистр или ячейку ОЗУ. Цикл завершён!`
+      ];
+      if (cap) cap.textContent = descriptions[appState.mode1.cycleStep];
+      if (appState.mode1.cycleStep === 3 && !appState.mode1.cycleCompleted) {
+        appState.mode1.cycleCompleted = true;
+        appState.xp += 20;
+        playTone(`success`);
+        updateHud();
+        saveState();
+      }
+      renderBuilder();
+    }
+
+    function updateCyclePills() {
+      document.querySelectorAll(`#cycle-steps .cycle-pill`).forEach(el => {
+        const s = Number(el.dataset.step);
+        el.classList.toggle(`active`, s === appState.mode1.cycleStep);
+      });
+    }
+
+    /* Stage 1B: Principles & Generations Matching */
+    function initMatchingPairs() {
+      shuffledRightPairs = shuffleArray(MATCHING_PAIRS);
+      selectedMatchLeft = null;
+    }
+
+    function renderMatching() {
+      const leftCol = document.getElementById(`match-left-col`);
+      const rightCol = document.getElementById(`match-right-col`);
+      if (!leftCol || !rightCol) return;
+
+      leftCol.innerHTML = MATCHING_PAIRS.map(p => {
+        const matched = appState.mode1.matchedIds.includes(p.id);
+        const sel = selectedMatchLeft === p.id;
+        return `<button type="button" class="match-item ${matched ? `matched` : ``} ${sel ? `selected` : ``}" ${matched ? `disabled` : ``} onclick="selectMatchLeft('${p.id}')">
+          <span style="font-family:var(--font-headline); font-weight:800;">${p.left}</span>
+          <span>${matched ? `✓` : `→`}</span>
+        </button>`;
+      }).join(``);
+
+      rightCol.innerHTML = shuffledRightPairs.map(p => {
+        const matched = appState.mode1.matchedIds.includes(p.id);
+        return `<button type="button" class="match-item ${matched ? `matched` : ``}" ${matched ? `disabled` : ``} onclick="selectMatchRight('${p.id}')">
+          <span style="font-size:0.9rem;">${p.right}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function selectMatchLeft(id) {
+      if (appState.mode1.matchedIds.includes(id)) return;
+      selectedMatchLeft = selectedMatchLeft === id ? null : id;
+      playTone(`click`);
+      renderMatching();
+    }
+
+    function selectMatchRight(rightId) {
+      if (appState.mode1.matchedIds.includes(rightId)) return;
+      const fb = document.getElementById(`principles-feedback`);
+      if (!selectedMatchLeft) {
+        if (fb) {
+          fb.className = `feedback-banner gold`;
+          fb.textContent = `Сначала выберите понятие или поколение ЭВМ в левом столбце.`;
+        }
+        return;
+      }
+      if (selectedMatchLeft === rightId) {
+        appState.mode1.matchedIds.push(rightId);
+        selectedMatchLeft = null;
+        appState.xp += 15;
+        playTone(`success`);
+        if (fb) {
+          fb.className = `feedback-banner success`;
+          fb.textContent = `Точное совпадение! (+15 XP). Осталось пар: ${MATCHING_PAIRS.length - appState.mode1.matchedIds.length}.`;
+        }
+        if (appState.mode1.matchedIds.length === MATCHING_PAIRS.length) {
+          unlockAchievement(`ach_principles`);
+          setMascotSpeech(`Блестяще! Принципы фон Неймана и поколения ЭВМ усвоены на 100%!`);
+        }
+        renderMatching();
+        updateHud();
+        saveState();
+      } else {
+        playTone(`error`);
+        if (fb) {
+          fb.className = `feedback-banner error`;
+          fb.textContent = `Несоответствие: это определение относится к другому принципу или поколению. Попробуйте ещё раз!`;
+        }
+      }
+    }
+
+    function resetPrinciplesStage() {
+      appState.mode1.matchedIds = [];
+      initMatchingPairs();
+      const fb = document.getElementById(`principles-feedback`);
+      if (fb) {
+        fb.className = `feedback-banner gold`;
+        fb.textContent = `Карточки перемешаны. Сопоставьте все 8 пар!`;
+      }
+      renderMatching();
+      updateHud();
+      saveState();
+    }
+
+    /* ============================================================
+       MODE 2: ТАКТОВЫЙ ВИКТОРИННЫЙ СПРИНТ
+       ============================================================ */
+    function selectSprintMode(count) {
+      if (sprintState.running) return;
+      sprintConfigCount = count;
+      const b10 = document.getElementById(`sprint-len-10`);
+      const b15 = document.getElementById(`sprint-len-15`);
+      if (b10) b10.classList.toggle(`active`, count === 10);
+      if (b15) b15.classList.toggle(`active`, count === 15);
+      const totalSec = count === 10 ? 120 : 180;
+      const tEl = document.getElementById(`sprint-timer`);
+      const pEl = document.getElementById(`sprint-progress`);
+      if (tEl) tEl.textContent = `${totalSec} с`;
+      if (pEl) pEl.textContent = `0 / ${count}`;
+      playTone(`click`);
+    }
+
+    function buildBalancedQuizSet(count) {
+      const aList = shuffleArray(QUIZ_BANK.filter(q => q.level === `A`));
+      const bList = shuffleArray(QUIZ_BANK.filter(q => q.level === `B`));
+      const cList = shuffleArray(QUIZ_BANK.filter(q => q.level === `C`));
+      // Roughly 26% A, 60% B, 14% C
+      const nA = count === 10 ? 3 : 4;
+      const nB = count === 10 ? 5 : 9;
+      const nC = count === 10 ? 2 : 2;
+      const picked = [...aList.slice(0, nA), ...bList.slice(0, nB), ...cList.slice(0, nC)];
+      return shuffleArray(picked);
+    }
+
+    function startSprint() {
+      clearInterval(sprintState.timerId);
+      const totalSec = sprintConfigCount === 10 ? 120 : 180;
+      sprintState = {
+        running: true,
+        questions: buildBalancedQuizSet(sprintConfigCount),
+        index: 0,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        timeLeft: totalSec,
+        totalTime: totalSec,
+        timerId: null,
+        answered: false,
+        statsByLevel: { A: [0, 0], B: [0, 0], C: [0, 0] }
+      };
+
+      const startV = document.getElementById(`sprint-start-view`);
+      const qV = document.getElementById(`sprint-question-view`);
+      const resV = document.getElementById(`sprint-result-view`);
+      if (startV) startV.style.display = `none`;
+      if (resV) resV.style.display = `none`;
+      if (qV) qV.style.display = `grid`;
+
+      playTone(`click`);
+      renderSprintQuestion();
+      updateSprintHud();
+
+      sprintState.timerId = setInterval(() => {
+        if (!sprintState.running) return;
+        sprintState.timeLeft -= 1;
+        updateSprintHud();
+        if (sprintState.timeLeft <= 0) {
+          finishSprint(`Время вышло!`);
+        }
+      }, 1000);
+    }
+
+    function updateSprintHud() {
+      const tEl = document.getElementById(`sprint-timer`);
+      const pEl = document.getElementById(`sprint-progress`);
+      const sEl = document.getElementById(`sprint-score`);
+      const stEl = document.getElementById(`sprint-streak`);
+      const bar = document.getElementById(`sprint-timer-bar`);
+
+      if (tEl) tEl.textContent = `${Math.max(0, sprintState.timeLeft)} с`;
+      if (pEl) pEl.textContent = `${Math.min(sprintState.index + 1, sprintState.questions.length)} / ${sprintState.questions.length}`;
+      if (sEl) sEl.textContent = `${sprintState.score}`;
+      const mult = sprintState.streak >= 5 ? `x3` : sprintState.streak >= 3 ? `x2` : `x1`;
+      if (stEl) stEl.textContent = `${mult} (${sprintState.streak})`;
+      if (bar) {
+        const pct = Math.max(0, (sprintState.timeLeft / sprintState.totalTime) * 100);
+        bar.style.width = `${pct}%`;
+      }
+    }
+
+    function renderSprintQuestion() {
+      const q = sprintState.questions[sprintState.index];
+      if (!q) return;
+      sprintState.answered = false;
+
+      const diffBadge = document.getElementById(`q-diff-badge`);
+      const topicBadge = document.getElementById(`q-topic-badge`);
+      const numLbl = document.getElementById(`q-number-label`);
+      const qText = document.getElementById(`q-text`);
+      const opts = document.getElementById(`q-options`);
+      const exp = document.getElementById(`q-explanation`);
+      const nextBtn = document.getElementById(`btn-next-question`);
+
+      const levelLabels = {
+        A: `Уровень А • Базовый (26%)`,
+        B: `Уровень В • Средний (60%)`,
+        C: `Уровень С • Высокий (14%)`
+      };
+      if (diffBadge) {
+        diffBadge.className = `diff-badge diff-${q.level}`;
+        diffBadge.textContent = levelLabels[q.level];
+      }
+      if (topicBadge) topicBadge.textContent = q.topic;
+      if (numLbl) numLbl.textContent = `Задание ${sprintState.index + 1} из ${sprintState.questions.length}`;
+      if (qText) qText.textContent = q.text;
+      if (exp) exp.style.display = `none`;
+      if (nextBtn) nextBtn.style.display = `none`;
+
+      if (opts) {
+        opts.innerHTML = q.options.map((opt, idx) => `
+          <button type="button" class="option-btn" data-opt-idx="${idx}" onclick="answerSprintQuestion(${idx})">
+            <span class="option-key">${idx + 1}</span>
+            <span>${opt}</span>
+          </button>
+        `).join(``);
+      }
+    }
+
+    function answerSprintQuestion(choiceIdx) {
+      if (!sprintState.running || sprintState.answered) return;
+      sprintState.answered = true;
+      const q = sprintState.questions[sprintState.index];
+      if (!q) return;
+
+      const isRight = choiceIdx === q.correct;
+      sprintState.statsByLevel[q.level][1] += 1;
+
+      if (isRight) {
+        sprintState.score += 1;
+        sprintState.streak += 1;
+        sprintState.maxStreak = Math.max(sprintState.maxStreak, sprintState.streak);
+        sprintState.statsByLevel[q.level][0] += 1;
+        const mult = sprintState.streak >= 5 ? 3 : sprintState.streak >= 3 ? 2 : 1;
+        appState.xp += 10 * mult;
+        playTone(`success`);
+      } else {
+        sprintState.streak = 0;
+        playTone(`error`);
+      }
+
+      document.querySelectorAll(`#q-options .option-btn`).forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add(`correct`);
+        else if (idx === choiceIdx) btn.classList.add(`incorrect`);
+      });
+
+      const exp = document.getElementById(`q-explanation`);
+      if (exp) {
+        exp.style.display = `block`;
+        exp.className = `feedback-banner ${isRight ? `success` : `error`}`;
+        exp.innerHTML = `<strong>${isRight ? `Верно (+1 балл ОЗП)!` : `Ошибка.`}</strong> ${q.explanation}`;
+      }
+
+      const nextBtn = document.getElementById(`btn-next-question`);
+      if (nextBtn) {
+        nextBtn.style.display = `inline-flex`;
+        const span = nextBtn.querySelector(`span`);
+        if (span) {
+          span.textContent = sprintState.index + 1 >= sprintState.questions.length ? `Показать итоги` : `Следующий вопрос`;
+        }
+      }
+      updateSprintHud();
+      updateHud();
+      saveState();
+    }
+
+    function nextSprintQuestion() {
+      if (!sprintState.running) return;
+      sprintState.index += 1;
+      if (sprintState.index >= sprintState.questions.length) {
+        finishSprint(`Спринт успешно завершён!`);
+      } else {
+        playTone(`click`);
+        renderSprintQuestion();
+        updateSprintHud();
+      }
+    }
+
+    function abortSprint() {
+      if (!sprintState.running) return;
+      finishSprint(`Спринт завершён досрочно`);
+    }
+
+    function finishSprint(headline) {
+      clearInterval(sprintState.timerId);
+      sprintState.running = false;
+      const totalQ = sprintState.questions.length || 1;
+      const pct = Math.round((sprintState.score / totalQ) * 100);
+
+      appState.mode2.attempts += 1;
+      if (sprintState.score > appState.mode2.bestScore) appState.mode2.bestScore = sprintState.score;
+      if (pct > appState.mode2.bestPct) appState.mode2.bestPct = pct;
+      if (pct >= 70) unlockAchievement(`ach_sprint`);
+      else playTone(`fanfare`);
+
+      const qV = document.getElementById(`sprint-question-view`);
+      const resV = document.getElementById(`sprint-result-view`);
+      if (qV) qV.style.display = `none`;
+      if (resV) {
+        resV.style.display = `grid`;
+        const stA = sprintState.statsByLevel.A;
+        const stB = sprintState.statsByLevel.B;
+        const stC = sprintState.statsByLevel.C;
+        resV.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <h3 style="margin:0; font-family:var(--font-headline); font-size:1.5rem;">${headline}</h3>
+              <p style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant);">Результат: <strong>${sprintState.score} из ${totalQ} (${pct}%)</strong> • Макс. серия: ${sprintState.maxStreak} • Соответствие порогу ОЗП: <strong>${getOzpRankTitle(pct)}</strong></p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startSprint()">Пройти ещё раз</button>
+          </div>
+          <div class="sprint-hud">
+            <div class="metric-tile">
+              <span class="metric-label">УРОВЕНЬ А (БАЗОВЫЙ)</span>
+              <span class="metric-val teal">${stA[0]} / ${stA[1]}</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">УРОВЕНЬ В (СРЕДНИЙ)</span>
+              <span class="metric-val gold">${stB[0]} / ${stB[1]}</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">УРОВЕНЬ С (ВЫСОКИЙ)</span>
+              <span class="metric-val">${stC[0]} / ${stC[1]}</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">ОСТАТОК ВРЕМЕНИ</span>
+              <span class="metric-val">${Math.max(0, sprintState.timeLeft)} с</span>
+            </div>
+          </div>
+        `;
+      }
+      setMascotSpeech(`Спринт завершён с точностью ${pct}%! Отличная тренировка к ОЗП.`);
+      updateHud();
+      saveState();
+      refreshIcons();
+    }
+
+    /* ============================================================
+       MODE 3: СИСТЕМНЫЙ ДИСПЕТЧЕР (СИМУЛЯТОР ОС)
+       ============================================================ */
+    function addOsLog(msg) {
+      const sec = 60 - osState.timeLeft;
+      const stamp = `00:${String(sec).padStart(2, `0`)}`;
+      osState.logs.unshift(`[${stamp}] ${msg}`);
+      if (osState.logs.length > 18) osState.logs.pop();
+      const el = document.getElementById(`os-event-log`);
+      if (el) el.innerHTML = osState.logs.map(l => `<div>${l}</div>`).join(``);
+    }
+
+    function calcUsedRam() {
+      let sum = osState.baseRam;
+      osState.cores.forEach(p => { if (p) sum += p.ram; });
+      osState.queue.forEach(p => { if (p.state === `running` || p.state === `waiting`) sum += p.ram; });
+      return sum;
+    }
+
+    function spawnProcess() {
+      if (osState.queue.length >= 5) return;
+      const tpl = OS_PROCESS_TEMPLATES[Math.floor(Math.random() * OS_PROCESS_TEMPLATES.length)];
+      const proc = {
+        pid: osState.nextPid++,
+        name: tpl.name,
+        ram: tpl.ram,
+        ticksLeft: tpl.ticks,
+        totalTicks: tpl.ticks,
+        priority: tpl.priority,
+        rogue: tpl.rogue,
+        ioRisk: tpl.ioRisk,
+        waitAge: 0,
+        state: `ready`
+      };
+      osState.queue.push(proc);
+      addOsLog(`Новый процесс PID ${proc.pid}: ${proc.name} (${proc.ram} ГБ RAM).`);
+    }
+
+    function toggleOsSimulation() {
+      if (osState.running) {
+        clearInterval(osState.timerId);
+        osState.running = false;
+        const lbl = document.getElementById(`os-start-label`);
+        if (lbl) lbl.textContent = `Продолжить смену (${osState.timeLeft} с)`;
+        playTone(`click`);
+      } else {
+        if (osState.timeLeft <= 0 || osState.health <= 0) {
+          resetOsSimulation();
+        }
+        osState.running = true;
+        if (osState.queue.length === 0) {
+          spawnProcess();
+          spawnProcess();
+        }
+        const lbl = document.getElementById(`os-start-label`);
+        if (lbl) lbl.textContent = `Пауза (${osState.timeLeft} с)`;
+        playTone(`click`);
+        clearInterval(osState.timerId);
+        osState.timerId = setInterval(() => {
+          stepOsTick();
+        }, 1250);
+      }
+    }
+
+    function toggleAutoRoundRobin() {
+      osState.autoRR = !osState.autoRR;
+      const btn = document.getElementById(`btn-auto-rr`);
+      if (btn) {
+        const sp = btn.querySelector(`span`);
+        if (sp) sp.textContent = `Авто-планировщик (Round-Robin): ${osState.autoRR ? `Вкл` : `Выкл`}`;
+      }
+      addOsLog(osState.autoRR ? `Включён авто-планировщик Round-Robin для обычных задач.` : `Авто-планировщик отключён: ручное управление.`);
+      playTone(`click`);
+    }
+
+    function assignToCore(pid) {
+      const idx = osState.queue.findIndex(p => p.pid === pid);
+      if (idx === -1) return;
+      const proc = osState.queue[idx];
+      if (proc.rogue) {
+        osState.health = Math.max(0, osState.health - 12);
+        addOsLog(`ОШИБКА: Запуск зависшего процесса «${proc.name}» вызвал сбой (-12% стабильности)! Используйте Kill!`);
+        playTone(`error`);
+        renderOsConsole();
+        return;
+      }
+      const freeCore = osState.cores[0] === null ? 0 : osState.cores[1] === null ? 1 : -1;
+      if (freeCore === -1) {
+        addOsLog(`Оба ядра ЦП заняты! Подождите такт или приостановите фоновую задачу.`);
+        playTone(`error`);
+        return;
+      }
+      osState.queue.splice(idx, 1);
+      proc.state = `running`;
+      osState.cores[freeCore] = proc;
+      addOsLog(`PID ${proc.pid} (${proc.name}) назначен на Ядро ЦП #${freeCore + 1}.`);
+      playTone(`click`);
+      renderOsConsole();
+    }
+
+    function preemptCore(coreIdx) {
+      const proc = osState.cores[coreIdx];
+      if (!proc) return;
+      osState.cores[coreIdx] = null;
+      proc.state = `ready`;
+      osState.queue.unshift(proc);
+      addOsLog(`Процесс PID ${proc.pid} (${proc.name}) выгружен с Ядра #${coreIdx + 1} обратно в очередь.`);
+      playTone(`click`);
+      renderOsConsole();
+    }
+
+    function killProcess(pid) {
+      const idx = osState.queue.findIndex(p => p.pid === pid);
+      if (idx === -1) return;
+      const proc = osState.queue[idx];
+      osState.queue.splice(idx, 1);
+      if (proc.rogue) {
+        osState.tasksDone += 1;
+        appState.xp += 15;
+        osState.health = Math.min(100, osState.health + 4);
+        addOsLog(`УГРОЗА УСТРАНЕНА: Зависший процесс «${proc.name}» завершён (Kill), память освобождена (+15 XP).`);
+        playTone(`success`);
+      } else {
+        osState.health = Math.max(0, osState.health - 8);
+        addOsLog(`ВНИМАНИЕ: Завершён полезный процесс «${proc.name}» (-8% стабильности).`);
+        playTone(`error`);
+      }
+      updateHud();
+      renderOsConsole();
+      saveState();
+    }
+
+    function clearOsCache() {
+      osState.health = Math.min(100, osState.health + 6);
+      osState.queue.forEach(p => { if (!p.rogue) p.waitAge = Math.max(0, p.waitAge - 2); });
+      addOsLog(`Очистка кэша и дефрагментация очереди: +6% стабильности, снижена задержка.`);
+      playTone(`success`);
+      renderOsConsole();
+    }
+
+    function stepOsTick() {
+      if (osState.timeLeft <= 0 || osState.health <= 0) return;
+
+      osState.timeLeft -= 1;
+      const usedRam = calcUsedRam();
+      const swapActive = usedRam > osState.maxRam;
+
+      // Advance CPU cores
+      [0, 1].forEach(c => {
+        const proc = osState.cores[c];
+        if (!proc) return;
+        // If swap is active, CPU stalls every odd tick
+        if (swapActive && osState.timeLeft % 2 === 0) {
+          addOsLog(`Swap-торможение: Ядро #${c + 1} ждёт подкачку страниц с диска!`);
+          return;
+        }
+        proc.ticksLeft -= 1;
+        if (proc.ticksLeft <= 0) {
+          osState.cores[c] = null;
+          osState.tasksDone += 1;
+          appState.xp += 12;
+          addOsLog(`ЗАВЕРШЕНО: PID ${proc.pid} (${proc.name}) успешно выполнен (+12 XP).`);
+          playTone(`success`);
+        }
+      });
+
+      // Auto Round-Robin scheduling for safe processes if enabled
+      if (osState.autoRR) {
+        [0, 1].forEach(c => {
+          if (osState.cores[c] === null) {
+            const candidateIdx = osState.queue.findIndex(p => !p.rogue);
+            if (candidateIdx !== -1) {
+              const chosen = osState.queue.splice(candidateIdx, 1)[0];
+              chosen.state = `running`;
+              osState.cores[c] = chosen;
+              addOsLog(`[Round-Robin] PID ${chosen.pid} автоматически передан на Ядро #${c + 1}.`);
+            }
+          }
+        });
+      }
+
+      // Age queue & rogue memory leak
+      osState.queue.forEach(p => {
+        p.waitAge += 1;
+        if (p.rogue && p.waitAge % 2 === 0) {
+          p.ram = Math.min(8.0, Number((p.ram + 0.5).toFixed(1)));
+          osState.health = Math.max(0, osState.health - 3);
+          addOsLog(`Утечка RAM в PID ${p.pid} (${p.name}): теперь ${p.ram} ГБ!`);
+        } else if (p.priority === `critical` && p.waitAge > 4) {
+          osState.health = Math.max(0, osState.health - 4);
+        }
+      });
+
+      if (swapActive) {
+        osState.health = Math.max(0, osState.health - 3);
+      }
+
+      // Periodic new task arrival
+      if (osState.timeLeft % 4 === 0 || osState.queue.length === 0) {
+        spawnProcess();
+      }
+
+      if (osState.tasksDone > appState.mode3.bestTasks) {
+        appState.mode3.bestTasks = osState.tasksDone;
+      }
+      if (osState.tasksDone >= 6) {
+        unlockAchievement(`ach_os`);
+      }
+
+      if (osState.health <= 0 || osState.timeLeft <= 0) {
+        clearInterval(osState.timerId);
+        osState.running = false;
+        const lbl = document.getElementById(`os-start-label`);
+        if (lbl) lbl.textContent = `Начать новую смену`;
+        playTone(`fanfare`);
+        addOsLog(osState.health <= 0
+          ? `СБОЙ ЯДРА: Стабильность упала до 0%. Итог: выполнено ${osState.tasksDone} задач.`
+          : `СМЕНА ЗАВЕРШЕНА! Выполнено задач: ${osState.tasksDone}, стабильность: ${osState.health}%.`);
+        setMascotSpeech(`Смена диспетчера ОС окончена! Выполнено задач: ${osState.tasksDone}.`);
+      }
+
+      updateHud();
+      renderOsConsole();
+      saveState();
+    }
+
+    function resetOsSimulation() {
+      clearInterval(osState.timerId);
+      osState = {
+        running: false,
+        timerId: null,
+        timeLeft: 60,
+        baseRam: 2.0,
+        maxRam: 16.0,
+        health: 100,
+        tasksDone: 0,
+        autoRR: false,
+        rrCounter: 0,
+        nextPid: 101,
+        cores: [null, null],
+        queue: [],
+        logs: [`[00:00] Ядро ОС инициализировано. Базовые службы занимают 2.0 ГБ RAM.`]
+      };
+      spawnProcess();
+      spawnProcess();
+      const lbl = document.getElementById(`os-start-label`);
+      if (lbl) lbl.textContent = `Запустить смену (60 с)`;
+      const rrBtn = document.getElementById(`btn-auto-rr`);
+      if (rrBtn) {
+        const sp = rrBtn.querySelector(`span`);
+        if (sp) sp.textContent = `Авто-планировщик (Round-Robin): Выкл`;
+      }
+      renderOsConsole();
+    }
+
+    function renderOsConsole() {
+      const ram = calcUsedRam();
+      const ramPct = Math.min(100, (ram / osState.maxRam) * 100);
+      const swapActive = ram > osState.maxRam;
+
+      const ramTxt = document.getElementById(`os-ram-text`);
+      const ramBar = document.getElementById(`os-ram-bar`);
+      const healthTxt = document.getElementById(`os-health-text`);
+      const healthBar = document.getElementById(`os-health-bar`);
+      const scoreTxt = document.getElementById(`os-score-text`);
+      const timeBar = document.getElementById(`os-time-bar`);
+      const swapTxt = document.getElementById(`os-swap-status`);
+      const qCount = document.getElementById(`os-queue-count`);
+      const qList = document.getElementById(`os-queue-list`);
+      const logEl = document.getElementById(`os-event-log`);
+
+      if (ramTxt) ramTxt.textContent = `${ram.toFixed(1)} / ${osState.maxRam} ГБ`;
+      if (ramBar) {
+        ramBar.style.width = `${ramPct}%`;
+        ramBar.className = `telemetry-fill ${swapActive ? `danger` : ramPct > 75 ? `warn` : ``}`;
+      }
+      if (healthTxt) healthTxt.textContent = `${osState.health}%`;
+      if (healthBar) {
+        healthBar.style.width = `${osState.health}%`;
+        healthBar.className = `telemetry-fill ${osState.health < 35 ? `danger` : osState.health < 65 ? `warn` : ``}`;
+      }
+      if (scoreTxt) scoreTxt.textContent = `${osState.timeLeft} с • ${osState.tasksDone} задач`;
+      if (timeBar) timeBar.style.width = `${(osState.timeLeft / 60) * 100}%`;
+      if (swapTxt) {
+        swapTxt.textContent = swapActive
+          ? `ВНИМАНИЕ: Активен Swap-файл на диске! Скорость ЦП снижена.`
+          : `Swap-файл: не активен (быстрый доступ в ОЗУ)`;
+        swapTxt.style.color = swapActive ? `var(--gold-bright)` : `var(--primary-glow)`;
+      }
+      if (logEl) logEl.innerHTML = osState.logs.map(l => `<div>${l}</div>`).join(``);
+
+      // Render Cores
+      [0, 1].forEach(c => {
+        const el = document.getElementById(`os-core-${c}`);
+        if (!el) return;
+        const p = osState.cores[c];
+        if (!p) {
+          el.className = `cpu-core-slot idle`;
+          el.innerHTML = `<span class="slot-code">ЯДРО ЦП #${c + 1}</span>
+            <span class="slot-role">Свободно — назначьте задачу из очереди</span>`;
+        } else {
+          el.className = `cpu-core-slot`;
+          el.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="slot-code">ЯДРО ЦП #${c + 1} • PID ${p.pid}</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="preemptCore(${c})">Выгрузить</button>
+            </div>
+            <strong style="font-family:var(--font-headline);">${p.name}</strong>
+            <span class="slot-role">Осталось тактов: ${p.ticksLeft} / ${p.totalTicks} • RAM: ${p.ram} ГБ</span>
+          `;
+        }
+      });
+
+      // Render Queue
+      if (qCount) qCount.textContent = `${osState.queue.length}`;
+      if (qList) {
+        if (osState.queue.length === 0) {
+          qList.innerHTML = `<div class="feedback-banner">Очередь процессов пуста. Нажмите «+1 такт» или дождитесь новой задачи.</div>`;
+        } else {
+          qList.innerHTML = osState.queue.map(p => {
+            const cls = p.rogue ? `proc-card rogue` : p.priority === `critical` ? `proc-card critical` : `proc-card`;
+            const badge = p.rogue ? `УТЕЧКА ПАМЯТИ` : p.priority === `critical` ? `КРИТИЧНЫЙ` : `ОБЫЧНЫЙ`;
+            return `<div class="${cls}">
+              <div class="proc-top">
+                <span class="proc-title">${p.name}</span>
+                <span class="diff-badge ${p.rogue ? `diff-C` : p.priority === `critical` ? `diff-B` : `diff-A`}">${badge}</span>
+              </div>
+              <div class="proc-specs">
+                <span>PID: ${p.pid}</span>
+                <span>• RAM: ${p.ram} ГБ</span>
+                <span>• Тактов ЦП: ${p.ticksLeft}</span>
+                ${p.ioRisk ? `<span>• Запрос I/O</span>` : ``}
+              </div>
+              <div class="proc-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="assignToCore(${p.pid})">Назначить на ЦП</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="killProcess(${p.pid})">Завершить (Kill)</button>
+              </div>
+            </div>`;
+          }).join(``);
+        }
+      }
+    }
+
+    /* ============================================================
+       KEYBOARD SHORTCUTS FOR MODE 2 & ICON REFRESH
+       ============================================================ */
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`keydown`, (ev) => {
+      if (appState.activeMode === 2 && sprintState.running) {
+        if (!sprintState.answered && [`1`, `2`, `3`, `4`].includes(ev.key)) {
+          answerSprintQuestion(Number(ev.key) - 1);
+        } else if (sprintState.answered && ev.key === `Enter`) {
+          nextSprintQuestion();
+        }
+      }
+    });
+
+    /* ============================================================
+       BOOT SEQUENCE
+       ============================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...cloneObj(DEFAULT_STATE),
+              ...saved,
+              mode1: { ...cloneObj(DEFAULT_STATE.mode1), ...(saved.mode1 || {}) },
+              mode2: { ...cloneObj(DEFAULT_STATE.mode2), ...(saved.mode2 || {}) },
+              mode3: { ...cloneObj(DEFAULT_STATE.mode3), ...(saved.mode3 || {}) },
+              unlockedAchievements: Array.isArray(saved.unlockedAchievements) ? saved.unlockedAchievements : []
+            };
+          }
+        }
+      } catch (e) {
+        // Use defaults
+      }
+
+      initMatchingPairs();
+      renderBuilder();
+      renderMatching();
+      resetOsSimulation();
+      renderAchievements();
+      updateSoundButton();
+      updateHud();
+
+      switchMode1Stage(appState.mode1.stage || `board`);
+      switchMode(appState.activeMode || 1);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

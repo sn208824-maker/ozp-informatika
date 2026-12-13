@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>День 5. Интерактивные игры: Логические схемы и вентили</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page & light card surfaces (Sticker base + NAVY/Turquoise/Gold user palette) */
+      --background: #f1f5fa;
+      --surface-container-low: #ffffff;
+      --surface-container: #e4ecf7;
+      --surface-container-high: #d3e0f2;
+
+      /* Deep NAVY surfaces for 3D Educational Cartoon console & hero */
+      --navy-deep: #0b192c;
+      --navy-mid: #122645;
+      --navy-elevated: #19345e;
+      --navy-border: #2a4a7f;
+
+      /* Ink */
+      --on-surface: #0b192c;
+      --on-surface-variant: #3b4f6b;
+      --on-navy: #f8fafc;
+      --on-navy-muted: #b7c9e2;
+
+      /* Borders & rules */
+      --outline: #526785;
+      --outline-variant: #cbd5e1;
+
+      /* Core Brand Accents: NAVY / Бирюзовый / Золото */
+      --primary: #0b192c;
+      --on-primary: #ffffff;
+      --primary-container: #dbeafe;
+      --on-primary-container: #0b192c;
+
+      --secondary: #0f766e;          /* accessible turquoise on white (5.47:1) */
+      --on-secondary: #ffffff;
+      --turquoise-mid: #14b8a6;      /* decorative fills */
+      --turquoise-glow: #2dd4bf;     /* glowing signal=1 on deep NAVY (10.7:1) */
+      --turquoise-soft: #ccfbf1;
+
+      --gold-bright: #f5c451;        /* noble gold badge/fill with navy text (10.9:1) */
+      --gold-mid: #e2aa2e;
+      --gold-deep: #b88314;
+      --tertiary: #946200;           /* accessible dark gold text on white (4.9:1) */
+      --gold-soft: #fef3c7;
+
+      /* Alpha tints & borders on NAVY / light surfaces */
+      --turquoise-tint-dark: rgba(45, 212, 191, 0.18);
+      --turquoise-border-dark: rgba(45, 212, 191, 0.42);
+      --gold-border-dark: rgba(245, 196, 81, 0.42);
+      --navy-glass: rgba(25, 52, 94, 0.55);
+      --navy-panel-tint: rgba(11, 25, 44, 0.72);
+      --navy-rule-subtle: rgba(183, 201, 226, 0.16);
+      --white-glass-hover: rgba(255, 255, 255, 0.65);
+      --white-border-soft: rgba(255, 255, 255, 0.8);
+      --shadow-navy-sm: 0 4px 0 rgba(11, 25, 44, 0.25);
+      --shadow-turquoise-sm: 0 4px 0 rgba(15, 118, 110, 0.25);
+      --shadow-gold-sm: 0 4px 0 rgba(184, 131, 20, 0.28);
+      --shadow-inset-light: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --shadow-inset-slot: inset 0 2px 6px rgba(11, 25, 44, 0.08);
+      --drop-shadow-bot: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+
+      /* Semantic */
+      --positive: #0f766e;
+      --positive-bright: #2dd4bf;
+      --warning: #b45309;
+      --error: #be123c;
+      --error-bright: #fb7185;
+      --on-error: #ffffff;
+      --error-soft: #ffe4e6;
+      --wire-off: #64748b;
+
+      /* Data series */
+      --data-1: #0b192c;
+      --data-2: #0f766e;
+      --data-3: #d97706;
+      --data-4: #3b82f6;
+      --data-context: #94a3b8;
+
+      /* Focus */
+      --focus: #0f766e;
+
+      /* Fonts (Cyrillic-first) */
+      --font-headline: 'Rubik', 'Nunito', sans-serif;
+      --font-body: 'Nunito', 'Rubik', sans-serif;
+      --font-label: 'JetBrains Mono', 'Rubik', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Radii (Sticker rounded slabs & pills) */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* 3D Cartoon Shadows & Bevels */
+      --shadow-navy: 0 12px 28px rgba(11, 25, 44, 0.12), 0 4px 0 rgba(11, 25, 44, 0.08);
+      --shadow-turquoise: 0 12px 26px rgba(15, 118, 110, 0.16), 0 4px 0 rgba(15, 118, 110, 0.10);
+      --shadow-gold: 0 10px 24px rgba(184, 131, 20, 0.2), 0 4px 0 rgba(184, 131, 20, 0.12);
+      --btn-3d-navy: 0 4px 0 #050d18, 0 8px 18px rgba(11, 25, 44, 0.22);
+      --btn-3d-turquoise: 0 4px 0 #094f49, 0 8px 18px rgba(15, 118, 110, 0.24);
+      --btn-3d-gold: 0 4px 0 #b88314, 0 8px 18px rgba(212, 160, 36, 0.28);
+      --console-bevel: inset 0 2px 0 rgba(255, 255, 255, 0.08), inset 0 -4px 14px rgba(0, 0, 0, 0.35), 0 14px 32px rgba(11, 25, 44, 0.22);
+      --card-bevel: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 10px 24px rgba(11, 25, 44, 0.09);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Banner — Deep NAVY 3D Educational Cartoon Stage with Kazakh Ornament */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(145deg, var(--navy-mid) 0%, var(--navy-deep) 72%);
+      color: var(--on-navy);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--console-bevel);
+      border: 2px solid var(--navy-border);
+      overflow: hidden;
+    }
+
+    .hero-ornament-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .pill-gold {
+      background: var(--gold-bright);
+      color: var(--navy-deep);
+      box-shadow: 0 3px 0 var(--gold-deep);
+    }
+
+    .pill-turquoise-dark {
+      background: var(--turquoise-tint-dark);
+      color: var(--turquoise-glow);
+      border: 1px solid var(--turquoise-border-dark);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-navy);
+    }
+
+    .hero-title .pop-word {
+      color: var(--gold-bright);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      max-width: 64ch;
+      color: var(--on-navy-muted);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    /* Mascot Box */
+    .mascot-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--navy-glass);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-width: 210px;
+      box-shadow: var(--shadow-inset-light);
+    }
+
+    .mascot-svg {
+      width: 96px;
+      height: 96px;
+      transition: transform var(--dur-short) var(--ease-bounce);
+      filter: var(--drop-shadow-bot);
+    }
+
+    .mascot-stage.bounce .mascot-svg {
+      transform: translateY(-6px) scale(1.06);
+    }
+
+    .mascot-bubble {
+      background: var(--navy-deep);
+      border: 1px solid var(--turquoise-border-dark);
+      color: var(--on-navy);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-align: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      max-width: 22ch;
+      line-height: 1.35;
+    }
+
+    /* Telemetry Scoreboard Bar */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: 1px solid var(--white-border-soft);
+    }
+
+    .stat-card.accent-turquoise { box-shadow: var(--shadow-turquoise); }
+    .stat-card.accent-gold { box-shadow: var(--shadow-gold); }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .stat-value.is-turquoise { color: var(--secondary); }
+    .stat-value.is-gold { color: var(--tertiary); }
+
+    .stat-icon-3d {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-navy {
+      background: linear-gradient(145deg, var(--navy-elevated), var(--navy-deep));
+      color: var(--gold-bright);
+      box-shadow: var(--shadow-navy-sm);
+    }
+
+    .icon-turquoise {
+      background: linear-gradient(145deg, var(--turquoise-mid), var(--secondary));
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-turquoise-sm);
+    }
+
+    .icon-gold {
+      background: linear-gradient(145deg, var(--gold-bright), var(--gold-deep));
+      color: var(--navy-deep);
+      box-shadow: var(--shadow-gold-sm);
+    }
+
+    /* Segmented 3-Game Selector */
+    .mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-inset-slot);
+    }
+
+    .mode-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: left;
+      min-height: 58px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .mode-tab:hover:not(.active) {
+      background: var(--white-glass-hover);
+      color: var(--on-surface);
+      transform: translateY(-2px);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(145deg, var(--navy-mid), var(--navy-deep));
+      color: var(--on-navy);
+      box-shadow: var(--btn-3d-navy);
+      transform: translateY(-2px);
+    }
+
+    .mode-num {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .mode-tab.active .mode-num {
+      background: var(--gold-bright);
+      color: var(--navy-deep);
+    }
+
+    .mode-meta strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+
+    .mode-meta span {
+      display: block;
+      font-size: 0.8125rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* Kazakh Ornament Divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .ornament-divider svg {
+      height: 22px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Game Panels */
+    .game-panel {
+      display: none;
+      gap: var(--space-lg);
+    }
+    .game-panel.active {
+      display: grid;
+    }
+
+    .panel-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-navy);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .level-pill {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .level-pill:hover {
+      transform: translateY(-2px);
+      background: var(--surface-container);
+    }
+
+    .level-pill.active {
+      background: var(--navy-deep);
+      color: var(--on-navy);
+      border-color: var(--navy-deep);
+      box-shadow: var(--btn-3d-navy);
+    }
+
+    .level-pill.done:not(.active) {
+      background: var(--turquoise-soft);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    /* Two-column workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Recessed 3D Navy Circuit Console */
+    .circuit-console {
+      background: radial-gradient(circle at 18% 15%, var(--navy-elevated) 0%, var(--navy-deep) 78%);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-navy);
+      border: 2px solid var(--navy-border);
+      box-shadow: var(--console-bevel);
+    }
+
+    .console-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--navy-rule-subtle);
+    }
+
+    .formula-display {
+      font-family: var(--font-label);
+      font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--navy-panel-tint);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--gold-border-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .ozp-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--gold-bright);
+      color: var(--navy-deep);
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 290px;
+      display: block;
+      user-select: none;
+    }
+
+    /* Gate Palette (Builder) */
+    .palette-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--navy-rule-subtle);
+    }
+
+    .palette-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-navy-muted);
+      margin-right: var(--space-xs);
+    }
+
+    .gate-tool-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--navy-border);
+      background: var(--navy-mid);
+      color: var(--on-navy);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .gate-tool-btn:hover {
+      transform: translateY(-2px);
+      background: var(--navy-elevated);
+    }
+
+    .gate-tool-btn.selected {
+      background: var(--gold-bright);
+      color: var(--navy-deep);
+      border-color: var(--gold-bright);
+      box-shadow: var(--btn-3d-gold);
+    }
+
+    .gate-chip {
+      display: inline-grid;
+      place-items: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      background: var(--turquoise-tint-dark);
+      color: var(--turquoise-glow);
+    }
+
+    .gate-tool-btn.selected .gate-chip {
+      background: var(--navy-deep);
+      color: var(--gold-bright);
+    }
+
+    /* 3D Buttons */
+    .btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--navy-elevated), var(--navy-deep));
+      color: var(--on-primary);
+      box-shadow: var(--btn-3d-navy);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-turquoise {
+      background: linear-gradient(180deg, var(--turquoise-mid), var(--secondary));
+      color: var(--on-secondary);
+      box-shadow: var(--btn-3d-turquoise);
+    }
+
+    .btn-turquoise:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold-mid));
+      color: var(--navy-deep);
+      box-shadow: var(--btn-3d-gold);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Side Panel: Truth Table & Feedback */
+    .side-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .subcard {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .subcard-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .truth-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 4px;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .truth-table th {
+      text-align: center;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .truth-table td {
+      text-align: center;
+      padding: 6px var(--space-sm);
+      background: var(--surface-container-low);
+      font-weight: 600;
+    }
+
+    .truth-table tr td:first-child { border-radius: 8px 0 0 8px; }
+    .truth-table tr td:last-child { border-radius: 0 8px 8px 0; }
+
+    .truth-table tr.is-active-row td {
+      background: var(--gold-soft);
+      box-shadow: inset 0 0 0 2px var(--gold-deep);
+    }
+
+    .truth-table tr.row-match td:last-child {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .truth-table tr.row-mismatch td:last-child {
+      color: var(--error);
+      background: var(--error-soft);
+      font-weight: 700;
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.45;
+    }
+
+    .feedback-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .feedback-success {
+      background: var(--turquoise-soft);
+      color: var(--secondary);
+      box-shadow: var(--shadow-turquoise);
+    }
+
+    .feedback-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .feedback-gold {
+      background: var(--gold-soft);
+      color: var(--tertiary);
+    }
+
+    /* Sprint Specifics */
+    .sprint-hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hud-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .hud-box .hud-num {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .hud-box.timer-box .hud-num {
+      color: var(--secondary);
+    }
+
+    .hud-box.timer-box.urgent .hud-num {
+      color: var(--error);
+    }
+
+    .sprint-answer-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .sprint-btn-big {
+      min-height: 68px;
+      font-size: 1.25rem;
+      border-radius: var(--rounded);
+    }
+
+    .progress-track {
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: linear-gradient(90deg, var(--secondary), var(--turquoise-mid));
+      transition: width var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+
+    /* Minimization Specifics */
+    .min-compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .law-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-card-btn {
+      min-height: 64px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .option-card-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-navy);
+    }
+
+    .option-card-btn.is-correct {
+      background: var(--turquoise-soft);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--shadow-turquoise);
+    }
+
+    .option-card-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .option-formula {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .option-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reference Drawer */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .ref-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .ref-card h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .ref-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-navy);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* SVG Interactive Elements */
+    .svg-switch-group { cursor: pointer; }
+    .svg-slot-group { cursor: pointer; }
+    .svg-slot-group:hover .slot-bg { filter: brightness(1.18); }
+
+    @media (max-width: 960px) {
+      .workspace-grid,
+      .min-compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-card { padding: var(--space-lg); }
+      .hero-inner { grid-template-columns: 1fr; }
+      .mascot-stage { flex-direction: row; min-width: 0; justify-content: flex-start; }
+      .panel-card { padding: var(--space-md); }
+      .circuit-console { padding: var(--space-md); }
+      .sprint-answer-row { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-card">
+      <!-- Kazakh "қошқар мүйіз" geometric frieze along top border -->
+      <svg class="hero-ornament-top" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="qoshqar-strip" width="60" height="18" patternUnits="userSpaceOnUse">
+            <path d="M0 15 Q10 15 14 7 Q18 1 24 5 Q27 8 23 12 Q19 14 17 10 M30 15 Q20 15 16 7 M30 15 Q40 15 44 7 Q48 1 54 5 Q57 8 53 12 Q49 14 47 10 M60 15 Q50 15 46 7"
+                  fill="none" stroke="var(--gold-bright)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="30" cy="7" r="2" fill="var(--turquoise-glow)"/>
+          </pattern>
+        </defs>
+        <rect width="1200" height="18" fill="url(#qoshqar-strip)"/>
+      </svg>
+
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker-row">
+            <span class="pill-badge pill-gold">День 5 · Практикум</span>
+            <span class="pill-badge pill-turquoise-dark">Тема 03 · Логические операции · ОЗП Информатика</span>
+          </div>
+          <h1 class="hero-title">Логические схемы: <span class="pop-word">3 игровых тренажёра</span></h1>
+          <p class="hero-subtitle">
+            Закрепите преобразование выражений в вентильные схемы, научитесь мгновенно вычислять выход сигнала и минимизировать избыточные цепи по законам алгебры логики.
+          </p>
+        </div>
+
+        <!-- 3D Cartoon Mascot "Логик-Бот" -->
+        <div class="mascot-stage" id="mascot-stage">
+          <svg class="mascot-svg" id="mascot-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <radialGradient id="bot-body-grad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color: var(--navy-elevated);"/>
+                <stop offset="70%" style="stop-color: var(--navy-mid);"/>
+                <stop offset="100%" style="stop-color: var(--navy-deep);"/>
+              </radialGradient>
+              <radialGradient id="bot-gold-grad" cx="30%" cy="25%" r="75%">
+                <stop offset="0%" style="stop-color: var(--gold-soft);"/>
+                <stop offset="45%" style="stop-color: var(--gold-bright);"/>
+                <stop offset="100%" style="stop-color: var(--gold-deep);"/>
+              </radialGradient>
+              <linearGradient id="bot-visor-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" style="stop-color: var(--navy-deep);"/>
+                <stop offset="100%" style="stop-color: var(--navy-mid);"/>
+              </linearGradient>
+            </defs>
+            <!-- Golden antenna with qoshqar-muiz crown -->
+            <path d="M60 22 L60 12 M48 12 Q54 4 60 10 Q66 4 72 12" fill="none" stroke="url(#bot-gold-grad)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="8" r="4" fill="var(--turquoise-glow)"/>
+            <!-- Ears / Side Thrusters -->
+            <rect x="14" y="48" width="12" height="28" rx="6" fill="url(#bot-gold-grad)"/>
+            <rect x="94" y="48" width="12" height="28" rx="6" fill="url(#bot-gold-grad)"/>
+            <!-- 3D Head Shell -->
+            <rect x="22" y="24" width="76" height="68" rx="26" fill="url(#bot-body-grad)" stroke="var(--gold-bright)" stroke-width="3"/>
+            <!-- Glossy 3D Highlight -->
+            <ellipse cx="48" cy="34" rx="18" ry="6" fill="var(--on-navy)" opacity="0.16"/>
+            <!-- Visor -->
+            <rect x="30" y="40" width="60" height="34" rx="14" fill="url(#bot-visor-grad)" stroke="var(--turquoise-glow)" stroke-width="2"/>
+            <!-- Eyes & Mouth (dynamically updated by JS) -->
+            <g id="mascot-face">
+              <circle cx="46" cy="55" r="5.5" fill="var(--turquoise-glow)"/>
+              <circle cx="74" cy="55" r="5.5" fill="var(--turquoise-glow)"/>
+              <circle cx="44" cy="53" r="2" fill="var(--on-navy)"/>
+              <circle cx="72" cy="53" r="2" fill="var(--on-navy)"/>
+              <path d="M52 65 Q60 71 68 65" fill="none" stroke="var(--gold-bright)" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <!-- Chest Badge -->
+            <rect x="44" y="96" width="32" height="14" rx="7" fill="url(#bot-gold-grad)"/>
+            <text x="60" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="9" font-weight="700" fill="var(--navy-deep)">&amp; 1 ¬</text>
+          </svg>
+          <div class="mascot-bubble" id="mascot-bubble">Готов к сборке схем! Выбери формат ниже.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TELEMETRY SCOREBOARD -->
+    <section class="telemetry-grid" aria-label="Статистика прогресса">
+      <div class="stat-card accent-gold">
+        <div>
+          <span class="stat-label">ОБЩИЕ БАЛЛЫ</span>
+          <div class="stat-value is-gold" id="stat-total-score">0 XP</div>
+        </div>
+        <div class="stat-icon-3d icon-gold" aria-hidden="true">
+          <i data-lucide="trophy"></i>
+        </div>
+      </div>
+
+      <div class="stat-card accent-turquoise">
+        <div>
+          <span class="stat-label">КОНСТРУКТОР</span>
+          <div class="stat-value is-turquoise" id="stat-builder-done">0 / 6</div>
+        </div>
+        <div class="stat-icon-3d icon-turquoise" aria-hidden="true">
+          <i data-lucide="cpu"></i>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <span class="stat-label">РЕКОРД СПРИНТА</span>
+          <div class="stat-value" id="stat-sprint-best">0</div>
+        </div>
+        <div class="stat-icon-3d icon-navy" aria-hidden="true">
+          <i data-lucide="zap"></i>
+        </div>
+      </div>
+
+      <div class="stat-card accent-turquoise">
+        <div>
+          <span class="stat-label">МИНИМИЗАЦИЯ</span>
+          <div class="stat-value is-turquoise" id="stat-min-done">0 / 6</div>
+        </div>
+        <div class="stat-icon-3d icon-turquoise" aria-hidden="true">
+          <i data-lucide="sparkles"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-GAME MODE SWITCHER -->
+    <nav class="mode-bar" aria-label="Выбор игровой активности">
+      <button type="button" class="mode-tab active" id="tab-builder" onclick="switchMode('builder')">
+        <span class="mode-num">1</span>
+        <span class="mode-meta">
+          <strong>Конструктор логических схем</strong>
+          <span>Сборка схемы из вентилей по выражению</span>
+        </span>
+      </button>
+
+      <button type="button" class="mode-tab" id="tab-sprint" onclick="switchMode('sprint')">
+        <span class="mode-num">2</span>
+        <span class="mode-meta">
+          <strong>Вентильный спринт</strong>
+          <span>Экспресс-вычисление выхода на время</span>
+        </span>
+      </button>
+
+      <button type="button" class="mode-tab" id="tab-minimize" onclick="switchMode('minimize')">
+        <span class="mode-num">3</span>
+        <span class="mode-meta">
+          <strong>Мастер минимизации</strong>
+          <span>Упрощение сложных схем по законам логики</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- GAME 1: КОНСТРУКТОР ЛОГИЧЕСКИХ СХЕМ                       -->
+    <!-- ========================================================= -->
+    <section class="game-panel active" id="panel-builder" aria-label="Конструктор логических схем">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">1. «Конструктор логических схем»</h2>
+            <p class="section-desc">
+              Выберите вентиль на палитре и нажмите на слот схемы (или нажимайте прямо на слот для перебора). Переключайте входы <strong>A, B, C</strong>, чтобы наблюдать сигнал в реальном времени.
+            </p>
+          </div>
+          <div class="level-pills" id="builder-level-pills"></div>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Left: 3D Navy Circuit Console -->
+          <div class="circuit-console">
+            <div class="console-top-bar">
+              <div>
+                <div class="palette-label">ЦЕЛЕВОЕ ВЫРАЖЕНИЕ</div>
+                <div class="formula-display" id="builder-formula">F = ¬(A ∧ B)</div>
+              </div>
+              <span class="ozp-tag" id="builder-ozp-tag">Уровень А · Базовый</span>
+            </div>
+
+            <svg class="svg-stage" id="builder-svg" viewBox="0 0 760 320" role="img" aria-label="Интерактивная логическая схема"></svg>
+
+            <!-- Gate Palette -->
+            <div class="palette-strip">
+              <span class="palette-label">ВЕНТИЛИ:</span>
+              <button type="button" class="gate-tool-btn selected" id="tool-AND" onclick="selectBuilderTool('AND')">
+                <span class="gate-chip">&amp;</span> И (Конъюнкция)
+              </button>
+              <button type="button" class="gate-tool-btn" id="tool-OR" onclick="selectBuilderTool('OR')">
+                <span class="gate-chip">1</span> ИЛИ (Дизъюнкция)
+              </button>
+              <button type="button" class="gate-tool-btn" id="tool-NOT" onclick="selectBuilderTool('NOT')">
+                <span class="gate-chip">¬</span> НЕ (Инверсия, 1 вход)
+              </button>
+              <button type="button" class="gate-tool-btn" id="tool-WIRE" onclick="selectBuilderTool('WIRE')">
+                <span class="gate-chip">=</span> Прямой провод (1 вход)
+              </button>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn-gold" id="btn-check-builder" onclick="checkBuilderCircuit()">
+                <i data-lucide="check-circle-2"></i> Проверить схему
+              </button>
+              <button type="button" class="btn btn-turquoise" id="btn-hint-builder" onclick="showBuilderHint()">
+                <i data-lucide="lightbulb"></i> Подсказка
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="clearBuilderSlots()">
+                <i data-lucide="rotate-ccw"></i> Очистить слоты
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live Truth Table & Feedback -->
+          <div class="side-stack">
+            <div class="feedback-banner feedback-neutral" id="builder-feedback">
+              <i data-lucide="info"></i>
+              <span>Установите вентили во все золотые слоты схемы, затем нажмите «Проверить схему».</span>
+            </div>
+
+            <div class="subcard">
+              <div class="subcard-title">
+                <span>Таблица истинности (живая сверка)</span>
+                <span class="pill-badge pill-gold" id="builder-match-badge">Сборка</span>
+              </div>
+              <table class="truth-table" id="builder-truth-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- GAME 2: ВЕНТИЛЬНЫЙ СПРИНТ                                 -->
+    <!-- ========================================================= -->
+    <section class="game-panel" id="panel-sprint" aria-label="Вентильный спринт">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">2. «Вентильный спринт»</h2>
+            <p class="section-desc">
+              Проследите сигнал от входов до выхода <strong>F</strong> и выберите правильное значение (<strong>0</strong> или <strong>1</strong>) быстрее таймера. Горячие клавиши: <strong>0</strong> и <strong>1</strong>.
+            </p>
+          </div>
+          <div class="level-pills">
+            <button type="button" class="level-pill active" id="sprint-mode-blitz" onclick="setSprintMode('blitz')">Блиц 60 сек</button>
+            <button type="button" class="level-pill" id="sprint-mode-exam" onclick="setSprintMode('exam')">Экзамен (10 схем)</button>
+          </div>
+        </div>
+
+        <div class="sprint-hud">
+          <div class="hud-box timer-box" id="sprint-timer-box">
+            <span class="stat-label" id="sprint-timer-label">ОСТАЛОСЬ ВРЕМЕНИ</span>
+            <div class="hud-num" id="sprint-timer-val">60 с</div>
+          </div>
+          <div class="hud-box">
+            <span class="stat-label">СЧЁТ РАУНДА</span>
+            <div class="hud-num" id="sprint-score-val">0</div>
+          </div>
+          <div class="hud-box">
+            <span class="stat-label">СЕРИЯ И МНОЖИТЕЛЬ</span>
+            <div class="hud-num" id="sprint-combo-val">0 (×1)</div>
+          </div>
+          <div class="hud-box">
+            <span class="stat-label">ТОЧНОСТЬ</span>
+            <div class="hud-num" id="sprint-acc-val">100%</div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="sprint-progress-fill"></div>
+        </div>
+
+        <div class="circuit-console">
+          <div class="console-top-bar">
+            <div>
+              <div class="palette-label">ЗАДАНИЕ СПРИНТА</div>
+              <div class="formula-display" id="sprint-question-title">Нажмите «Старт спринта», чтобы начать раунд</div>
+            </div>
+            <span class="ozp-tag" id="sprint-ozp-tag">Готовность</span>
+          </div>
+
+          <svg class="svg-stage" id="sprint-svg" viewBox="0 0 760 280" role="img" aria-label="Схема для быстрого вычисления выхода"></svg>
+
+          <div class="sprint-answer-row" id="sprint-answer-controls">
+            <button type="button" class="btn btn-primary sprint-btn-big" id="btn-sprint-0" onclick="answerSprint(0)" disabled>
+              Выход F = 0
+            </button>
+            <button type="button" class="btn btn-turquoise sprint-btn-big" id="btn-sprint-1" onclick="answerSprint(1)" disabled>
+              Выход F = 1
+            </button>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-gold" id="btn-sprint-start" onclick="startSprint()">
+              <i data-lucide="play"></i> Старт спринта
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-sprint-stop" onclick="stopSprint()" disabled>
+              <i data-lucide="square"></i> Завершить
+            </button>
+          </div>
+        </div>
+
+        <div class="feedback-banner feedback-neutral" id="sprint-feedback" style="margin-top: var(--space-md);">
+          <i data-lucide="zap"></i>
+          <span>За быстрые последовательные ответы начисляется комбо-множитель до ×4!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- GAME 3: МАСТЕР МИНИМИЗАЦИИ                                -->
+    <!-- ========================================================= -->
+    <section class="game-panel" id="panel-minimize" aria-label="Мастер минимизации">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">3. «Мастер минимизации»</h2>
+            <p class="section-desc">
+              Изучите избыточную схему слева, проверьте её на разных входах и выберите эквивалентное упрощённое выражение, чтобы сократить число вентилей без изменения таблицы истинности.
+            </p>
+          </div>
+          <div class="level-pills" id="min-level-pills"></div>
+        </div>
+
+        <div class="min-compare-grid">
+          <!-- Complex Circuit -->
+          <div class="circuit-console">
+            <div class="console-top-bar">
+              <div>
+                <div class="palette-label">ИСХОДНАЯ ИЗБЫТОЧНАЯ СХЕМА</div>
+                <div class="formula-display" id="min-complex-formula">F = A ∨ (A ∧ B)</div>
+              </div>
+              <span class="ozp-tag" id="min-complex-count">2 вентиля</span>
+            </div>
+            <svg class="svg-stage" id="min-complex-svg" viewBox="0 0 600 260" role="img" aria-label="Исходная сложная логическая схема"></svg>
+          </div>
+
+          <!-- Simplified Circuit -->
+          <div class="circuit-console">
+            <div class="console-top-bar">
+              <div>
+                <div class="palette-label">ПОСЛЕ МИНИМИЗАЦИИ</div>
+                <div class="formula-display" id="min-simple-formula">F = ?</div>
+              </div>
+              <span class="ozp-tag" id="min-simple-count">Ожидает упрощения</span>
+            </div>
+            <svg class="svg-stage" id="min-simple-svg" viewBox="0 0 600 260" role="img" aria-label="Упрощённая эквивалентная схема"></svg>
+          </div>
+        </div>
+
+        <!-- Step 1: Choose Simplified Expression -->
+        <div class="subcard" style="margin-top: var(--space-lg);">
+          <div class="subcard-title">
+            <span id="min-prompt-title">Выберите минимальное эквивалентное выражение:</span>
+            <span class="pill-badge pill-gold" id="min-ozp-level">Уровень А</span>
+          </div>
+          <div class="law-options-grid" id="min-options-grid"></div>
+        </div>
+
+        <div class="workspace-grid" style="margin-top: var(--space-lg);">
+          <div class="feedback-banner feedback-neutral" id="min-feedback">
+            <i data-lucide="sparkles"></i>
+            <span>Попробуйте попереключать входы A, B, C на исходной схеме — возможно, часть цепи вообще не влияет на результат!</span>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-title">
+              <span>Сверка таблиц истинности</span>
+              <span class="pill-badge pill-gold" id="min-saving-badge">Экономия</span>
+            </div>
+            <table class="truth-table" id="min-truth-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAZAKH ORNAMENT DIVIDER -->
+    <div class="ornament-divider" aria-hidden="true">
+      <svg viewBox="0 0 600 22" preserveAspectRatio="none">
+        <line x1="0" y1="11" x2="220" y2="11" stroke="var(--outline-variant)" stroke-width="2"/>
+        <path d="M235 16 Q250 16 256 7 Q262 1 270 6 Q274 10 268 14 Q263 16 260 11 M285 16 Q270 16 264 7 M285 16 Q300 16 306 7 Q312 1 320 6 Q324 10 318 14 Q313 16 310 11 M335 16 Q320 16 314 7 M335 16 Q350 16 356 7 Q362 1 370 6"
+              fill="none" stroke="var(--tertiary)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="285" cy="11" r="3" fill="var(--secondary)"/>
+        <line x1="380" y1="11" x2="600" y2="11" stroke="var(--outline-variant)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- REFERENCE CHEATSHEET -->
+    <section class="panel-card" aria-label="Шпаргалка по логическим вентилям и законам">
+      <div class="panel-header" style="margin-bottom: var(--space-md);">
+        <div>
+          <h3 class="section-title" style="font-size: var(--subhead-size);">Памятка по теме 03 «Логические операции» (ОЗП Информатика)</h3>
+          <p class="section-desc">Базовые логические элементы (ГОСТ 2.743-91) и ключевые законы минимизации схем.</p>
+        </div>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>И — Конъюнкция (&amp;, ∧)</h4>
+          <div class="ref-code">1 только когда все входы = 1</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            Логическое умножение: 1 ∧ 1 = 1; во всех остальных случаях 0.
+          </p>
+        </div>
+        <div class="ref-card">
+          <h4>ИЛИ — Дизъюнкция (1, ∨)</h4>
+          <div class="ref-code">1 когда хотя бы один вход = 1</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            Логическое сложение: 0 ∨ 0 = 0; во всех остальных случаях 1.
+          </p>
+        </div>
+        <div class="ref-card">
+          <h4>НЕ — Инверсия (¬)</h4>
+          <div class="ref-code">Меняет сигнал на обратный</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            ¬0 = 1, ¬1 = 0. Кружок на выходе вентиля всегда означает инверсию.
+          </p>
+        </div>
+        <div class="ref-card">
+          <h4>Законы упрощения</h4>
+          <div class="ref-code">A∨(A∧B)=A · ¬(A∨B)=¬A∧¬B</div>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            Поглощение, склеивание, де Морган, двойное отрицание ¬(¬A)=A и исключение третьего A∨¬A=1.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER WITH TWO-STEP RESET -->
+    <footer class="footer-bar">
+      <span>Материал подготовлен по спецификации ОЗП «Информатика» (Тема 03, Подтема 05: логические операции, таблицы истинности и схемы).</span>
+      <button type="button" class="btn btn-ghost" id="btn-reset-progress" onclick="handleResetProgress(this)">
+        <i data-lucide="trash-2"></i> Сбросить прогресс
+      </button>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ========================================================================
+       SHARED EVALUATOR & STATE
+       ======================================================================== */
+    const GATE_META = {
+      AND:  { symbol: '&', label: 'И',    inputs: 2 },
+      OR:   { symbol: '1', label: 'ИЛИ',  inputs: 2 },
+      NOT:  { symbol: '¬', label: 'НЕ',   inputs: 1 },
+      WIRE: { symbol: '=', label: 'ПРЯМ', inputs: 1 }
+    };
+
+    function evalGate(type, a, b) {
+      if (type === 'AND')  return (a & b) ? 1 : 0;
+      if (type === 'OR')   return (a | b) ? 1 : 0;
+      if (type === 'NOT')  return a ? 0 : 1;
+      if (type === 'WIRE') return a ? 1 : 0;
+      return null;
+    }
+
+    function evaluateDag(inputsList, nodesList, inputValues, placedGates) {
+      const vals = {};
+      inputsList.forEach((inp) => {
+        vals[inp.id] = inputValues[inp.id] ? 1 : 0;
+      });
+      nodesList.forEach((node) => {
+        const gType = placedGates ? placedGates[node.id] : node.gate;
+        if (!gType) {
+          vals[node.id] = null;
+          return;
+        }
+        const v1 = vals[node.in1];
+        if (v1 === null || v1 === undefined) {
+          vals[node.id] = null;
+          return;
+        }
+        if (node.arity === 1) {
+          vals[node.id] = evalGate(gType, v1, 0);
+        } else {
+          const v2 = vals[node.in2];
+          if (v2 === null || v2 === undefined) {
+            vals[node.id] = null;
+            return;
+          }
+          vals[node.id] = evalGate(gType, v1, v2);
+        }
+      });
+      return vals;
+    }
+
+    function generateCombinations(varNames) {
+      const total = 1 << varNames.length;
+      const rows = [];
+      for (let mask = 0; mask < total; mask++) {
+        const row = {};
+        varNames.forEach((name, idx) => {
+          const shift = varNames.length - 1 - idx;
+          row[name] = (mask >> shift) & 1;
+        });
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    /* ========================================================================
+       PERSISTENT APP STATE
+       ======================================================================== */
+    const DEFAULT_STATE = {
+      activeMode: 'builder',
+      totalScore: 0,
+      builderSolvedIds: [],
+      builderCurrentIdx: 0,
+      sprintBestScore: 0,
+      minSolvedIds: [],
+      minCurrentIdx: 0
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore transient save issues */
+        }
+      }
+    }
+
+    function updateMascot(mood, text) {
+      const face = document.getElementById('mascot-face');
+      const bubble = document.getElementById('mascot-bubble');
+      const stage = document.getElementById('mascot-stage');
+      if (bubble && text) bubble.textContent = text;
+      if (stage) {
+        stage.classList.remove('bounce');
+        void stage.offsetWidth;
+        stage.classList.add('bounce');
+      }
+      if (!face) return;
+      if (mood === 'celebrate') {
+        face.innerHTML = `
+          <path d="M40 56 Q46 48 52 56" fill="none" stroke="var(--gold-bright)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M68 56 Q74 48 80 56" fill="none" stroke="var(--gold-bright)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M48 64 Q60 75 72 64" fill="none" stroke="var(--turquoise-glow)" stroke-width="3" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'oops') {
+        face.innerHTML = `
+          <line x1="41" y1="50" x2="51" y2="60" stroke="var(--error-bright)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="51" y1="50" x2="41" y2="60" stroke="var(--error-bright)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="69" y1="50" x2="79" y2="60" stroke="var(--error-bright)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="79" y1="50" x2="69" y2="60" stroke="var(--error-bright)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M51 69 Q60 63 69 69" fill="none" stroke="var(--gold-bright)" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      } else if (mood === 'think') {
+        face.innerHTML = `
+          <circle cx="46" cy="54" r="5" fill="var(--gold-bright)"/>
+          <circle cx="74" cy="54" r="5" fill="var(--gold-bright)"/>
+          <line x1="52" y1="67" x2="68" y2="67" stroke="var(--turquoise-glow)" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+      } else {
+        face.innerHTML = `
+          <circle cx="46" cy="55" r="5.5" fill="var(--turquoise-glow)"/>
+          <circle cx="74" cy="55" r="5.5" fill="var(--turquoise-glow)"/>
+          <circle cx="44" cy="53" r="2" fill="var(--on-navy)"/>
+          <circle cx="72" cy="53" r="2" fill="var(--on-navy)"/>
+          <path d="M52 65 Q60 71 68 65" fill="none" stroke="var(--gold-bright)" stroke-width="2.5" stroke-linecap="round"/>
+        `;
+      }
+    }
+
+    function refreshTelemetry() {
+      const scoreEl = document.getElementById('stat-total-score');
+      const bEl = document.getElementById('stat-builder-done');
+      const sEl = document.getElementById('stat-sprint-best');
+      const mEl = document.getElementById('stat-min-done');
+      if (scoreEl) scoreEl.textContent = `${appState.totalScore} XP`;
+      if (bEl) bEl.textContent = `${appState.builderSolvedIds.length} / ${BUILDER_LEVELS.length}`;
+      if (sEl) sEl.textContent = `${appState.sprintBestScore}`;
+      if (mEl) mEl.textContent = `${appState.minSolvedIds.length} / ${MIN_LEVELS.length}`;
+    }
+
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      const modes = ['builder', 'sprint', 'minimize'];
+      modes.forEach((m) => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (tab) tab.classList.toggle('active', m === mode);
+        if (panel) panel.classList.toggle('active', m === mode);
+      });
+      if (mode !== 'sprint' && sprintRunning) {
+        stopSprint();
+      }
+      if (mode === 'builder') {
+        updateMascot('happy', `Собери схему для формулы №${appState.builderCurrentIdx + 1}!`);
+        renderBuilder();
+      } else if (mode === 'sprint') {
+        updateMascot('think', `Нажми «Старт» и реши максимум схем!`);
+        renderSprintIdle();
+      } else if (mode === 'minimize') {
+        updateMascot('happy', `Упрости цепь и сократи число вентилей!`);
+        renderMinLevel();
+      }
+      persistState();
+    }
+
+    /* ========================================================================
+       SVG CIRCUIT RENDERING ENGINE (SHARED BY ALL 3 GAMES)
+       ======================================================================== */
+    function buildSvgWirePath(x1, y1, x2, y2) {
+      const dx = Math.max(24, (x2 - x1) * 0.5);
+      return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+    }
+
+    function renderCircuitSvg(svgEl, config) {
+      if (!svgEl) return;
+      const {
+        inputs,
+        nodes,
+        inputValues,
+        placedGates,
+        wireValues,
+        interactiveInputs,
+        interactiveSlots,
+        selectedTool,
+        hideOutputVal,
+        outputX,
+        outputY,
+        outputSourceId,
+        onInputClickName,
+        onSlotClickName
+      } = config;
+
+      const parts = [];
+
+      // Subtle PCB grid background
+      parts.push(`
+        <defs>
+          <pattern id="pcb-dots-${svgEl.id}" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="1.2" fill="var(--on-navy-muted)" opacity="0.16"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="100%" height="100%" rx="14" fill="url(#pcb-dots-${svgEl.id})"/>
+      `);
+
+      // Coordinate lookup map
+      const posMap = {};
+      inputs.forEach((inp) => { posMap[inp.id] = { x: inp.x + 28, y: inp.y }; });
+      nodes.forEach((n) => { posMap[n.id] = { x: n.x, y: n.y }; });
+
+      // 1. Draw wires to every node
+      nodes.forEach((node) => {
+        const p1 = posMap[node.in1];
+        const targetY1 = node.arity === 1 ? node.y : node.y - 14;
+        const val1 = wireValues[node.in1];
+        const color1 = val1 === 1 ? 'var(--turquoise-glow)' : (val1 === 0 ? 'var(--wire-off)' : 'var(--navy-border)');
+        const width1 = val1 === 1 ? 4 : 3;
+        const d1 = buildSvgWirePath(p1.x + (node.in1.startsWith('g') ? 34 : 0), p1.y, node.x - 34, targetY1);
+        parts.push(`<path d="${d1}" fill="none" stroke="${color1}" stroke-width="${width1}" stroke-linecap="round"/>`);
+
+        if (node.arity === 2 && node.in2) {
+          const p2 = posMap[node.in2];
+          const targetY2 = node.y + 14;
+          const val2 = wireValues[node.in2];
+          const color2 = val2 === 1 ? 'var(--turquoise-glow)' : (val2 === 0 ? 'var(--wire-off)' : 'var(--navy-border)');
+          const width2 = val2 === 1 ? 4 : 3;
+          const d2 = buildSvgWirePath(p2.x + (node.in2.startsWith('g') ? 34 : 0), p2.y, node.x - 34, targetY2);
+          parts.push(`<path d="${d2}" fill="none" stroke="${color2}" stroke-width="${width2}" stroke-linecap="round"/>`);
+        }
+      });
+
+      // Output wire from last node to F
+      const lastPos = posMap[outputSourceId];
+      const outVal = wireValues[outputSourceId];
+      const outColor = hideOutputVal
+        ? 'var(--gold-bright)'
+        : (outVal === 1 ? 'var(--turquoise-glow)' : (outVal === 0 ? 'var(--wire-off)' : 'var(--navy-border)'));
+      const outD = buildSvgWirePath(lastPos.x + 34, lastPos.y, outputX - 28, outputY);
+      parts.push(`<path d="${outD}" fill="none" stroke="${outColor}" stroke-width="${outVal === 1 && !hideOutputVal ? 4.5 : 3.5}" stroke-linecap="round"/>`);
+
+      // 2. Draw Input Switch Nodes
+      inputs.forEach((inp) => {
+        const val = inputValues[inp.id] ? 1 : 0;
+        const bg = val === 1 ? 'var(--turquoise-glow)' : 'var(--navy-mid)';
+        const txt = val === 1 ? 'var(--navy-deep)' : 'var(--on-navy)';
+        const border = val === 1 ? 'var(--on-navy)' : 'var(--navy-border)';
+        const cls = interactiveInputs ? 'svg-switch-group' : '';
+        const clickAttr = interactiveInputs ? `onclick="${onInputClickName}('${inp.id}')"` : '';
+        parts.push(`
+          <g class="${cls}" ${clickAttr} role="${interactiveInputs ? 'button' : 'img'}" aria-label="Вход ${inp.label} равен ${val}">
+            <rect x="${inp.x - 28}" y="${inp.y - 22}" width="56" height="44" rx="14"
+                  fill="${bg}" stroke="${border}" stroke-width="2.5"/>
+            <text x="${inp.x - 8}" y="${inp.y + 6}" text-anchor="middle"
+                  font-family="var(--font-headline)" font-weight="800" font-size="16" fill="${txt}">${inp.label}</text>
+            <text x="${inp.x + 13}" y="${inp.y + 6}" text-anchor="middle"
+                  font-family="var(--font-label)" font-weight="700" font-size="16" fill="${txt}">${val}</text>
+          </g>
+        `);
+      });
+
+      // 3. Draw Gate / Slot Nodes
+      nodes.forEach((node) => {
+        const gType = placedGates ? placedGates[node.id] : node.gate;
+        const val = wireValues[node.id];
+        const isCompatible = selectedTool && (
+          (node.arity === 1 && (selectedTool === 'NOT' || selectedTool === 'WIRE')) ||
+          (node.arity === 2 && (selectedTool === 'AND' || selectedTool === 'OR'))
+        );
+
+        let fill = 'var(--navy-elevated)';
+        let stroke = 'var(--navy-border)';
+        let textColor = 'var(--on-navy)';
+        let dash = '';
+
+        if (!gType) {
+          fill = 'var(--navy-deep)';
+          stroke = isCompatible ? 'var(--gold-bright)' : 'var(--on-navy-muted)';
+          dash = 'stroke-dasharray="6 4"';
+        } else if (val === 1 && !hideOutputVal) {
+          stroke = 'var(--turquoise-glow)';
+        } else if (interactiveSlots) {
+          stroke = 'var(--gold-bright)';
+        }
+
+        const cls = interactiveSlots ? 'svg-slot-group' : '';
+        const clickAttr = interactiveSlots ? `onclick="${onSlotClickName}('${node.id}')"` : '';
+        const meta = gType ? GATE_META[gType] : null;
+        const symbolText = meta ? meta.symbol : '?';
+        const subText = meta ? meta.label : (node.arity === 1 ? '1 вход' : '2 входа');
+
+        parts.push(`
+          <g class="${cls}" ${clickAttr}>
+            <rect class="slot-bg" x="${node.x - 34}" y="${node.y - 26}" width="68" height="52" rx="12"
+                  fill="${fill}" stroke="${stroke}" stroke-width="2.5" ${dash}/>
+            <text x="${node.x}" y="${node.y + 2}" text-anchor="middle"
+                  font-family="var(--font-label)" font-weight="700" font-size="20"
+                  fill="${gType ? textColor : 'var(--gold-bright)'}">${symbolText}</text>
+            <text x="${node.x}" y="${node.y + 18}" text-anchor="middle"
+                  font-family="var(--font-label)" font-weight="600" font-size="10"
+                  fill="var(--on-navy-muted)">${subText}</text>
+            ${gType === 'NOT' ? `<circle cx="${node.x + 34}" cy="${node.y}" r="5.5" fill="var(--navy-deep)" stroke="${stroke}" stroke-width="2.5"/>` : ''}
+            ${(!hideOutputVal && (val === 0 || val === 1)) ? `
+              <circle cx="${node.x + 28}" cy="${node.y - 22}" r="10"
+                      fill="${val === 1 ? 'var(--turquoise-glow)' : 'var(--navy-deep)'}"
+                      stroke="${val === 1 ? 'var(--navy-deep)' : 'var(--wire-off)'}" stroke-width="2"/>
+              <text x="${node.x + 28}" y="${node.y - 18}" text-anchor="middle"
+                    font-family="var(--font-label)" font-weight="700" font-size="11"
+                    fill="${val === 1 ? 'var(--navy-deep)' : 'var(--on-navy)'}">${val}</text>
+            ` : ''}
+          </g>
+        `);
+      });
+
+      // 4. Draw Output Badge F
+      const fBg = hideOutputVal
+        ? 'var(--gold-bright)'
+        : (outVal === 1 ? 'var(--turquoise-glow)' : (outVal === 0 ? 'var(--navy-mid)' : 'var(--navy-deep)'));
+      const fTxt = hideOutputVal
+        ? 'var(--navy-deep)'
+        : (outVal === 1 ? 'var(--navy-deep)' : 'var(--on-navy)');
+      const fTextVal = hideOutputVal ? '?' : (outVal === null || outVal === undefined ? '—' : outVal);
+      parts.push(`
+        <g>
+          <rect x="${outputX - 28}" y="${outputY - 24}" width="64" height="48" rx="14"
+                fill="${fBg}" stroke="var(--on-navy)" stroke-width="2.5"/>
+          <text x="${outputX + 4}" y="${outputY + 6}" text-anchor="middle"
+                font-family="var(--font-headline)" font-weight="800" font-size="17" fill="${fTxt}">F=${fTextVal}</text>
+        </g>
+      `);
+
+      svgEl.innerHTML = parts.join('');
+    }
+
+    /* ========================================================================
+       GAME 1 DATA & LOGIC: КОНСТРУКТОР ЛОГИЧЕСКИХ СХЕМ
+       ======================================================================== */
+    const BUILDER_LEVELS = [
+      {
+        id: 'b1',
+        ozp: 'Уровень А · Базовый',
+        formula: 'F = ¬(A ∧ B)',
+        hint: `Сначала объедините A и B операцией И (&), а затем инвертируйте результат вентилем НЕ (¬).`,
+        inputs: [
+          { id: 'A', label: 'A', x: 64, y: 110 },
+          { id: 'B', label: 'B', x: 64, y: 210 }
+        ],
+        nodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', x: 270, y: 160 },
+          { id: 'g2', arity: 1, in1: 'g1', x: 480, y: 160 }
+        ],
+        outputSourceId: 'g2',
+        outputX: 675,
+        outputY: 160,
+        targetFn: (v) => ((v.A & v.B) ? 0 : 1)
+      },
+      {
+        id: 'b2',
+        ozp: 'Уровень А · Базовый',
+        formula: 'F = A ∨ ¬B',
+        hint: `Подайте вход B через вентиль НЕ (¬), а затем объедините A и ¬B с помощью ИЛИ (1).`,
+        inputs: [
+          { id: 'A', label: 'A', x: 64, y: 95 },
+          { id: 'B', label: 'B', x: 64, y: 215 }
+        ],
+        nodes: [
+          { id: 'g1', arity: 1, in1: 'B', x: 260, y: 215 },
+          { id: 'g2', arity: 2, in1: 'A', in2: 'g1', x: 475, y: 155 }
+        ],
+        outputSourceId: 'g2',
+        outputX: 675,
+        outputY: 155,
+        targetFn: (v) => ((v.A | (v.B ? 0 : 1)) ? 1 : 0)
+      },
+      {
+        id: 'b3',
+        ozp: 'Уровень В · Средний',
+        formula: 'F = (A ∧ B) ∨ ¬C',
+        hint: `Верхняя ветвь: И (&) для A и B. Нижняя ветвь: инвертор НЕ (¬) для C. Выход: ИЛИ (1).`,
+        inputs: [
+          { id: 'A', label: 'A', x: 64, y: 70 },
+          { id: 'B', label: 'B', x: 64, y: 150 },
+          { id: 'C', label: 'C', x: 64, y: 245 }
+        ],
+        nodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', x: 265, y: 110 },
+          { id: 'g2', arity: 1, in1: 'C', x: 265, y: 245 },
+          { id: 'g3', arity: 2, in1: 'g1', in2: 'g2', x: 485, y: 175 }
+        ],
+        outputSourceId: 'g3',
+        outputX: 675,
+        outputY: 175,
+        targetFn: (v) => (((v.A & v.B) | (v.C ? 0 : 1)) ? 1 : 0)
+      },
+      {
+        id: 'b4',
+        ozp: 'Уровень В · Средний',
+        formula: 'F = ¬A ∧ (B ∨ C)',
+        hint: `Инвертируйте A (НЕ), сложите B и C (ИЛИ), затем объедините обе ветви конъюнкцией (И).`,
+        inputs: [
+          { id: 'A', label: 'A', x: 64, y: 75 },
+          { id: 'B', label: 'B', x: 64, y: 175 },
+          { id: 'C', label: 'C', x: 64, y: 255 }
+        ],
+        nodes: [
+          { id: 'g1', arity: 1, in1: 'A', x: 265, y: 75 },
+          { id: 'g2', arity: 2, in1: 'B', in2: 'C', x: 265, y: 215 },
+          { id: 'g3', arity: 2, in1: 'g1', in2: 'g2', x: 485, y: 145 }
+        ],
+        outputSourceId: 'g3',
+        outputX: 675,
+        outputY: 145,
+        targetFn: (v) => (((v.A ? 0 : 1) & (v.B | v.C)) ? 1 : 0)
+      },
+      {
+        id: 'b5',
+        ozp: 'Уровень С · Высокий',
+        formula: 'F = (A ∨ B) ∧ ¬(A ∧ B)',
+        hint: `Это схема XOR (неравнозначности): вверху ИЛИ, внизу И с последующим НЕ, и на выходе И.`,
+        inputs: [
+          { id: 'A', label: 'A', x: 60, y: 105 },
+          { id: 'B', label: 'B', x: 60, y: 215 }
+        ],
+        nodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', x: 235, y: 95 },
+          { id: 'g2', arity: 2, in1: 'A', in2: 'B', x: 235, y: 225 },
+          { id: 'g3', arity: 1, in1: 'g2', x: 405, y: 225 },
+          { id: 'g4', arity: 2, in1: 'g1', in2: 'g3', x: 545, y: 160 }
+        ],
+        outputSourceId: 'g4',
+        outputX: 685,
+        outputY: 160,
+        targetFn: (v) => ((v.A !== v.B) ? 1 : 0)
+      },
+      {
+        id: 'b6',
+        ozp: 'Уровень С · Высокий',
+        formula: 'F = (¬A ∧ B) ∨ (A ∧ ¬C)',
+        hint: `Инвертируйте A и C, соберите две конъюнкции И (&) и объедините их на выходе вентилем ИЛИ (1).`,
+        inputs: [
+          { id: 'A', label: 'A', x: 58, y: 160 },
+          { id: 'B', label: 'B', x: 58, y: 68 },
+          { id: 'C', label: 'C', x: 58, y: 252 }
+        ],
+        nodes: [
+          { id: 'g1', arity: 1, in1: 'A', x: 205, y: 115 },
+          { id: 'g2', arity: 2, in1: 'g1', in2: 'B', x: 375, y: 92 },
+          { id: 'g3', arity: 1, in1: 'C', x: 205, y: 252 },
+          { id: 'g4', arity: 2, in1: 'A', in2: 'g3', x: 375, y: 225 },
+          { id: 'g5', arity: 2, in1: 'g2', in2: 'g4', x: 545, y: 158 }
+        ],
+        outputSourceId: 'g5',
+        outputX: 685,
+        outputY: 158,
+        targetFn: (v) => ((((v.A ? 0 : 1) & v.B) | (v.A & (v.C ? 0 : 1))) ? 1 : 0)
+      }
+    ];
+
+    let builderSelectedTool = 'AND';
+    let builderInputs = { A: 1, B: 0, C: 1 };
+    let builderPlaced = {};
+    let builderCheckedRows = null;
+
+    function selectBuilderLevel(idx) {
+      appState.builderCurrentIdx = idx;
+      builderPlaced = {};
+      builderCheckedRows = null;
+      const lvl = BUILDER_LEVELS[idx];
+      builderInputs = { A: 1, B: 0, C: 1 };
+      setBuilderFeedback('neutral', `Соберите схему для выражения ${lvl.formula}. Нажмите на слот, чтобы установить вентиль.`);
+      renderBuilder();
+      persistState();
+    }
+
+    function selectBuilderTool(tool) {
+      builderSelectedTool = tool;
+      ['AND', 'OR', 'NOT', 'WIRE'].forEach((t) => {
+        const btn = document.getElementById(`tool-${t}`);
+        if (btn) btn.classList.toggle('selected', t === tool);
+      });
+      renderBuilder();
+    }
+
+    function toggleBuilderInput(id) {
+      builderInputs[id] = builderInputs[id] ? 0 : 1;
+      renderBuilder();
+    }
+
+    function clickBuilderSlot(slotId) {
+      const lvl = BUILDER_LEVELS[appState.builderCurrentIdx];
+      const node = lvl.nodes.find((n) => n.id === slotId);
+      if (!node) return;
+      builderCheckedRows = null;
+
+      const validTools = node.arity === 1 ? ['NOT', 'WIRE'] : ['AND', 'OR'];
+      if (validTools.includes(builderSelectedTool)) {
+        if (builderPlaced[slotId] === builderSelectedTool) {
+          // Cycle to the other valid gate so repeated clicks remain playful
+          const next = validTools[(validTools.indexOf(builderSelectedTool) + 1) % validTools.length];
+          builderPlaced[slotId] = next;
+        } else {
+          builderPlaced[slotId] = builderSelectedTool;
+        }
+      } else {
+        // Smartly cycle among valid gates for this slot & remind user
+        const cur = builderPlaced[slotId];
+        const nextIdx = cur ? (validTools.indexOf(cur) + 1) % validTools.length : 0;
+        builderPlaced[slotId] = validTools[nextIdx];
+        const expectedLabel = node.arity === 1 ? 'НЕ (¬) или Прямой (=)' : 'И (&) или ИЛИ (1)';
+        setBuilderFeedback('gold', `У этого узла ${node.arity === 1 ? '1 вход' : '2 входа'} — автоматически выбран подходящий элемент (${expectedLabel}).`);
+      }
+      renderBuilder();
+    }
+
+    function clearBuilderSlots() {
+      builderPlaced = {};
+      builderCheckedRows = null;
+      setBuilderFeedback('neutral', `Слоты очищены. Выберите вентили и соберите схему заново.`);
+      renderBuilder();
+    }
+
+    function showBuilderHint() {
+      const lvl = BUILDER_LEVELS[appState.builderCurrentIdx];
+      setBuilderFeedback('gold', `Подсказка: ${lvl.hint}`);
+      updateMascot('think', `Подсказка уже на экране!`);
+    }
+
+    function setBuilderFeedback(type, msg) {
+      const box = document.getElementById('builder-feedback');
+      if (!box) return;
+      box.className = `feedback-banner feedback-${type}`;
+      const iconName = type === 'success' ? 'check-circle-2' : (type === 'error' ? 'alert-triangle' : (type === 'gold' ? 'lightbulb' : 'info'));
+      box.innerHTML = `<i data-lucide="${iconName}"></i><span>${msg}</span>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function checkBuilderCircuit() {
+      const lvl = BUILDER_LEVELS[appState.builderCurrentIdx];
+      const missing = lvl.nodes.filter((n) => !builderPlaced[n.id]);
+      if (missing.length > 0) {
+        setBuilderFeedback('error', `Заполнены не все слоты схемы! Осталось установить вентилей: ${missing.length}.`);
+        updateMascot('oops', `Не все слоты заполнены!`);
+        return;
+      }
+
+      const varNames = lvl.inputs.map((i) => i.id);
+      const combos = generateCombinations(varNames);
+      let mismatchCount = 0;
+      let firstMismatch = null;
+
+      builderCheckedRows = combos.map((row) => {
+        const expected = lvl.targetFn(row);
+        const vals = evaluateDag(lvl.inputs, lvl.nodes, row, builderPlaced);
+        const actual = vals[lvl.outputSourceId];
+        const ok = expected === actual;
+        if (!ok) {
+          mismatchCount++;
+          if (!firstMismatch) firstMismatch = { row, expected, actual };
+        }
+        return { row, expected, actual, ok };
+      });
+
+      if (mismatchCount === 0) {
+        const alreadySolved = appState.builderSolvedIds.includes(lvl.id);
+        if (!alreadySolved) {
+          appState.builderSolvedIds.push(lvl.id);
+          appState.totalScore += 50;
+          persistState();
+          refreshTelemetry();
+        }
+        setBuilderFeedback('success', `Отлично! Ваша схема полностью совпадает с таблицей истинности выражения ${lvl.formula}. ${alreadySolved ? 'Задание закреплено!' : '+50 XP!'}`);
+        updateMascot('celebrate', `Блестяще! Схема работает без ошибок!`);
+      } else {
+        const coords = varNames.map((n) => `${n}=${firstMismatch.row[n]}`).join(', ');
+        setBuilderFeedback('error', `Есть расхождения (${mismatchCount} стр.). Например, при ${coords}: должно быть ${firstMismatch.expected}, а ваша схема выдаёт ${firstMismatch.actual}.`);
+        updateMascot('oops', `Проверь выделенную строку таблицы!`);
+      }
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      const lvl = BUILDER_LEVELS[appState.builderCurrentIdx];
+
+      // Level pills
+      const pillsEl = document.getElementById('builder-level-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = BUILDER_LEVELS.map((item, i) => {
+          const isActive = i === appState.builderCurrentIdx;
+          const isDone = appState.builderSolvedIds.includes(item.id);
+          return `<button type="button" class="level-pill ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectBuilderLevel(${i})">${isDone ? '✓ ' : ''}№${i + 1}</button>`;
+        }).join('');
+      }
+
+      const fEl = document.getElementById('builder-formula');
+      const tagEl = document.getElementById('builder-ozp-tag');
+      if (fEl) fEl.textContent = lvl.formula;
+      if (tagEl) tagEl.textContent = lvl.ozp;
+
+      // Evaluate current wire state
+      const wireValues = evaluateDag(lvl.inputs, lvl.nodes, builderInputs, builderPlaced);
+      renderCircuitSvg(document.getElementById('builder-svg'), {
+        inputs: lvl.inputs,
+        nodes: lvl.nodes,
+        inputValues: builderInputs,
+        placedGates: builderPlaced,
+        wireValues,
+        interactiveInputs: true,
+        interactiveSlots: true,
+        selectedTool: builderSelectedTool,
+        hideOutputVal: false,
+        outputX: lvl.outputX,
+        outputY: lvl.outputY,
+        outputSourceId: lvl.outputSourceId,
+        onInputClickName: 'toggleBuilderInput',
+        onSlotClickName: 'clickBuilderSlot'
+      });
+
+      // Render Truth Table
+      const tableEl = document.getElementById('builder-truth-table');
+      const badgeEl = document.getElementById('builder-match-badge');
+      if (tableEl) {
+        const varNames = lvl.inputs.map((i) => i.id);
+        const combos = generateCombinations(varNames);
+        const allPlaced = lvl.nodes.every((n) => !!builderPlaced[n.id]);
+
+        const head = `<tr>${varNames.map((v) => `<th>${v}</th>`).join('')}<th>F (цель)</th><th>F (схема)</th></tr>`;
+        const body = combos.map((row) => {
+          const isCurrent = varNames.every((v) => row[v] === builderInputs[v]);
+          const expected = lvl.targetFn(row);
+          const vals = evaluateDag(lvl.inputs, lvl.nodes, row, builderPlaced);
+          const actual = allPlaced ? vals[lvl.outputSourceId] : '—';
+          const rowStateClass = allPlaced
+            ? (actual === expected ? 'row-match' : 'row-mismatch')
+            : '';
+          return `<tr class="${isCurrent ? 'is-active-row' : ''} ${rowStateClass}">
+            ${varNames.map((v) => `<td>${row[v]}</td>`).join('')}
+            <td>${expected}</td>
+            <td>${actual}</td>
+          </tr>`;
+        }).join('');
+
+        tableEl.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+
+        if (badgeEl) {
+          if (!allPlaced) {
+            badgeEl.textContent = 'Сборка';
+          } else {
+            const matches = combos.every((r) => evaluateDag(lvl.inputs, lvl.nodes, r, builderPlaced)[lvl.outputSourceId] === lvl.targetFn(r));
+            badgeEl.textContent = matches ? '100% совпадение' : 'Есть отличия';
+          }
+        }
+      }
+    }
+
+    /* ========================================================================
+       GAME 2 DATA & LOGIC: ВЕНТИЛЬНЫЙ СПРИНТ
+       ======================================================================== */
+    const SPRINT_TEMPLATES = [
+      {
+        ozp: 'Уровень А',
+        inputs: [{ id: 'A', label: 'A', x: 70, y: 95 }, { id: 'B', label: 'B', x: 70, y: 185 }],
+        nodes: [{ id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'AND', x: 320, y: 140 }, { id: 'g2', arity: 1, in1: 'g1', gate: 'NOT', x: 500, y: 140 }],
+        outputSourceId: 'g2', outputX: 675, outputY: 140
+      },
+      {
+        ozp: 'Уровень А',
+        inputs: [{ id: 'A', label: 'A', x: 70, y: 95 }, { id: 'B', label: 'B', x: 70, y: 185 }],
+        nodes: [{ id: 'g1', arity: 1, in1: 'A', gate: 'NOT', x: 270, y: 95 }, { id: 'g2', arity: 2, in1: 'g1', in2: 'B', gate: 'OR', x: 480, y: 140 }],
+        outputSourceId: 'g2', outputX: 675, outputY: 140
+      },
+      {
+        ozp: 'Уровень А',
+        inputs: [{ id: 'A', label: 'A', x: 70, y: 95 }, { id: 'B', label: 'B', x: 70, y: 185 }],
+        nodes: [{ id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'OR', x: 320, y: 140 }, { id: 'g2', arity: 1, in1: 'g1', gate: 'NOT', x: 500, y: 140 }],
+        outputSourceId: 'g2', outputX: 675, outputY: 140
+      },
+      {
+        ozp: 'Уровень В',
+        inputs: [{ id: 'A', label: 'A', x: 70, y: 65 }, { id: 'B', label: 'B', x: 70, y: 140 }, { id: 'C', label: 'C', x: 70, y: 215 }],
+        nodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'AND', x: 280, y: 102 },
+          { id: 'g2', arity: 1, in1: 'C', gate: 'NOT', x: 280, y: 215 },
+          { id: 'g3', arity: 2, in1: 'g1', in2: 'g2', gate: 'OR', x: 495, y: 155 }
+        ],
+        outputSourceId: 'g3', outputX: 675, outputY: 155
+      },
+      {
+        ozp: 'Уровень В',
+        inputs: [{ id: 'A', label: 'A', x: 70, y: 65 }, { id: 'B', label: 'B', x: 70, y: 140 }, { id: 'C', label: 'C', x: 70, y: 215 }],
+        nodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'OR', x: 280, y: 102 },
+          { id: 'g2', arity: 1, in1: 'C', gate: 'NOT', x: 280, y: 215 },
+          { id: 'g3', arity: 2, in1: 'g1', in2: 'g2', gate: 'AND', x: 495, y: 155 }
+        ],
+        outputSourceId: 'g3', outputX: 675, outputY: 155
+      },
+      {
+        ozp: 'Уровень В',
+        inputs: [{ id: 'A', label: 'A', x: 70, y: 65 }, { id: 'B', label: 'B', x: 70, y: 140 }, { id: 'C', label: 'C', x: 70, y: 215 }],
+        nodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'NOT', x: 265, y: 65 },
+          { id: 'g2', arity: 2, in1: 'B', in2: 'C', gate: 'AND', x: 265, y: 178 },
+          { id: 'g3', arity: 2, in1: 'g1', in2: 'g2', gate: 'OR', x: 490, y: 130 }
+        ],
+        outputSourceId: 'g3', outputX: 675, outputY: 130
+      },
+      {
+        ozp: 'Уровень С',
+        inputs: [{ id: 'A', label: 'A', x: 65, y: 85 }, { id: 'B', label: 'B', x: 65, y: 195 }],
+        nodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'OR', x: 245, y: 80 },
+          { id: 'g2', arity: 2, in1: 'A', in2: 'B', gate: 'AND', x: 245, y: 200 },
+          { id: 'g3', arity: 1, in1: 'g2', gate: 'NOT', x: 410, y: 200 },
+          { id: 'g4', arity: 2, in1: 'g1', in2: 'g3', gate: 'AND', x: 550, y: 140 }
+        ],
+        outputSourceId: 'g4', outputX: 685, outputY: 140
+      },
+      {
+        ozp: 'Уровень С',
+        inputs: [{ id: 'A', label: 'A', x: 65, y: 65 }, { id: 'B', label: 'B', x: 65, y: 140 }, { id: 'C', label: 'C', x: 65, y: 215 }],
+        nodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'NOT', x: 215, y: 65 },
+          { id: 'g2', arity: 2, in1: 'g1', in2: 'B', gate: 'AND', x: 375, y: 100 },
+          { id: 'g3', arity: 1, in1: 'C', gate: 'NOT', x: 215, y: 215 },
+          { id: 'g4', arity: 2, in1: 'g2', in2: 'g3', gate: 'OR', x: 545, y: 155 }
+        ],
+        outputSourceId: 'g4', outputX: 685, outputY: 155
+      }
+    ];
+
+    let sprintMode = 'blitz';
+    let sprintRunning = false;
+    let sprintTimerId = null;
+    let sprintTimeoutNext = null;
+    let sprintTimeLeft = 60;
+    let sprintQNum = 0;
+    let sprintScore = 0;
+    let sprintStreak = 0;
+    let sprintCorrect = 0;
+    let sprintTotal = 0;
+    let sprintCurrent = null;
+    let sprintReveal = false;
+
+    function setSprintMode(mode) {
+      if (sprintRunning) stopSprint();
+      sprintMode = mode;
+      const bBlitz = document.getElementById('sprint-mode-blitz');
+      const bExam = document.getElementById('sprint-mode-exam');
+      if (bBlitz) bBlitz.classList.toggle('active', mode === 'blitz');
+      if (bExam) bExam.classList.toggle('active', mode === 'exam');
+      renderSprintIdle();
+    }
+
+    function renderSprintIdle() {
+      const label = document.getElementById('sprint-timer-label');
+      const val = document.getElementById('sprint-timer-val');
+      const title = document.getElementById('sprint-question-title');
+      const tag = document.getElementById('sprint-ozp-tag');
+      const fill = document.getElementById('sprint-progress-fill');
+      const tBox = document.getElementById('sprint-timer-box');
+      if (tBox) tBox.classList.remove('urgent');
+      if (label) label.textContent = sprintMode === 'blitz' ? 'ОСТАЛОСЬ ВРЕМЕНИ' : 'ВОПРОСОВ';
+      if (val) val.textContent = sprintMode === 'blitz' ? '60 с' : '0 / 10';
+      if (fill) fill.style.width = '100%';
+      if (title) title.textContent = `Нажмите «Старт спринта», чтобы начать раунд`;
+      if (tag) tag.textContent = sprintMode === 'blitz' ? 'Блиц 60 с' : 'Экзамен 10 схем';
+
+      // Preview sample circuit
+      const sample = SPRINT_TEMPLATES[0];
+      const inpVals = { A: 1, B: 0 };
+      renderCircuitSvg(document.getElementById('sprint-svg'), {
+        inputs: sample.inputs,
+        nodes: sample.nodes,
+        inputValues: inpVals,
+        placedGates: null,
+        wireValues: {},
+        interactiveInputs: false,
+        interactiveSlots: false,
+        selectedTool: null,
+        hideOutputVal: true,
+        outputX: sample.outputX,
+        outputY: sample.outputY,
+        outputSourceId: sample.outputSourceId
+      });
+    }
+
+    function pickNextSprintQuestion() {
+      const idx = Math.floor(Math.random() * SPRINT_TEMPLATES.length);
+      const tpl = SPRINT_TEMPLATES[idx];
+      const inputValues = {};
+      tpl.inputs.forEach((inp) => {
+        inputValues[inp.id] = Math.random() < 0.5 ? 0 : 1;
+      });
+      const wireValues = evaluateDag(tpl.inputs, tpl.nodes, inputValues, null);
+      const answer = wireValues[tpl.outputSourceId];
+      sprintCurrent = { tpl, inputValues, wireValues, answer };
+      sprintReveal = false;
+
+      const title = document.getElementById('sprint-question-title');
+      const tag = document.getElementById('sprint-ozp-tag');
+      const invStr = tpl.inputs.map((i) => `${i.id}=${inputValues[i.id]}`).join(', ');
+      if (title) title.textContent = `Входы: ${invStr}  →  Чему равен выход F?`;
+      if (tag) tag.textContent = tpl.ozp;
+
+      renderSprintSvg();
+    }
+
+    function renderSprintSvg() {
+      if (!sprintCurrent) return;
+      const { tpl, inputValues, wireValues } = sprintCurrent;
+      renderCircuitSvg(document.getElementById('sprint-svg'), {
+        inputs: tpl.inputs,
+        nodes: tpl.nodes,
+        inputValues,
+        placedGates: null,
+        wireValues: sprintReveal ? wireValues : inputValues,
+        interactiveInputs: false,
+        interactiveSlots: false,
+        selectedTool: null,
+        hideOutputVal: !sprintReveal,
+        outputX: tpl.outputX,
+        outputY: tpl.outputY,
+        outputSourceId: tpl.outputSourceId
+      });
+    }
+
+    function updateSprintHud() {
+      const sVal = document.getElementById('sprint-score-val');
+      const cVal = document.getElementById('sprint-combo-val');
+      const aVal = document.getElementById('sprint-acc-val');
+      const tVal = document.getElementById('sprint-timer-val');
+      const tBox = document.getElementById('sprint-timer-box');
+      const fill = document.getElementById('sprint-progress-fill');
+
+      const mult = Math.min(4, 1 + Math.floor(sprintStreak / 3));
+      const acc = sprintTotal === 0 ? 100 : Math.round((sprintCorrect / sprintTotal) * 100);
+
+      if (sVal) sVal.textContent = `${sprintScore}`;
+      if (cVal) cVal.textContent = `${sprintStreak} (×${mult})`;
+      if (aVal) aVal.textContent = `${acc}%`;
+
+      if (sprintMode === 'blitz') {
+        if (tVal) tVal.textContent = `${sprintTimeLeft} с`;
+        if (tBox) tBox.classList.toggle('urgent', sprintTimeLeft <= 10);
+        if (fill) fill.style.width = `${Math.max(0, (sprintTimeLeft / 60) * 100)}%`;
+      } else {
+        if (tVal) tVal.textContent = `${sprintQNum} / 10`;
+        if (tBox) tBox.classList.remove('urgent');
+        if (fill) fill.style.width = `${Math.max(0, ((10 - sprintTotal) / 10) * 100)}%`;
+      }
+    }
+
+    function startSprint() {
+      if (sprintTimerId) clearInterval(sprintTimerId);
+      if (sprintTimeoutNext) clearTimeout(sprintTimeoutNext);
+
+      sprintRunning = true;
+      sprintTimeLeft = 60;
+      sprintQNum = 1;
+      sprintScore = 0;
+      sprintStreak = 0;
+      sprintCorrect = 0;
+      sprintTotal = 0;
+
+      const b0 = document.getElementById('btn-sprint-0');
+      const b1 = document.getElementById('btn-sprint-1');
+      const bStart = document.getElementById('btn-sprint-start');
+      const bStop = document.getElementById('btn-sprint-stop');
+      if (b0) b0.disabled = false;
+      if (b1) b1.disabled = false;
+      if (bStart) bStart.disabled = true;
+      if (bStop) bStop.disabled = false;
+
+      setSprintFeedback('neutral', `Раунд начался! Определяйте выход F (кнопки 0 / 1 или клавиши на клавиатуре).`);
+      updateMascot('think', `Время пошло! Вычисляй сигнал!`);
+
+      pickNextSprintQuestion();
+      updateSprintHud();
+
+      if (sprintMode === 'blitz') {
+        sprintTimerId = setInterval(() => {
+          sprintTimeLeft--;
+          updateSprintHud();
+          if (sprintTimeLeft <= 0) {
+            finishSprintRound();
+          }
+        }, 1000);
+      }
+    }
+
+    function answerSprint(val) {
+      if (!sprintRunning || !sprintCurrent || sprintReveal) return;
+      sprintReveal = true;
+      sprintTotal++;
+      renderSprintSvg();
+
+      const isRight = val === sprintCurrent.answer;
+      if (isRight) {
+        sprintCorrect++;
+        sprintStreak++;
+        const mult = Math.min(4, 1 + Math.floor((sprintStreak - 1) / 3));
+        const pts = 10 * mult;
+        sprintScore += pts;
+        setSprintFeedback('success', `Верно! F = ${sprintCurrent.answer}. Начислено +${pts} очков (комбо ×${mult}).`);
+        updateMascot('celebrate', `Точно! Серия: ${sprintStreak}!`);
+      } else {
+        sprintStreak = 0;
+        setSprintFeedback('error', `Ошибка: правильный выход F = ${sprintCurrent.answer}. Посмотрите промежуточные сигналы на схеме!`);
+        updateMascot('oops', `Не унывай — проверь цепочку на схеме!`);
+      }
+
+      updateSprintHud();
+
+      if (sprintMode === 'exam' && sprintTotal >= 10) {
+        sprintTimeoutNext = setTimeout(() => finishSprintRound(), 1100);
+      } else {
+        const delay = isRight ? 650 : 1400;
+        sprintTimeoutNext = setTimeout(() => {
+          if (!sprintRunning) return;
+          sprintQNum++;
+          pickNextSprintQuestion();
+          updateSprintHud();
+        }, delay);
+      }
+    }
+
+    function stopSprint() {
+      if (!sprintRunning) return;
+      finishSprintRound();
+    }
+
+    function finishSprintRound() {
+      sprintRunning = false;
+      if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
+      if (sprintTimeoutNext) { clearTimeout(sprintTimeoutNext); sprintTimeoutNext = null; }
+
+      const b0 = document.getElementById('btn-sprint-0');
+      const b1 = document.getElementById('btn-sprint-1');
+      const bStart = document.getElementById('btn-sprint-start');
+      const bStop = document.getElementById('btn-sprint-stop');
+      if (b0) b0.disabled = true;
+      if (b1) b1.disabled = true;
+      if (bStart) bStart.disabled = false;
+      if (bStop) bStop.disabled = true;
+
+      let recordMsg = '';
+      if (sprintScore > appState.sprintBestScore) {
+        appState.sprintBestScore = sprintScore;
+        recordMsg = ' Новый личный рекорд!';
+      }
+      if (sprintScore > 0) {
+        appState.totalScore += Math.round(sprintScore / 2);
+      }
+      persistState();
+      refreshTelemetry();
+
+      const acc = sprintTotal === 0 ? 0 : Math.round((sprintCorrect / sprintTotal) * 100);
+      setSprintFeedback('gold', `Спринт завершён! Решено: ${sprintCorrect} из ${sprintTotal} (точность ${acc}%). Счёт раунда: ${sprintScore}.${recordMsg}`);
+      updateMascot('celebrate', `Финиш! Отличный спринт: ${sprintScore} очк.!`);
+    }
+
+    function setSprintFeedback(type, msg) {
+      const box = document.getElementById('sprint-feedback');
+      if (!box) return;
+      box.className = `feedback-banner feedback-${type}`;
+      const iconName = type === 'success' ? 'check-circle-2' : (type === 'error' ? 'alert-triangle' : (type === 'gold' ? 'award' : 'zap'));
+      box.innerHTML = `<i data-lucide="${iconName}"></i><span>${msg}</span>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ========================================================================
+       GAME 3 DATA & LOGIC: МАСТЕР МИНИМИЗАЦИИ
+       ======================================================================== */
+    const MIN_LEVELS = [
+      {
+        id: 'm1',
+        ozp: 'Уровень А',
+        complexFormula: 'F = A ∨ (A ∧ B)',
+        simpleFormula: 'F = A',
+        lawName: 'Закон поглощения',
+        explanation: `По закону поглощения A ∨ (A ∧ B) = A. Вход B вообще не влияет на результат: 2 вентиля сокращаются до прямого провода!`,
+        vars: ['A', 'B'],
+        complexInputs: [{ id: 'A', label: 'A', x: 64, y: 90 }, { id: 'B', label: 'B', x: 64, y: 185 }],
+        complexNodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'AND', x: 255, y: 165 },
+          { id: 'g2', arity: 2, in1: 'A', in2: 'g1', gate: 'OR', x: 420, y: 120 }
+        ],
+        complexOutId: 'g2',
+        simpleInputs: [{ id: 'A', label: 'A', x: 64, y: 130 }],
+        simpleNodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'WIRE', x: 300, y: 130 }
+        ],
+        simpleOutId: 'g1',
+        options: [
+          { formula: 'F = A', caption: 'Закон поглощения (экономия 2 вентиля)', correct: true },
+          { formula: 'F = B', caption: 'Переменная A поглощается?', correct: false },
+          { formula: 'F = A ∧ B', caption: 'Конъюнкция двух переменных', correct: false },
+          { formula: 'F = ¬A', caption: 'Отрицание входа A', correct: false }
+        ]
+      },
+      {
+        id: 'm2',
+        ozp: 'Уровень А',
+        complexFormula: 'F = ¬(¬A) ∧ (A ∨ A)',
+        simpleFormula: 'F = A',
+        lawName: 'Двойное отрицание и идемпотентность',
+        explanation: `¬(¬A) = A (двойное отрицание), а A ∨ A = A (идемпотентность). Получаем A ∧ A = A — 4 вентиля сведены к прямому сигналу!`,
+        vars: ['A'],
+        complexInputs: [{ id: 'A', label: 'A', x: 64, y: 130 }],
+        complexNodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'NOT', x: 185, y: 78 },
+          { id: 'g2', arity: 1, in1: 'g1', gate: 'NOT', x: 315, y: 78 },
+          { id: 'g3', arity: 2, in1: 'A', in2: 'A', gate: 'OR', x: 250, y: 190 },
+          { id: 'g4', arity: 2, in1: 'g2', in2: 'g3', gate: 'AND', x: 445, y: 130 }
+        ],
+        complexOutId: 'g4',
+        simpleInputs: [{ id: 'A', label: 'A', x: 64, y: 130 }],
+        simpleNodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'WIRE', x: 300, y: 130 }
+        ],
+        simpleOutId: 'g1',
+        options: [
+          { formula: 'F = ¬A', caption: 'Остаётся одно отрицание', correct: false },
+          { formula: 'F = A', caption: 'Двойное отрицание + идемпотентность', correct: true },
+          { formula: 'F = 1', caption: 'Всегда истина', correct: false },
+          { formula: 'F = 0', caption: 'Всегда ложь', correct: false }
+        ]
+      },
+      {
+        id: 'm3',
+        ozp: 'Уровень В',
+        complexFormula: 'F = (A ∧ B) ∨ (A ∧ ¬B)',
+        simpleFormula: 'F = A',
+        lawName: 'Закон склеивания',
+        explanation: `Вынесем A за скобки: A ∧ (B ∨ ¬B) = A ∧ 1 = A. Закон склеивания убирает сразу 4 вентиля!`,
+        vars: ['A', 'B'],
+        complexInputs: [{ id: 'A', label: 'A', x: 60, y: 85 }, { id: 'B', label: 'B', x: 60, y: 185 }],
+        complexNodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'AND', x: 255, y: 78 },
+          { id: 'g2', arity: 1, in1: 'B', gate: 'NOT', x: 170, y: 185 },
+          { id: 'g3', arity: 2, in1: 'A', in2: 'g2', gate: 'AND', x: 300, y: 185 },
+          { id: 'g4', arity: 2, in1: 'g1', in2: 'g3', gate: 'OR', x: 435, y: 130 }
+        ],
+        complexOutId: 'g4',
+        simpleInputs: [{ id: 'A', label: 'A', x: 64, y: 130 }],
+        simpleNodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'WIRE', x: 300, y: 130 }
+        ],
+        simpleOutId: 'g1',
+        options: [
+          { formula: 'F = A ∨ B', caption: 'Дизъюнкция A и B', correct: false },
+          { formula: 'F = A ∧ B', caption: 'Конъюнкция A и B', correct: false },
+          { formula: 'F = A', caption: 'Склеивание: A ∧ (B ∨ ¬B) = A', correct: true },
+          { formula: 'F = ¬B', caption: 'Инверсия B', correct: false }
+        ]
+      },
+      {
+        id: 'm4',
+        ozp: 'Уровень В',
+        complexFormula: 'F = ¬(¬A ∨ ¬B) ∧ A',
+        simpleFormula: 'F = A ∧ B',
+        lawName: 'Закон де Моргана + идемпотентность',
+        explanation: `По правилу де Моргана ¬(¬A ∨ ¬B) = A ∧ B. Далее (A ∧ B) ∧ A = A ∧ B. Вместо 5 вентилей достаточно одного И (&)!`,
+        vars: ['A', 'B'],
+        complexInputs: [{ id: 'A', label: 'A', x: 56, y: 85 }, { id: 'B', label: 'B', x: 56, y: 185 }],
+        complexNodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'NOT', x: 155, y: 115 },
+          { id: 'g2', arity: 1, in1: 'B', gate: 'NOT', x: 155, y: 195 },
+          { id: 'g3', arity: 2, in1: 'g1', in2: 'g2', gate: 'OR', x: 255, y: 155 },
+          { id: 'g4', arity: 1, in1: 'g3', gate: 'NOT', x: 350, y: 155 },
+          { id: 'g5', arity: 2, in1: 'A', in2: 'g4', gate: 'AND', x: 445, y: 110 }
+        ],
+        complexOutId: 'g5',
+        simpleInputs: [{ id: 'A', label: 'A', x: 64, y: 85 }, { id: 'B', label: 'B', x: 64, y: 175 }],
+        simpleNodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'AND', x: 300, y: 130 }
+        ],
+        simpleOutId: 'g1',
+        options: [
+          { formula: 'F = A ∨ B', caption: 'Если забыть поменять ∨ на ∧', correct: false },
+          { formula: 'F = A ∧ B', caption: 'Де Морган превращает ¬(¬A∨¬B) в A∧B', correct: true },
+          { formula: 'F = ¬A ∧ B', caption: 'Отрицание только у A', correct: false },
+          { formula: 'F = A', caption: 'Полное поглощение B', correct: false }
+        ]
+      },
+      {
+        id: 'm5',
+        ozp: 'Уровень В',
+        complexFormula: 'F = (A ∨ ¬A) ∧ (B ∨ C)',
+        simpleFormula: 'F = B ∨ C',
+        lawName: 'Исключение третьего',
+        explanation: `По закону исключения третьего A ∨ ¬A = 1. Поскольку 1 ∧ X = X, вся верхняя ветвь с A исчезает, остаётся лишь один вентиль ИЛИ для B и C!`,
+        vars: ['A', 'B', 'C'],
+        complexInputs: [
+          { id: 'A', label: 'A', x: 58, y: 65 },
+          { id: 'B', label: 'B', x: 58, y: 155 },
+          { id: 'C', label: 'C', x: 58, y: 220 }
+        ],
+        complexNodes: [
+          { id: 'g1', arity: 1, in1: 'A', gate: 'NOT', x: 175, y: 98 },
+          { id: 'g2', arity: 2, in1: 'A', in2: 'g1', gate: 'OR', x: 305, y: 78 },
+          { id: 'g3', arity: 2, in1: 'B', in2: 'C', gate: 'OR', x: 245, y: 188 },
+          { id: 'g4', arity: 2, in1: 'g2', in2: 'g3', gate: 'AND', x: 435, y: 135 }
+        ],
+        complexOutId: 'g4',
+        simpleInputs: [{ id: 'B', label: 'B', x: 64, y: 85 }, { id: 'C', label: 'C', x: 64, y: 175 }],
+        simpleNodes: [
+          { id: 'g1', arity: 2, in1: 'B', in2: 'C', gate: 'OR', x: 300, y: 130 }
+        ],
+        simpleOutId: 'g1',
+        options: [
+          { formula: 'F = B ∨ C', caption: 'A ∨ ¬A = 1; умножение на 1 не меняет B ∨ C', correct: true },
+          { formula: 'F = B ∧ C', caption: 'Конъюнкция B и C', correct: false },
+          { formula: 'F = A ∨ B ∨ C', caption: 'Тройная дизъюнкция', correct: false },
+          { formula: 'F = 1', caption: 'Тождественная единица', correct: false }
+        ]
+      },
+      {
+        id: 'm6',
+        ozp: 'Уровень С',
+        complexFormula: 'F = (A ∧ B) ∨ (¬A ∧ B) ∨ (A ∧ ¬B)',
+        simpleFormula: 'F = A ∨ B',
+        lawName: 'Склеивание + поглощение',
+        explanation: `(A∧B) ∨ (¬A∧B) = B, а затем B ∨ (A∧¬B) = A ∨ B. В таблице истинности единица стоит везде, кроме случая A=0, B=0 — это ровно один вентиль ИЛИ!`,
+        vars: ['A', 'B'],
+        complexInputs: [{ id: 'A', label: 'A', x: 55, y: 75 }, { id: 'B', label: 'B', x: 55, y: 195 }],
+        complexNodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'AND', x: 225, y: 55 },
+          { id: 'g2', arity: 1, in1: 'A', gate: 'NOT', x: 135, y: 125 },
+          { id: 'g3', arity: 2, in1: 'g2', in2: 'B', gate: 'AND', x: 240, y: 135 },
+          { id: 'g4', arity: 1, in1: 'B', gate: 'NOT', x: 135, y: 215 },
+          { id: 'g5', arity: 2, in1: 'A', in2: 'g4', gate: 'AND', x: 240, y: 215 },
+          { id: 'g6', arity: 2, in1: 'g1', in2: 'g3', gate: 'OR', x: 345, y: 95 },
+          { id: 'g7', arity: 2, in1: 'g6', in2: 'g5', gate: 'OR', x: 445, y: 155 }
+        ],
+        complexOutId: 'g7',
+        simpleInputs: [{ id: 'A', label: 'A', x: 64, y: 85 }, { id: 'B', label: 'B', x: 64, y: 175 }],
+        simpleNodes: [
+          { id: 'g1', arity: 2, in1: 'A', in2: 'B', gate: 'OR', x: 300, y: 130 }
+        ],
+        simpleOutId: 'g1',
+        options: [
+          { formula: 'F = A ∧ B', caption: 'Истина только при A=1, B=1', correct: false },
+          { formula: 'F = ¬(A ∧ B)', caption: 'Штрих Шеффера', correct: false },
+          { formula: 'F = A ∨ B', caption: '7 вентилей упрощаются до 1 вентиля ИЛИ!', correct: true },
+          { formula: 'F = (A ∧ ¬B) ∨ B', caption: 'Неполное упрощение', correct: false }
+        ]
+      }
+    ];
+
+    let minInputs = { A: 1, B: 0, C: 1 };
+    let minPickedIdx = null;
+
+    function selectMinLevel(idx) {
+      appState.minCurrentIdx = idx;
+      minPickedIdx = null;
+      minInputs = { A: 1, B: 0, C: 1 };
+      const lvl = MIN_LEVELS[idx];
+      setMinFeedback('neutral', `Переключайте входы A, B, C на исходной схеме и выберите правильную минимизацию ниже.`);
+      renderMinLevel();
+      persistState();
+    }
+
+    function toggleMinInput(id) {
+      minInputs[id] = minInputs[id] ? 0 : 1;
+      renderMinLevel();
+    }
+
+    function pickMinOption(optIdx) {
+      const lvl = MIN_LEVELS[appState.minCurrentIdx];
+      minPickedIdx = optIdx;
+      const opt = lvl.options[optIdx];
+      if (opt.correct) {
+        const already = appState.minSolvedIds.includes(lvl.id);
+        if (!already) {
+          appState.minSolvedIds.push(lvl.id);
+          appState.totalScore += 60;
+          persistState();
+          refreshTelemetry();
+        }
+        setMinFeedback('success', `Верно! ${lvl.explanation} ${already ? '' : '+60 XP!'}`);
+        updateMascot('celebrate', `Отличная экономия! ${lvl.lawName} сработал!`);
+      } else {
+        setMinFeedback('error', `Не совсем: при таком варианте таблица истинности не совпадёт с исходной. Подсказка: примените «${lvl.lawName}».`);
+        updateMascot('oops', `Сверься с таблицей истинности!`);
+      }
+      renderMinLevel();
+    }
+
+    function setMinFeedback(type, msg) {
+      const box = document.getElementById('min-feedback');
+      if (!box) return;
+      box.className = `feedback-banner feedback-${type}`;
+      const iconName = type === 'success' ? 'check-circle-2' : (type === 'error' ? 'alert-triangle' : 'sparkles');
+      box.innerHTML = `<i data-lucide="${iconName}"></i><span>${msg}</span>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function pluralizeGates(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} вентиль`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} вентиля`;
+      return `${n} вентилей`;
+    }
+
+    function renderMinLevel() {
+      const lvl = MIN_LEVELS[appState.minCurrentIdx];
+      const isSolved = appState.minSolvedIds.includes(lvl.id) || (minPickedIdx !== null && lvl.options[minPickedIdx].correct);
+
+      // Pills
+      const pillsEl = document.getElementById('min-level-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = MIN_LEVELS.map((item, i) => {
+          const isActive = i === appState.minCurrentIdx;
+          const isDone = appState.minSolvedIds.includes(item.id);
+          return `<button type="button" class="level-pill ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectMinLevel(${i})">${isDone ? '✓ ' : ''}№${i + 1}</button>`;
+        }).join('');
+      }
+
+      const cForm = document.getElementById('min-complex-formula');
+      const cCount = document.getElementById('min-complex-count');
+      const sForm = document.getElementById('min-simple-formula');
+      const sCount = document.getElementById('min-simple-count');
+      const ozpEl = document.getElementById('min-ozp-level');
+      const savEl = document.getElementById('min-saving-badge');
+
+      const realSimpleCount = lvl.simpleNodes.filter((n) => n.gate !== 'WIRE').length;
+      if (cForm) cForm.textContent = lvl.complexFormula;
+      if (cCount) cCount.textContent = pluralizeGates(lvl.complexNodes.length);
+      if (sForm) sForm.textContent = isSolved ? lvl.simpleFormula : 'F = ?';
+      if (sCount) sCount.textContent = isSolved ? (realSimpleCount === 0 ? 'Прямой провод (0 вентилей)' : pluralizeGates(realSimpleCount)) : 'Ожидает упрощения';
+      if (ozpEl) ozpEl.textContent = lvl.ozp;
+      if (savEl) {
+        const saved = lvl.complexNodes.length - realSimpleCount;
+        savEl.textContent = isSolved ? `−${saved} вент.` : 'Экономия';
+      }
+
+      // Render complex SVG (always interactive!)
+      const complexWires = evaluateDag(lvl.complexInputs, lvl.complexNodes, minInputs, null);
+      renderCircuitSvg(document.getElementById('min-complex-svg'), {
+        inputs: lvl.complexInputs,
+        nodes: lvl.complexNodes,
+        inputValues: minInputs,
+        placedGates: null,
+        wireValues: complexWires,
+        interactiveInputs: true,
+        interactiveSlots: false,
+        selectedTool: null,
+        hideOutputVal: false,
+        outputX: 550,
+        outputY: 130,
+        outputSourceId: lvl.complexOutId,
+        onInputClickName: 'toggleMinInput'
+      });
+
+      // Render simple SVG (revealed once solved, else mystery schematic)
+      const simpleWires = evaluateDag(lvl.simpleInputs, lvl.simpleNodes, minInputs, null);
+      renderCircuitSvg(document.getElementById('min-simple-svg'), {
+        inputs: lvl.simpleInputs,
+        nodes: lvl.simpleNodes,
+        inputValues: minInputs,
+        placedGates: isSolved ? null : { g1: null },
+        wireValues: isSolved ? simpleWires : {},
+        interactiveInputs: isSolved,
+        interactiveSlots: false,
+        selectedTool: null,
+        hideOutputVal: !isSolved,
+        outputX: 540,
+        outputY: 130,
+        outputSourceId: lvl.simpleOutId,
+        onInputClickName: 'toggleMinInput'
+      });
+
+      // Render option buttons
+      const optsEl = document.getElementById('min-options-grid');
+      if (optsEl) {
+        optsEl.innerHTML = lvl.options.map((opt, idx) => {
+          let cls = '';
+          if (minPickedIdx === idx) {
+            cls = opt.correct ? 'is-correct' : 'is-wrong';
+          } else if (isSolved && opt.correct) {
+            cls = 'is-correct';
+          }
+          return `<button type="button" class="option-card-btn ${cls}" onclick="pickMinOption(${idx})">
+            <span class="option-formula">${opt.formula}</span>
+            <span class="option-caption">${isSolved || minPickedIdx === idx ? opt.caption : 'Нажмите для проверки'}</span>
+          </button>`;
+        }).join('');
+      }
+
+      // Render comparison truth table
+      const tableEl = document.getElementById('min-truth-table');
+      if (tableEl) {
+        const combos = generateCombinations(lvl.vars);
+        const head = `<tr>${lvl.vars.map((v) => `<th>${v}</th>`).join('')}<th>F (исх.)</th><th>F (упрощ.)</th></tr>`;
+        const body = combos.map((row) => {
+          const isCurrent = lvl.vars.every((v) => row[v] === minInputs[v]);
+          const cVal = evaluateDag(lvl.complexInputs, lvl.complexNodes, row, null)[lvl.complexOutId];
+          const sVal = isSolved ? evaluateDag(lvl.simpleInputs, lvl.simpleNodes, row, null)[lvl.simpleOutId] : '?';
+          return `<tr class="${isCurrent ? 'is-active-row' : ''} ${isSolved ? 'row-match' : ''}">
+            ${lvl.vars.map((v) => `<td>${row[v]}</td>`).join('')}
+            <td>${cVal}</td>
+            <td>${sVal}</td>
+          </tr>`;
+        }).join('');
+        tableEl.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+      }
+    }
+
+    /* ========================================================================
+       INLINE TWO-STEP RESET & KEYBOARD SHORTCUTS
+       ======================================================================== */
+    async function handleResetProgress(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-circle"></i> Нажмите ещё раз для сброса`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="trash-2"></i> Сбросить прогресс`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="trash-2"></i> Сбросить прогресс`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState = Object.assign({}, DEFAULT_STATE);
+      builderPlaced = {};
+      builderCheckedRows = null;
+      minPickedIdx = null;
+      if (sprintRunning) stopSprint();
+      await persistState();
+      refreshTelemetry();
+      switchMode('builder');
+      updateMascot('happy', `Прогресс сброшен — начинаем с чистого листа!`);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (appState.activeMode === 'sprint' && sprintRunning) {
+        if (e.key === '0') answerSprint(0);
+        if (e.key === '1') answerSprint(1);
+      }
+    });
+
+    /* ========================================================================
+       BOOT & GEMINI NOTEBOOK SHIM INIT
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!Array.isArray(appState.builderSolvedIds)) appState.builderSolvedIds = [];
+            if (!Array.isArray(appState.minSolvedIds)) appState.minSolvedIds = [];
+          }
+        } catch (e) {
+          /* start fresh */
+        }
+      }
+
+      refreshTelemetry();
+      renderBuilder();
+      renderSprintIdle();
+      renderMinLevel();
+      switchMode(appState.activeMode || 'builder');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

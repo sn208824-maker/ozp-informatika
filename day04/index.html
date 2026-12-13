@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>День 4 · Элементы математической логики — ОЗП Информатика</title>
+<meta name="description" content="Интерактивный конспект Дня 4 подготовки к ОЗП по информатике: видео- и аудиоразбор, конспект, презентация, тест, флеш-карточки и игра.">
+<meta property="og:title" content="ОЗП · Информатика · День 4 — Элементы математической логики">
+<meta property="og:description" content="Видеоразборы, аудиоподкаст, конспект, презентация, тест на 13 вопросов, 25 флеш-карточек и игра.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sn208824-maker.github.io/ozp-informatika/day04/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0D3B66">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../">← Все дни курса</a></div>
+    <span class="kicker">ОЗП · Информатика · День 4 из 14</span>
+    <h1>Элементы математической логики</h1>
+    <p class="sub">Тема 03 «Логические операции» · Алгебра логики: операции, таблицы истинности, законы и упрощение выражений</p>
+  </div>
+  <div class="ornament"></div>
+</header>
+<nav class="tabs" aria-label="Разделы дня">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-tab="media">🎬 Медиа и обзор</button>
+    <button class="tab" role="tab" data-tab="konspekt">📘 Конспект</button>
+    <button class="tab" role="tab" data-tab="slides">🖼 Презентация</button>
+    <button class="tab" role="tab" data-tab="test">✅ Тест ОЗП</button>
+    <button class="tab" role="tab" data-tab="cards">🃏 Флеш-карточки</button>
+    <button class="tab" role="tab" data-tab="game">🎮 Игра</button>
+  </div>
+</nav>
+<main class="wrap">
+
+<section class="panel" id="tab-media" role="tabpanel">
+  <div class="card">
+    <h2>Цели обучения Дня 4</h2>
+    <p class="muted">По материалам конспекта и презентации Дня 4</p>
+    <ol class="goals">
+      <li>Знать основные логические операции, их обозначения и условия истинности.</li>
+      <li>Применять законы алгебры логики (де Моргана, поглощения, склеивания, импликации) для упрощения выражений.</li>
+      <li>Решать типовые задачи ОЗП уровней A, B, C на вычисление и преобразование логических выражений.</li>
+    </ol>
+    <div class="btns">
+      <button class="btn" data-goto="konspekt">📘 Читать конспект</button>
+      <button class="btn teal" data-goto="test">✅ Пройти тест</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Инфографика</h2>
+    <button class="thumb-btn" data-zoom="media/infografika.jpg" aria-label="Инфографика Дня 4 — открыть крупно">
+      <img src="media/infografika-preview.jpg" alt="Инфографика Дня 4: Элементы математической логики" loading="lazy">
+    </button>
+    <p class="muted">Нажмите на картинку, чтобы открыть её крупно.</p>
+    <div class="btns"><a class="btn gold" href="media/infografika.jpg" download="День04_Инфографика.jpg">⬇ Скачать инфографику</a></div>
+  </div>
+
+  <div class="card">
+    <h2 class="media-title">🎧 Аудиоразбор (подкаст)</h2>
+    <p class="muted">Длительность 17:17</p>
+    <audio controls preload="none" src="media/audio-den4.m4a">Ваш браузер не поддерживает воспроизведение аудио.</audio>
+    <div class="btns"><a class="btn gold" href="media/audio-den4.m4a" download="День04_Аудиоразбор.m4a">⬇ Скачать аудио</a></div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h2>🎬 Видеоразбор 1. Как работают логические выражения</h2>
+      <p class="muted">Длительность 1:22</p>
+      <video controls preload="none" playsinline poster="media/poster1.jpg" src="media/video1.mp4" style="max-height:75vh;width:auto;margin:10px auto">Ваш браузер не поддерживает видео.</video>
+      <div class="btns"><a class="btn gold" href="media/video1.mp4" download="День04_Видео1_Логические_выражения.mp4">⬇ Скачать видео</a></div>
+    </div>
+    <div class="card">
+      <h2>🎬 Видеоразбор 2. Спецификация ОЗП 2026</h2>
+      <p class="muted">Длительность 5:39</p>
+      <video controls preload="none" playsinline poster="media/poster2.jpg" src="media/video2.mp4">Ваш браузер не поддерживает видео.</video>
+      <div class="btns"><a class="btn gold" href="media/video2.mp4" download="День04_Видео2_Спецификация_ОЗП_2026.mp4">⬇ Скачать видео</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>NotebookLM</h2>
+    <div class="links">
+      <a class="linkcard" href="https://notebooklm.link.google/cJphxsMlxJ3D" target="_blank" rel="noopener"><b>📝 Информатика · Тест в NotebookLM</b><span class="muted">Дополнительный тест по материалам Дня 4</span></a>
+      <a class="linkcard" href="https://notebooklm.link.google/DlROs0ROtVId" target="_blank" rel="noopener"><b>🃏 Информатика · Карточки в NotebookLM</b><span class="muted">Карточки для повторения терминов</span></a>
+      <a class="linkcard" href="https://notebooklm.link.google/BFPoJMdbOGiT" target="_blank" rel="noopener"><b>🎓 Информатика · Интерактивное обучение в NotebookLM</b><span class="muted">Интерактивное обучение по материалам Дня 4</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="tab-konspekt" role="tabpanel">
+  <div class="card">
+    <div class="btns" style="margin-top:0"><a class="btn gold" href="media/День04_Конспект_Элементы_математической_логики.docx" download="День04_Конспект_Элементы_математической_логики.docx">⬇ Скачать конспект (.docx)</a></div>
+    <nav class="doc-toc" aria-label="Оглавление конспекта"><a href="#r1">Раздел 1</a><a href="#r2">Раздел 2</a><a href="#r3">Раздел 3</a><a href="#r4">Словарь ключевых терминов</a></nav>
+  </div>
+  <article class="card konspekt">
+<div class="banner"><b>ПОДГОТОВКА К ОЗП · ИНФОРМАТИКА · ДЕНЬ 4 ИЗ 14</b><br>День 4. Элементы математической логики (Алгебра логики)<br>Подробный опорный конспект для подготовки к ОЗП по Информатике</div>
+<div class="table-wrap"><table><thead><tr><th>Параметр</th><th>Содержание</th></tr></thead><tbody><tr><td>День подготовки</td><td>День 4 из 14</td></tr><tr><td>Тема дня</td><td>Элементы математической логики</td></tr><tr><td>Цели обучения</td><td>1) Знать основные логические операции, их обозначения и условия истинности.<br>2) Применять законы алгебры логики (де Моргана, поглощения, склеивания, импликации) для упрощения выражений.<br>3) Решать типовые задачи ОЗП уровней A, B, C на вычисление и преобразование логических выражений.</td></tr><tr><td>Формат теста ОЗП</td><td>50 заданий с выбором одного правильного ответа: 40 одиночных + 10 заданий на основе 2 контекстов; 1 балл за верный ответ.</td></tr><tr><td>Уровни трудности</td><td>A (базовый) — 26 %, B (средний) — 60 %, C (высокий) — 14 %.</td></tr></tbody></table></div>
+<div class="callout info"><div class="ct">ℹ О конспекте</div><p>Настоящий конспект охватывает базовые понятия алгебры логики (булевой алгебры), таблицы истинности для основных логических операций, законы логики и методы построения/упрощения логических выражений и схем, необходимые для успешного прохождения тестирования ОЗП.</p></div>
+<h2 id="r1">Раздел 1. Основные логические операции и их свойства</h2>
+<p>Логическое высказывание — это повествовательное предложение, в отношении которого можно однозначно сказать, истинно оно (1) или ложно (0).</p>
+<div class="table-wrap"><table><thead><tr><th>Операция</th><th>Обозначение</th><th>Название</th><th>Условие истинности</th></tr></thead><tbody><tr><td>Инверсия (¬A, A̅, NOT)</td><td>¬A</td><td>Логическое отрицание</td><td>Истинно, когда A ложно (изменяет значение на противоположное).</td></tr><tr><td>Конъюнкция (A ∧ B, A &amp; B, AND)</td><td>A ∧ B</td><td>Логическое умножение</td><td>Истинно тогда и только тогда, когда ОБА высказывания истинны.</td></tr><tr><td>Дизъюнкция (A ∨ B, A | B, OR)</td><td>A ∨ B</td><td>Логическое сложение</td><td>Истинно, если ХОТЯ БЫ ОДНО из высказываний истинно.</td></tr><tr><td>Импликация (A → B)</td><td>A → B</td><td>Логическое следование</td><td>ЛОЖНО только тогда, когда из истины (1) следует ложь (0).</td></tr><tr><td>Эквивалентность (A ≡ B, A ↔ B)</td><td>A ≡ B</td><td>Логическое равенство</td><td>Истинно тогда и только тогда, когда значения A и B СОВПАДАЮТ.</td></tr></tbody></table></div>
+<div class="callout important"><div class="ct">★ Важно для ОЗП</div><p>Порядок выполнения операций: скобки → инверсия (¬) → конъюнкция (∧) → дизъюнкция (∨) → импликация (→) → эквивалентность (≡).</p><p>Импликация ложна ровно в одном случае: 1 → 0 = 0. Во всех остальных случаях она истинна.</p></div>
+<h2 id="r2">Раздел 2. Законы алгебры логики</h2>
+<p>Для упрощения сложных логических выражений применяются фундаментальные законы булевой алгебры:</p>
+<ul>
+<li><b>Законы де Моргана:</b> ¬(A ∧ B) = ¬A ∨ ¬B;   ¬(A ∨ B) = ¬A ∧ ¬B</li>
+<li><b>Закон двойного отрицания:</b> ¬(¬A) = A</li>
+<li><b>Законы поглощения:</b> A ∨ (A ∧ B) = A;   A ∧ (A ∨ B) = A</li>
+<li><b>Законы склеивания:</b> (A ∧ B) ∨ (A ∧ ¬B) = A;   (A ∨ B) ∧ (A ∨ ¬B) = A</li>
+<li><b>Распределительный закон:</b> A ∧ (B ∨ C) = (A ∧ B) ∨ (A ∧ C);   A ∨ (B ∧ C) = (A ∨ B) ∧ (A ∨ C)</li>
+<li><b>Закон импликации (замена):</b> A → B = ¬A ∨ B</li>
+</ul>
+<div class="callout trap"><div class="ct">⚠ Типичная ловушка ОЗП</div><p>При применении законов де Моргана меняется и знак операции: ¬(A ∧ B) = ¬A ∨ ¬B, а не ¬A ∧ ¬B.</p><p>Отрицание неравенства меняет его на противоположное нестрогое: ¬(X &lt; 8) ≡ X ≥ 8.</p></div>
+<h2 id="r3">Раздел 3. Разбор типовых задач ОЗП (Уровни А, В, С)</h2>
+<h4>Задача 1 (уровень A — базовый)</h4>
+<p>Укажите значение логического выражения F = ¬(1 ∨ 0) ∧ (1 ∨ 1).</p>
+<details class="answer"><summary>Показать ответ и разбор</summary><p><b>★ Ответ: 0</b></p><p><b>Решение.</b> 1 ∨ 0 = 1; ¬1 = 0; 1 ∨ 1 = 1; F = 0 ∧ 1 = 0.</p></details>
+<h4>Задача 2 (уровень B — средний)</h4>
+<p>Для какого наибольшего целого числа X истинно высказывание (X &lt; 15) ∧ ¬(X &lt; 8)?</p>
+<details class="answer"><summary>Показать ответ и разбор</summary><p><b>★ Ответ: 14</b></p><p><b>Решение.</b> Преобразуем отрицание: ¬(X &lt; 8) ≡ (X ≥ 8). Выражение примет вид (X &lt; 15) ∧ (X ≥ 8), то есть 8 ≤ X &lt; 15. Наибольшее целое число в данном интервале — 14.</p></details>
+<h4>Задача 3 (уровень C — высокий)</h4>
+<p>Упростите логическое выражение F = (A → B) ∧ (A → ¬B).</p>
+<details class="answer"><summary>Показать ответ и разбор</summary><p><b>★ Ответ: ¬A</b></p><p><b>Решение.</b> 1) Заменим импликацию: (¬A ∨ B) ∧ (¬A ∨ ¬B).<br>2) Применим распределительный закон: ¬A ∨ (B ∧ ¬B).<br>3) Так как B ∧ ¬B = 0, получаем: ¬A ∨ 0 = ¬A.</p></details>
+<h2 id="r4">Словарь ключевых терминов</h2>
+<div class="table-wrap"><table><thead><tr><th>Термин</th><th>Определение</th></tr></thead><tbody><tr><td>Логическое высказывание</td><td>Повествовательное предложение, о котором можно однозначно сказать, истинно оно (1) или ложно (0).</td></tr><tr><td>Инверсия (¬A, НЕ)</td><td>Логическое отрицание: истинно, когда A ложно; меняет значение на противоположное.</td></tr><tr><td>Конъюнкция (A ∧ B, И)</td><td>Логическое умножение: истинна тогда и только тогда, когда ОБА высказывания истинны.</td></tr><tr><td>Дизъюнкция (A ∨ B, ИЛИ)</td><td>Логическое сложение: истинна, если ХОТЯ БЫ ОДНО из высказываний истинно.</td></tr><tr><td>Импликация (A → B)</td><td>Логическое следование: ЛОЖНА только тогда, когда из истины (1) следует ложь (0).</td></tr><tr><td>Эквивалентность (A ≡ B)</td><td>Логическое равенство: истинна тогда и только тогда, когда значения A и B совпадают.</td></tr><tr><td>Порядок операций</td><td>Скобки → инверсия → конъюнкция → дизъюнкция → импликация → эквивалентность.</td></tr><tr><td>Таблица истинности</td><td>Таблица всех наборов значений переменных и значений выражения; для n переменных — 2ⁿ строк.</td></tr><tr><td>Первый закон де Моргана</td><td>¬(A ∧ B) = ¬A ∨ ¬B</td></tr><tr><td>Второй закон де Моргана</td><td>¬(A ∨ B) = ¬A ∧ ¬B</td></tr><tr><td>Закон двойного отрицания</td><td>¬(¬A) = A</td></tr><tr><td>Закон поглощения (дизъюнкция)</td><td>A ∨ (A ∧ B) = A</td></tr><tr><td>Закон поглощения (конъюнкция)</td><td>A ∧ (A ∨ B) = A</td></tr><tr><td>Закон склеивания (дизъюнкция)</td><td>(A ∧ B) ∨ (A ∧ ¬B) = A</td></tr><tr><td>Закон склеивания (конъюнкция)</td><td>(A ∨ B) ∧ (A ∨ ¬B) = A</td></tr><tr><td>Распределительный закон для ∧</td><td>A ∧ (B ∨ C) = (A ∧ B) ∨ (A ∧ C)</td></tr><tr><td>Распределительный закон для ∨</td><td>A ∨ (B ∧ C) = (A ∨ B) ∧ (A ∨ C)</td></tr><tr><td>Закон импликации (замена)</td><td>A → B = ¬A ∨ B</td></tr><tr><td>Отрицание импликации</td><td>¬(A → B) = A ∧ ¬B</td></tr><tr><td>Контрапозиция</td><td>A → B = ¬B → ¬A</td></tr><tr><td>Закон исключённого третьего</td><td>A ∨ ¬A = 1</td></tr><tr><td>Закон противоречия</td><td>A ∧ ¬A = 0</td></tr><tr><td>Свойства констант</td><td>A ∧ 1 = A; A ∧ 0 = 0; A ∨ 0 = A; A ∨ 1 = 1.</td></tr><tr><td>Отрицание неравенства</td><td>¬(X &lt; a) ≡ X ≥ a; ¬(X &gt; a) ≡ X ≤ a.</td></tr><tr><td>Маршрут решения ОЗП</td><td>Схема ↔ формула ↔ таблица истинности переводятся друг в друга шаг за шагом, без угадывания.</td></tr></tbody></table></div>
+  </article>
+</section>
+
+<section class="panel" id="tab-slides" role="tabpanel">
+  <h2>Презентация Дня 4</h2>
+  <p class="muted">5 слайдов. Листайте кнопками, свайпом на телефоне или стрелками на клавиатуре. Нажмите на слайд, чтобы открыть его крупно.</p>
+  <div class="viewer" id="slides-viewer"></div>
+  <div class="btns"><a class="btn gold" href="media/День04_Презентация.pdf" download="День04_Презентация.pdf">⬇ Скачать презентацию (.pdf)</a></div>
+</section>
+
+<section class="panel" id="tab-test" role="tabpanel">
+  <h2>Тест ОЗП · День 4</h2>
+  <p class="muted">13 вопросов: 3 задания из конспекта (уровни A, B, C) и 10 из игры. Выберите ответ — проверка мгновенная.</p>
+  <div id="quiz"></div>
+</section>
+
+<section class="panel" id="tab-cards" role="tabpanel">
+  <h2>Флеш-карточки · 25 терминов и правил</h2>
+  <p class="muted">Нажмите на карточку, чтобы перевернуть: термин ↔ определение. Отмечайте «Знаю ✓» — прогресс сохраняется на этом устройстве.</p>
+  <div id="flashcards"></div>
+</section>
+
+<section class="panel" id="tab-game" role="tabpanel">
+  <h2>Тренажёр «Элементы математической логики»</h2>
+  <p class="muted">Три формата: дуэль вычислений, преобразования по законам алгебры логики и построение таблиц истинности.</p>
+  <div class="btns"><a class="btn gold" href="media/game.html" target="_blank" rel="noopener">⛶ Открыть игру на весь экран</a></div>
+  <iframe class="game-frame" src="media/game.html" title="Тренажёр «Элементы математической логики»" loading="lazy" allowfullscreen></iframe>
+</section>
+
+</main>
+<div class="ornament thin"></div>
+<footer>ОЗП · Информатика · 14 дней · <a href="../">Все дни курса</a></footer>
+<script src="data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
