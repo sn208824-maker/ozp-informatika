@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>ОЗП Информатика · Тренажёр Дня 2: Системы счисления, информация и шифры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Deep Navy, Rich Turquoise, Crisp White, Noble Gold (Premium 3D Educational Cartoon) */
+      --background: #edf5f8;
+      --surface-container-low: #ffffff;
+      --surface-container: #e2eff4;
+      --surface-container-high: #d2e6ee;
+
+      --navy-deep: #0b1c38;
+      --navy-mid: #142e57;
+      --navy-light: #1e4278;
+
+      --on-surface: #0b1c38;
+      --on-surface-variant: #37506e;
+
+      --outline: #7b9bb0;
+      --outline-variant: #c6dce6;
+
+      --primary: #007d8e;          /* accessible rich turquoise on white & for white text */
+      --primary-bright: #00a8ba;   /* vivid turquoise for 3D fills/highlights */
+      --primary-deep: #005b68;     /* 3D bottom lip */
+      --on-primary: #ffffff;
+      --primary-container: #d4f3f7;
+      --on-primary-container: #063840;
+
+      --secondary: #142e57;        /* deep navy */
+      --secondary-deep: #09162d;
+      --on-secondary: #ffffff;
+
+      --tertiary: #8f6100;         /* dark noble gold for accessible text on white */
+      --gold: #f0b429;             /* noble cartoon gold */
+      --gold-bright: #ffd15c;
+      --gold-deep: #b87e0a;
+      --gold-soft: #fff6db;
+
+      --positive: #137a47;
+      --positive-bright: #22b56b;
+      --positive-soft: #e2f7ec;
+      --warning: #b36b00;
+      --error: #c2293a;
+      --error-bright: #e84858;
+      --error-soft: #fde8eb;
+      --on-error: #ffffff;
+
+      --data-1: #007d8e;
+      --data-2: #f0b429;
+      --data-3: #142e57;
+      --data-4: #137a47;
+      --data-context: #9fb8c7;
+
+      --focus: #007d8e;
+
+      /* Fonts */
+      --font-headline: 'Nunito', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', 'Inter', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.28vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape (Sticker-inspired soft 3D cartoon slabs & pills) */
+      --rounded: 1rem;
+      --rounded-lg: 1.5rem;
+      --rounded-full: 9999px;
+
+      /* 3D Cartoon Effects */
+      --shadow-card: 0 8px 24px rgb(11 28 56 / 0.08), 0 3px 0 var(--outline-variant);
+      --shadow-card-teal: 0 10px 26px rgb(0 125 142 / 0.14), 0 4px 0 var(--primary-container);
+      --shadow-card-gold: 0 10px 26px rgb(184 126 10 / 0.15), 0 4px 0 var(--gold-soft);
+      --shadow-btn-primary: 0 4px 0 var(--primary-deep), 0 8px 16px rgb(0 125 142 / 0.22);
+      --shadow-btn-gold: 0 4px 0 var(--gold-deep), 0 8px 16px rgb(184 126 10 / 0.24);
+      --shadow-btn-navy: 0 4px 0 var(--secondary-deep), 0 8px 16px rgb(11 28 56 / 0.22);
+      --shadow-btn-neutral: 0 3px 0 var(--outline-variant), 0 4px 10px rgb(11 28 56 / 0.06);
+      --hero-bg: radial-gradient(circle at 82% 20%, var(--navy-light) 0%, var(--navy-mid) 45%, var(--navy-deep) 100%);
+      --gloss-top: inset 0 2px 0 rgb(255 255 255 / 0.35);
+      --gold-border-soft: rgb(240 180 41 / 0.25);
+      --gold-border-mid: rgb(240 180 41 / 0.45);
+      --gold-ring-soft: 0 0 0 3px rgb(240 180 41 / 0.25);
+      --teal-glass-bg: rgb(0 168 186 / 0.18);
+      --teal-glass-border: rgb(0 168 186 / 0.45);
+      --white-glass-10: rgb(255 255 255 / 0.1);
+      --white-glass-14: rgb(255 255 255 / 0.14);
+      --white-glass-24: rgb(255 255 255 / 0.24);
+      --white-border-20: rgb(255 255 255 / 0.22);
+      --navy-glass-65: rgb(11 28 56 / 0.65);
+      --shadow-hud-card: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 12px 28px rgb(0 0 0 / 0.28);
+      --shadow-mode-active: 0 5px 0 var(--gold-deep), 0 12px 24px rgb(11 28 56 / 0.22);
+      --mascot-well-bg: radial-gradient(circle at 50% 45%, rgb(0 168 186 / 0.35), rgb(11 28 56 / 0.6));
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Hero Header with Deep Navy + 3D Cartoon Mascot + Kazakh Ornament */
+    .hero-band {
+      background: var(--hero-bg);
+      color: var(--on-primary);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .ornament-strip {
+      width: 100%;
+      height: 22px;
+      display: block;
+      background: var(--navy-deep);
+      border-bottom: 1px solid var(--gold-border-soft);
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--teal-glass-bg);
+      border: 1px solid var(--teal-glass-border);
+      color: var(--gold-bright);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm);
+      letter-spacing: -0.02em;
+      color: var(--on-primary);
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold-bright);
+    }
+
+    .hero-lede {
+      margin: 0 0 var(--space-md);
+      color: var(--primary-container);
+      max-width: 60ch;
+      font-size: var(--body-size);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white-glass-10);
+      border: 1px solid var(--white-border-20);
+      border-radius: var(--rounded-full);
+      padding: 6px 12px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-primary);
+    }
+
+    /* HUD + 3D Mascot Card */
+    .hero-hud-card {
+      background: var(--white-glass-10);
+      border: 1px solid var(--gold-border-mid);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-hud-card);
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .mascot-stage {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--mascot-well-bg);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--gold-border-mid);
+    }
+
+    .hud-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hud-stat {
+      background: var(--navy-glass-65);
+      border: 1px solid var(--white-border-20);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+    }
+
+    .hud-stat-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--primary-container);
+    }
+
+    .hud-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Mode Selector */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      min-height: 76px;
+      box-shadow: var(--shadow-btn-neutral);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .mode-tab:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-bright);
+    }
+
+    .mode-tab:active {
+      transform: translateY(2px);
+    }
+
+    .mode-tab.active {
+      background: var(--navy-mid);
+      color: var(--on-primary);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-mode-active);
+    }
+
+    .mode-tab-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-tab.active .mode-tab-icon {
+      background: var(--white-glass-10);
+      border: 1px solid var(--gold-border-mid);
+    }
+
+    .mode-tab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: 2px;
+    }
+
+    .mode-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+
+    .mode-tab-desc {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .mode-tab.active .mode-tab-desc {
+      color: var(--primary-container);
+    }
+
+    .mode-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    .mode-tab.active .mode-badge {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    /* Arena 2-Column Layout */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .cartoon-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .cartoon-card.accent-teal {
+      border-color: var(--primary-bright);
+      box-shadow: var(--shadow-card-teal);
+    }
+
+    .cartoon-card.accent-gold {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-card-gold);
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px dashed var(--outline-variant);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    /* Tactile 3D Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 10px 20px;
+      min-height: 44px;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      box-shadow: var(--gloss-top);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--gloss-top), var(--shadow-btn-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-bright); transform: translateY(-2px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-deep);
+      box-shadow: var(--gloss-top), var(--shadow-btn-gold);
+    }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-bright); transform: translateY(-2px); }
+
+    .btn-navy {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--gloss-top), var(--shadow-btn-navy);
+    }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-light); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-btn-neutral);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-container-high); border-color: var(--primary); }
+
+    .btn-hud {
+      background: var(--white-glass-14);
+      color: var(--on-primary);
+      border: 1px solid var(--white-border-20);
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-hud:hover { background: var(--white-glass-24); }
+
+    /* Pills & Tags */
+    .level-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .level-A { background: var(--positive-soft); color: var(--positive); border: 1px solid var(--positive); }
+    .level-B { background: var(--primary-container); color: var(--on-primary-container); border: 1px solid var(--primary); }
+    .level-C { background: var(--gold-soft); color: var(--tertiary); border: 1px solid var(--gold); }
+
+    /* Stage Dots */
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--space-md);
+    }
+
+    .stage-pill {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform var(--dur-micro) var(--ease-bounce), border-color var(--dur-short) var(--ease-out);
+    }
+    .stage-pill:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .stage-pill.current {
+      background: var(--navy-mid);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+    .stage-pill.solved {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Interactive Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 10px 14px;
+      min-height: 44px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-input { padding-right: 34px; }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .input-row-end {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    /* Crypto Tiles & Interactive Tools */
+    .cipher-box {
+      background: var(--navy-deep);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: 2px solid var(--gold);
+      margin-bottom: var(--space-md);
+    }
+
+    .cipher-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: var(--space-sm) 0;
+    }
+
+    .letter-tile {
+      background: var(--navy-mid);
+      border: 2px solid var(--primary-bright);
+      border-radius: var(--rounded);
+      padding: 8px 12px;
+      min-width: 56px;
+      text-align: center;
+      box-shadow: 0 3px 0 var(--navy-light);
+    }
+    .letter-tile .char {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .letter-tile .idx {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--primary-container);
+      margin-top: 2px;
+    }
+
+    /* Alphabet 33 strip */
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 6px;
+    }
+    .alpha-cell {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: 10px;
+      padding: 4px 2px;
+      text-align: center;
+      font-family: var(--font-label);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .alpha-cell:hover { transform: translateY(-2px); background: var(--primary-container); }
+    .alpha-cell.highlight-yo {
+      background: var(--gold-soft);
+      border-color: var(--gold-deep);
+    }
+    .alpha-cell.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-deep);
+    }
+    .alpha-cell .a-let { display: block; font-weight: 800; font-size: 0.95rem; font-family: var(--font-headline); }
+    .alpha-cell .a-num { display: block; font-size: 0.68rem; opacity: 0.85; }
+
+    /* Table Cipher Interactive Grid */
+    .transposition-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 360px;
+      margin: var(--space-sm) 0;
+    }
+    .trans-cell {
+      background: var(--navy-mid);
+      border: 2px solid var(--primary-bright);
+      border-radius: var(--rounded);
+      padding: 10px;
+      text-align: center;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+    }
+    .trans-head {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--primary-container);
+      text-align: center;
+    }
+
+    /* Fano interactive splitter */
+    .bit-splitter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: var(--navy-deep);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--primary-bright);
+    }
+    .bit-node {
+      font-family: var(--font-label);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--on-primary);
+      padding: 6px 8px;
+      background: var(--navy-mid);
+      border-radius: 8px;
+    }
+    .split-gap {
+      width: 24px;
+      height: 44px;
+      border-radius: 8px;
+      border: 2px dashed var(--white-border-20);
+      background: transparent;
+      color: var(--gold-bright);
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .split-gap.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-style: solid;
+      border-color: var(--gold-bright);
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .option-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 12px 14px;
+      min-height: 52px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-btn-neutral);
+      transition: transform var(--dur-micro) var(--ease-bounce), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .option-btn.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .option-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--navy-mid);
+      color: var(--on-primary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Feedback Callout */
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 5px solid var(--primary);
+      background: var(--surface-container);
+    }
+    .feedback-box.ok {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .feedback-box.err {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      margin: 0 0 4px;
+    }
+
+    /* Mode 2: Bit Constructor & Timer */
+    .bit-builder {
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .bit-pills-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin: var(--space-sm) 0;
+    }
+    .bit-toggle {
+      appearance: none;
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      border-radius: 12px;
+      padding: 8px 4px;
+      min-height: 54px;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--font-label);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .bit-toggle.on {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-deep);
+      transform: translateY(-2px);
+    }
+    .bit-toggle .b-pow { display: block; font-size: 0.72rem; opacity: 0.85; }
+    .bit-toggle .b-val { display: block; font-size: 1.15rem; font-weight: 800; }
+
+    .sprint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--navy-deep);
+      color: var(--on-primary);
+      padding: 10px 14px;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      background: var(--white-glass-14);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .timer-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-bright), var(--gold));
+      border-radius: var(--rounded-full);
+      transition: width 250ms linear;
+    }
+
+    /* Reference Tables */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+    }
+    .ref-table th {
+      background: var(--navy-mid);
+      color: var(--gold-bright);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .ref-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .ref-table tr.active-row td {
+      background: var(--gold-soft);
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    /* Mode 3: Detective Steps */
+    .step-list {
+      display: grid;
+      gap: 10px;
+      margin: var(--space-md) 0;
+    }
+
+    .detective-step {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 12px 14px;
+      min-height: 52px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-bounce), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .detective-step:hover:not(:disabled) {
+      transform: translateX(4px);
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .detective-step.found-trap {
+      background: var(--gold-soft);
+      border-color: var(--gold-deep);
+      box-shadow: var(--gold-ring-soft);
+    }
+    .detective-step.safe-checked {
+      background: var(--surface-container-high);
+      opacity: 0.72;
+    }
+
+    .step-num-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--navy-mid);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+
+    /* Hartley Live Calculator */
+    .calc-result-banner {
+      background: var(--navy-deep);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--gold);
+      margin-bottom: var(--space-md);
+    }
+    .calc-big-num {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.85rem;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Bottom Cheat Sheet Bento */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-xs);
+    }
+    .ornament-line {
+      height: 2px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .cheat-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+    .cheat-card.gold-top { border-top-color: var(--gold); }
+    .cheat-card.navy-top { border-top-color: var(--navy-mid); }
+
+    .mono-chip {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88em;
+    }
+
+    .hidden-panel { display: none !important; }
+
+    /* Container queries for internal cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .bit-pills-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .arena-grid { grid-template-columns: 1fr; }
+      .mode-switcher { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hero-hud-card { grid-template-columns: 1fr; text-align: center; }
+      .mascot-stage { margin: 0 auto; }
+      .options-grid { grid-template-columns: 1fr; }
+      .transposition-grid { gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Kazakh Ornament Strip «Қошқар мүйіз» -->
+  <svg class="ornament-strip" aria-hidden="true" viewBox="0 0 1200 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="koshkarPattern" x="0" y="0" width="80" height="22" patternUnits="userSpaceOnUse">
+        <rect width="80" height="22" fill="var(--navy-deep)" />
+        <path d="M40 19 L40 9 C40 4, 33 3, 30 6 C27 9, 31 13, 35 11 C36 10, 35 8, 33 8" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M40 19 L40 9 C40 4, 47 3, 50 6 C53 9, 49 13, 45 11 C44 10, 45 8, 47 8" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 11 L20 11 M60 11 L68 11" stroke="var(--primary-bright)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="4" cy="11" r="2.2" fill="var(--gold-bright)" />
+        <circle cx="76" cy="11" r="2.2" fill="var(--gold-bright)" />
+      </pattern>
+    </defs>
+    <rect width="1200" height="22" fill="url(#koshkarPattern)" />
+  </svg>
+
+  <header class="hero-band">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">
+          <i data-lucide="sparkles" aria-hidden="true" style="width:15px;height:15px"></i>
+          <span>ОЗП · ИНФОРМАТИКА · ДЕНЬ 2 ИЗ 14</span>
+        </div>
+        <h1 class="hero-title">Тренажёр: <em>Системы счисления</em>, информация и шифры</h1>
+        <p class="hero-lede">
+          Три интерактивных игровых режима по спецификации ОЗП: расшифровка Цезаря, Атбаша и таблиц, спринт по триадам и тетрадам (2–8–10–16), а также поиск ловушек в формулах Хартли N = 2ⁱ и I = K · i.
+        </p>
+        <div class="hero-meta-row">
+          <span class="meta-pill"><i data-lucide="layers" aria-hidden="true" style="width:14px;height:14px"></i> Уровни A · B · C</span>
+          <span class="meta-pill"><i data-lucide="shield-check" aria-hidden="true" style="width:14px;height:14px"></i> Проверено по конспекту Дня 2</span>
+          <span class="meta-pill"><i data-lucide="clock" aria-hidden="true" style="width:14px;height:14px"></i> Тест ОЗП: 50 заданий · 80 мин</span>
+        </div>
+      </div>
+
+      <!-- 3D Cartoon Mascot + Live Progress HUD -->
+      <div class="hero-hud-card">
+        <div class="mascot-stage" aria-hidden="true">
+          <!-- Custom 3D Cartoon Character: Friendly Robo-Owl Scholar with Kazakh Cap & Binary Glow -->
+          <svg width="96" height="96" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="body3d" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" style="stop-color: var(--primary-bright)" />
+                <stop offset="65%" style="stop-color: var(--primary)" />
+                <stop offset="100%" style="stop-color: var(--navy-deep)" />
+              </radialGradient>
+              <radialGradient id="gold3d" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" style="stop-color: var(--gold-bright)" />
+                <stop offset="70%" style="stop-color: var(--gold)" />
+                <stop offset="100%" style="stop-color: var(--gold-deep)" />
+              </radialGradient>
+              <radialGradient id="visor3d" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" style="stop-color: var(--navy-light)" />
+                <stop offset="100%" style="stop-color: var(--navy-deep)" />
+              </radialGradient>
+            </defs>
+            <!-- Drop shadow -->
+            <ellipse cx="60" cy="110" rx="34" ry="6" fill="var(--navy-deep)" opacity="0.55" />
+            <!-- Ears / Horns -->
+            <path d="M26 42 L18 22 L40 32 Z" fill="url(#gold3d)" />
+            <path d="M94 42 L102 22 L80 32 Z" fill="url(#gold3d)" />
+            <!-- Main 3D Cartoon Body -->
+            <rect x="22" y="30" width="76" height="74" rx="32" fill="url(#body3d)" stroke="var(--gold-bright)" stroke-width="2.5" />
+            <!-- Gloss highlight -->
+            <ellipse cx="44" cy="40" rx="18" ry="6" fill="var(--on-primary)" opacity="0.25" />
+            <!-- Cap band with koshkar muiiz motif -->
+            <path d="M34 30 C34 18, 86 18, 86 30 Z" fill="var(--navy-mid)" stroke="var(--gold)" stroke-width="2" />
+            <path d="M54 25 C54 20, 48 20, 47 23 M66 25 C66 20, 72 20, 73 23" fill="none" stroke="var(--gold-bright)" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Screen Visor -->
+            <rect x="30" y="42" width="60" height="34" rx="16" fill="url(#visor3d)" stroke="var(--primary-container)" stroke-width="2" />
+            <!-- Friendly 3D Eyes -->
+            <circle cx="46" cy="59" r="9" fill="var(--gold-bright)" />
+            <circle cx="74" cy="59" r="9" fill="var(--gold-bright)" />
+            <circle cx="48" cy="58" r="4.5" fill="var(--navy-deep)" />
+            <circle cx="76" cy="58" r="4.5" fill="var(--navy-deep)" />
+            <circle cx="49" cy="56" r="1.8" fill="var(--on-primary)" />
+            <circle cx="77" cy="56" r="1.8" fill="var(--on-primary)" />
+            <!-- Smile Beak -->
+            <path d="M54 68 L60 75 L66 68 Z" fill="url(#gold3d)" />
+            <!-- Belly Badge 01 -->
+            <rect x="39" y="82" width="42" height="16" rx="8" fill="var(--navy-deep)" stroke="var(--gold)" stroke-width="1.5" />
+            <text x="60" y="94" text-anchor="middle" fill="var(--gold-bright)" font-family="monospace" font-weight="bold" font-size="11">1011₂</text>
+          </svg>
+        </div>
+        <div>
+          <div class="hud-stats-grid">
+            <div class="hud-stat">
+              <span class="hud-stat-label">ОПЫТ XP</span>
+              <span class="hud-stat-val" id="hud-xp">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat-label">СЕРИЯ</span>
+              <span class="hud-stat-val" id="hud-streak">0</span>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-stat-label">РЕШЕНО</span>
+              <span class="hud-stat-val" id="hud-solved">0/26</span>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button type="button" class="btn-hud" id="btn-sound-toggle" onclick="toggleSound()">
+              <i data-lucide="volume-2" aria-hidden="true" style="width:14px;height:14px"></i>
+              <span id="sound-label">Звук: вкл</span>
+            </button>
+            <button type="button" class="btn-hud" onclick="exportProgressReport()">
+              <i data-lucide="download" aria-hidden="true" style="width:14px;height:14px"></i>
+              <span>Отчёт</span>
+            </button>
+            <button type="button" class="btn-hud" id="btn-reset-all" onclick="handleResetProgress(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true" style="width:14px;height:14px"></i>
+              <span>Сбросить</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 3 Game Modes Switcher -->
+    <nav class="mode-switcher" aria-label="Режимы тренажёра">
+      <button type="button" class="mode-tab active" id="tab-crypto" onclick="switchMode('crypto')">
+        <div class="mode-tab-icon" aria-hidden="true">
+          <!-- 3D Lock Emblem -->
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lockGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--gold-bright)" />
+                <stop offset="100%" style="stop-color: var(--gold-deep)" />
+              </linearGradient>
+            </defs>
+            <path d="M13 18 V13 A7 7 0 0 1 27 13 V18" fill="none" stroke="var(--primary-bright)" stroke-width="4" stroke-linecap="round" />
+            <rect x="8" y="17" width="24" height="18" rx="6" fill="url(#lockGold)" stroke="var(--navy-deep)" stroke-width="1.5" />
+            <circle cx="20" cy="25" r="3" fill="var(--navy-deep)" />
+            <rect x="18.7" y="25" width="2.6" height="5" rx="1" fill="var(--navy-deep)" />
+          </svg>
+        </div>
+        <div>
+          <div class="mode-tab-head">
+            <span class="mode-tab-title">1. Криптографический квест</span>
+            <span class="mode-badge" id="badge-crypto">0/6</span>
+          </div>
+          <div class="mode-tab-desc">Цезарь (Ё №7), Атбаш, таблица и условие Фано</div>
+        </div>
+      </button>
+
+      <button type="button" class="mode-tab" id="tab-blitz" onclick="switchMode('blitz')">
+        <div class="mode-tab-icon" aria-hidden="true">
+          <!-- 3D Flash Cube Emblem -->
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="28" height="28" rx="8" fill="var(--primary-bright)" stroke="var(--navy-deep)" stroke-width="1.5" />
+            <path d="M22 9 L12 22 H20 L18 31 L28 18 H20 Z" fill="var(--gold-bright)" stroke="var(--navy-deep)" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="mode-tab-head">
+            <span class="mode-tab-title">2. Блиц-спринт 2–8–10–16</span>
+            <span class="mode-badge" id="badge-blitz">0/13</span>
+          </div>
+          <div class="mode-tab-desc">Триады, тетрады, двоичная арифметика и сравнение</div>
+        </div>
+      </button>
+
+      <button type="button" class="mode-tab" id="tab-detective" onclick="switchMode('detective')">
+        <div class="mode-tab-icon" aria-hidden="true">
+          <!-- 3D Magnifier Emblem -->
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="17" cy="17" r="10" fill="var(--primary-container)" stroke="var(--gold-deep)" stroke-width="3.5" />
+            <circle cx="14" cy="14" r="3" fill="var(--on-primary)" opacity="0.7" />
+            <path d="M24 24 L33 33" stroke="var(--navy-deep)" stroke-width="5" stroke-linecap="round" />
+            <path d="M24 24 L33 33" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="mode-tab-head">
+            <span class="mode-tab-title">3. Детектив ловушек ОЗП</span>
+            <span class="mode-badge" id="badge-detective">0/7</span>
+          </div>
+          <div class="mode-tab-desc">Формула Хартли N = 2ⁱ, I = K · i и поиск ошибок</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: CRYPTOGRAPHIC QUEST                               -->
+    <!-- ========================================================= -->
+    <section id="panel-crypto" class="arena-grid" aria-label="Режим 1: Криптографический квест">
+      <div class="cartoon-card accent-teal card-wrapper">
+        <div class="card-header-row">
+          <div>
+            <h2 class="section-title">Криптографический квест</h2>
+            <span class="field-label" id="crypto-subtitle">Этап 1 из 6 · Шифр Цезаря</span>
+          </div>
+          <span class="level-tag level-B" id="crypto-level-tag">Уровень B</span>
+        </div>
+
+        <!-- Stage Navigation Pills -->
+        <div class="stage-pills" id="crypto-stage-pills" role="group" aria-label="Этапы квеста"></div>
+
+        <!-- Dynamic Mission Stage -->
+        <div id="crypto-stage-body"></div>
+      </div>
+
+      <!-- Mode 1 Right Helper: 33-letter Russian Alphabet + Sandbox -->
+      <aside class="cartoon-card accent-gold">
+        <div class="card-header-row">
+          <h3 class="subhead" style="margin:0">Интерактивный шифр-пульт</h3>
+          <span class="level-tag level-A">33 буквы · Ё №7</span>
+        </div>
+        <p style="margin:0 0 var(--space-sm); font-size:0.86rem; color:var(--on-surface-variant)">
+          Нажмите любую букву, чтобы увидеть её номер и зеркало Атбаш (<span class="mono-chip">34 − n</span>). Жёлтым отмечена буква <strong>Ё (№ 7)</strong> — частая ловушка ОЗП.
+        </p>
+
+        <div class="alphabet-grid" id="crypto-alphabet-grid"></div>
+
+        <div id="alpha-inspector" style="margin-top:var(--space-sm); padding:10px; background:var(--surface-container); border-radius:var(--rounded); font-family:var(--font-label); font-size:0.82rem;">
+          Выберите букву выше для расчёта Цезаря и Атбаш.
+        </div>
+
+        <!-- Mini Cipher Sandbox -->
+        <div style="margin-top:var(--space-md); padding-top:var(--space-md); border-top:2px dashed var(--outline-variant);">
+          <h4 class="subhead">Песочница шифров</h4>
+          <div class="input-row-end">
+            <div class="field-group" style="flex:1; min-width:130px;">
+              <label class="field-label" for="sandbox-word">Слово (кириллица)</label>
+              <input id="sandbox-word" class="text-input" type="text" value="ШКОЛА" maxlength="14" oninput="updateCipherSandbox()">
+            </div>
+            <div class="field-group" style="width:120px;">
+              <label class="field-label" for="sandbox-method">Метод</label>
+              <select id="sandbox-method" class="select-input" onchange="updateCipherSandbox()">
+                <option value="caesar">Цезарь</option>
+                <option value="atbash">Атбаш</option>
+              </select>
+            </div>
+            <div class="field-group" style="width:82px;" id="sandbox-key-wrap">
+              <label class="field-label" for="sandbox-key">Сдвиг k</label>
+              <input id="sandbox-key" class="text-input" type="number" min="-32" max="32" value="3" oninput="updateCipherSandbox()">
+            </div>
+          </div>
+          <div id="sandbox-output" style="margin-top:var(--space-sm); background:var(--navy-deep); color:var(--gold-bright); padding:10px 12px; border-radius:var(--rounded); font-family:var(--font-label); font-size:0.9rem;">
+            ЫНСОГ
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: BLITZ-SPRINT 2-8-10-16                            -->
+    <!-- ========================================================= -->
+    <section id="panel-blitz" class="arena-grid hidden-panel" aria-label="Режим 2: Блиц-спринт 2-8-10-16">
+      <div class="cartoon-card accent-teal card-wrapper">
+        <div class="card-header-row">
+          <div>
+            <h2 class="section-title">Блиц-спринт 2–8–10–16</h2>
+            <span class="field-label" id="blitz-progress-label">Задание 1 из 13</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" id="btn-blitz-practice" onclick="setBlitzMode('practice')" style="min-height:38px; padding:6px 14px; font-size:0.84rem;">Тренировка</button>
+            <button type="button" class="btn btn-gold" id="btn-blitz-timed" onclick="setBlitzMode('timed')" style="min-height:38px; padding:6px 14px; font-size:0.84rem;">Блиц 60 сек</button>
+          </div>
+        </div>
+
+        <!-- Timer & Combo Bar -->
+        <div class="sprint-bar">
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; width:100%; justify-content:space-between;">
+            <span id="blitz-timer-text" style="font-family:var(--font-label); font-weight:700; color:var(--gold-bright);">Режим тренировки · без таймера</span>
+            <span id="blitz-score-text" style="font-family:var(--font-label); font-weight:700;">Рекорд блица: 0</span>
+          </div>
+          <div class="timer-track" id="blitz-timer-track" style="display:none;">
+            <div class="timer-fill" id="blitz-timer-fill" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <div id="blitz-question-area"></div>
+
+        <!-- Interactive Bit & Power-of-2 Constructor -->
+        <div class="bit-builder">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="field-label" style="margin:0;">Черновик степеней двойки (кликайте для проверки суммы)</span>
+            <span id="bit-builder-summary" style="font-family:var(--font-label); font-weight:700; color:var(--primary);">0000000₂ = 0₁₀</span>
+          </div>
+          <div class="bit-pills-row" id="bit-pills-row"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-ghost" onclick="resetBitBuilder()" style="min-height:36px; padding:4px 12px; font-size:0.8rem;">Обнулить биты</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 2 Right Helper: Interactive Triad / Tetrad Table -->
+      <aside class="cartoon-card accent-gold">
+        <div class="card-header-row">
+          <h3 class="subhead" style="margin:0">Триады (8) и Тетрады (16)</h3>
+          <span class="level-tag level-B">Справа налево</span>
+        </div>
+        <p style="margin:0 0 var(--space-sm); font-size:0.85rem; color:var(--on-surface-variant)">
+          Так как <span class="mono-chip">8 = 2³</span> и <span class="mono-chip">16 = 2⁴</span>, переводите <strong>8 ↔ 16 только через двоичную</strong> систему!
+        </p>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <table class="ref-table" aria-label="Таблица триад">
+              <thead><tr><th>8</th><th>Триада</th></tr></thead>
+              <tbody id="triad-table-body"></tbody>
+            </table>
+          </div>
+          <div>
+            <table class="ref-table" aria-label="Таблица тетрад">
+              <thead><tr><th>16</th><th>Тетрада</th></tr></thead>
+              <tbody id="tetrad-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--space-md); padding:10px; background:var(--surface-container); border-radius:var(--rounded); font-size:0.84rem;">
+          <strong>Двоичное сложение:</strong><br>
+          <span class="mono-chip">0+0=0</span> · <span class="mono-chip">0+1=1</span> · <span class="mono-chip">1+1=10₂</span> · <span class="mono-chip">1+1+1=11₂</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 3: OZP TRAP DETECTIVE                                -->
+    <!-- ========================================================= -->
+    <section id="panel-detective" class="arena-grid hidden-panel" aria-label="Режим 3: Детектив ловушек ОЗП">
+      <div class="cartoon-card accent-teal card-wrapper">
+        <div class="card-header-row">
+          <div>
+            <h2 class="section-title">Детектив ловушек ОЗП</h2>
+            <span class="field-label" id="detective-subtitle">Дело 1 из 7 · Расследование решения</span>
+          </div>
+          <span class="level-tag level-B" id="detective-level-tag">Уровень B</span>
+        </div>
+
+        <div class="stage-pills" id="detective-case-pills" role="group" aria-label="Дела детектива"></div>
+
+        <div id="detective-case-body"></div>
+      </div>
+
+      <!-- Mode 3 Right Helper: Interactive Hartley & Volume Calculator -->
+      <aside class="cartoon-card accent-gold">
+        <div class="card-header-row">
+          <h3 class="subhead" style="margin:0">Калькулятор Хартли</h3>
+          <span class="level-tag level-C">N = 2ⁱ · I = K · i</span>
+        </div>
+
+        <div class="calc-result-banner">
+          <div style="font-family:var(--font-label); font-size:0.75rem; color:var(--primary-container);">ИНФОРМАЦИОННЫЙ ОБЪЁМ I</div>
+          <div class="calc-big-num" id="calc-res-main">900 бит</div>
+          <div id="calc-res-sub" style="font-family:var(--font-label); font-size:0.82rem; color:var(--primary-container); margin-top:4px;">
+            112.5 байт · 0.1099 Кбайт
+          </div>
+          <div id="calc-res-formula" style="font-family:var(--font-label); font-size:0.8rem; color:var(--gold-bright); margin-top:6px;">
+            i = 6 бит (2⁵=32 &lt; 33 ≤ 64=2⁶)
+          </div>
+        </div>
+
+        <div style="display:grid; gap:12px;">
+          <div class="field-group">
+            <label class="field-label" for="calc-n">Мощность алфавита N (символов)</label>
+            <input id="calc-n" class="text-input" type="number" min="2" max="65536" value="33" oninput="updateHartleyCalc()">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="calc-k">Количество символов K (включая пробелы)</label>
+            <input id="calc-k" class="text-input" type="number" min="1" max="1000000" value="150" oninput="updateHartleyCalc()">
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn btn-ghost" onclick="loadCalcPreset(33, 150)" style="min-height:36px; padding:4px 10px; font-size:0.78rem;">Русский (33, 150)</button>
+            <button type="button" class="btn btn-ghost" onclick="loadCalcPreset(64, 512)" style="min-height:36px; padding:4px 10px; font-size:0.78rem;">Клуб №1 (64, 512)</button>
+            <button type="button" class="btn btn-ghost" onclick="loadCalcPreset(20, 3072)" style="min-height:36px; padding:4px 10px; font-size:0.78rem;">Клуб №3 (20, 3072)</button>
+            <button type="button" class="btn btn-ghost" onclick="loadCalcPreset(256, 10240)" style="min-height:36px; padding:4px 10px; font-size:0.78rem;">4×40×64 (256, 10240)</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Kazakh Ornament Divider -->
+    <div class="ornament-divider" aria-hidden="true">
+      <div class="ornament-line"></div>
+      <svg width="76" height="28" viewBox="0 0 76 28" xmlns="http://www.w3.org/2000/svg">
+        <path d="M38 24 L38 11 C38 4, 28 3, 24 8 C20 13, 26 18, 31 15 C33 14, 31 11, 29 11" fill="none" stroke="var(--gold-deep)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M38 24 L38 11 C38 4, 48 3, 52 8 C56 13, 50 18, 45 15 C43 14, 45 11, 47 11" fill="none" stroke="var(--gold-deep)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="10" cy="14" r="3" fill="var(--primary)" />
+        <circle cx="66" cy="14" r="3" fill="var(--primary)" />
+      </svg>
+      <div class="ornament-line"></div>
+    </div>
+
+    <!-- Bottom Reference Bento Grid (Always visible below) -->
+    <section aria-label="Мини-шпаргалка Дня 2 ОЗП">
+      <h2 class="section-title" style="margin-bottom:var(--space-md);">Мини-шпаргалка Дня 2 и анти-ловушки ОЗП</h2>
+      <div class="bento-grid">
+        <article class="cheat-card">
+          <h3 class="subhead">1. Системы счисления</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant)">
+            Максимальная цифра в системе <span class="mono-chip">q</span> равна <span class="mono-chip">q − 1</span> (в 8-ричной нет 8 и 9; запись «158₈» неверна). 16-ричные буквы: <span class="mono-chip">A=10, B=11, C=12, D=13, E=14, F=15</span>. Разряды нумеруются справа налево с <strong>0</strong>.
+          </p>
+        </article>
+        <article class="cheat-card gold-top">
+          <h3 class="subhead">2. Быстрые переводы</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant)">
+            При делении на <span class="mono-chip">q</span> остатки читаем <strong>снизу вверх</strong>. Разбиение на триады (3 бита) и тетрады (4 бита) выполняем <strong>справа налево</strong>, недостающие нули дописываем слева. Перевод <span class="mono-chip">8 ↔ 16</span> — только через двоичную!
+          </p>
+        </article>
+        <article class="cheat-card navy-top">
+          <h3 class="subhead">3. Алфавитный подход</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant)">
+            <span class="mono-chip">N = 2ⁱ</span> (если <span class="mono-chip">N</span> не степень двойки, <span class="mono-chip">i</span> округляем <strong>вверх</strong>: для 33 букв — 6 бит). <span class="mono-chip">I = K · i</span> (не <span class="mono-chip">K · N</span>!). <span class="mono-chip">1 байт = 8 бит</span>, <span class="mono-chip">1 Кбайт = 1024 байт</span>. Пробел и знаки — тоже символы.
+          </p>
+        </article>
+        <article class="cheat-card">
+          <h3 class="subhead">4. Шифры и условие Фано</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant)">
+            Цезарь: шифрование <span class="mono-chip">+k</span>, дешифрование <span class="mono-chip">−k</span> по кругу (33 буквы, <strong>Ё № 7</strong>). Атбаш: <span class="mono-chip">n ↔ 34 − n</span>. Условие Фано: ни один код не является началом другого — гарантия однозначного декодирования.
+          </p>
+        </article>
+      </div>
+      <p style="margin:var(--space-md) 0 0; font-size:0.8rem; color:var(--on-surface-variant);">
+        Источник учебного содержания: Конспект для педагога «Подготовка к ОЗП · Информатика · День 2 из 14: Системы счисления, измерение информации и шифрование» (по спецификации ОЗП с 2026 года).
+      </p>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA: STRICTLY GROUNDED IN DAY 2 SOURCE MATERIAL
+    // =========================================================================
+    const RUS_ALPHABET = [
+      `А`, `Б`, `В`, `Г`, `Д`, `Е`, `Ё`, `Ж`, `З`, `И`, `Й`,
+      `К`, `Л`, `М`, `Н`, `О`, `П`, `Р`, `С`, `Т`, `У`, `Ф`,
+      `Х`, `Ц`, `Ч`, `Ш`, `Щ`, `Ъ`, `Ы`, `Ь`, `Э`, `Ю`, `Я`
+    ];
+
+    const CRYPTO_MISSIONS = [
+      {
+        id: `c1`,
+        type: `caesar_decode`,
+        level: `B`,
+        title: `Задание 6 ОЗП: Перехват шифровки Цезаря`,
+        prompt: `Сообщение «ДГМХ» зашифровано шифром Цезаря с ключом k = 3 (33-буквенный алфавит, сдвиг вперёд). Какое слово было зашифровано?`,
+        cipherText: `ДГМХ`,
+        key: 3,
+        options: [`ЖЁПШ`, `ГВЛФ`, `БАЙТ`, `БИТЫ`],
+        answerIndex: 2,
+        explanation: `Дешифруем сдвигом на 3 назад: Д (5) → 2 = Б; Г (4) → 1 = А; М (14) → 11 = Й; Х (23) → 20 = Т. Ответ: БАЙТ.`,
+        trapNote: `Ловушки ОЗП: «ЖЁПШ» — сдвинули вперёд (+3), т. е. зашифровали повторно; «ГВЛФ» — использовали неверный ключ 1.`
+      },
+      {
+        id: `c2`,
+        type: `caesar_encode`,
+        level: `B`,
+        title: `Цикличность алфавита (кольцо Я → А)`,
+        prompt: `Зашифруйте буквосочетание «ЮЯ» шифром Цезаря с ключом k = +3 (сдвиг вперёд по 33-буквенному кольцу). Введите две заглавные буквы.`,
+        cipherText: `ЮЯ`,
+        key: 3,
+        expectedAnswer: `БВ`,
+        explanation: `Ю (32) + 3 = 35 − 33 = 2 (Б); Я (33) + 3 = 36 − 33 = 3 (В). Ответ: БВ.`,
+        trapNote: `При выходе за 33 вычитаем 33 (алфавит замкнут в кольцо: после Я идёт А).`
+      },
+      {
+        id: `c3`,
+        type: `atbash_decode`,
+        level: `A`,
+        title: `Шифр Атбаш: Зеркальная замена`,
+        prompt: `Расшифруйте шифротекст «ЫРТ», полученный зеркальной заменой Атбаш (формула n ↔ 34 − n для 33 букв).`,
+        cipherText: `ЫРТ`,
+        expectedAnswer: `ДОМ`,
+        explanation: `Ы (29) → 34 − 29 = 5 (Д); Р (18) → 34 − 18 = 16 (О); Т (20) → 34 − 20 = 14 (М). Ответ: ДОМ.`,
+        trapNote: `Шифр Атбаш симметричен: шифрование и дешифрование выполняются одной и той же формулой 34 − n.`
+      },
+      {
+        id: `c4`,
+        type: `table_transposition`,
+        level: `B`,
+        title: `Табличный шифр (перестановка 3 × 4)`,
+        prompt: `Текст записали в таблицу из 4 столбцов по строкам, а затем выписали по столбцам и получили шифротекст «ЗТНААНЩДЫИАХ». Восстановите исходное словосочетание (слитно, заглавными буквами).`,
+        cipherText: `ЗТНААНЩДЫИАХ`,
+        cols: 4,
+        rows: 3,
+        expectedAnswer: `ЗАЩИТАДАННЫХ`,
+        explanation: `Разбиваем 12 букв на 4 столбца по 3 буквы: ЗТН | ААН | ЩДЫ | ИАХ. Читаем по строкам: З-А-Щ-И / Т-А-Д-А / Н-Н-Ы-Х → ЗАЩИТАДАННЫХ.`,
+        trapNote: `При дешифровании табличного шифра текст делят на группы по числу строк, записывают в столбцы и читают по строкам.`
+      },
+      {
+        id: `c5`,
+        type: `fano_check`,
+        level: `C`,
+        title: `Задание 7 ОЗП: Проверка условия Фано`,
+        prompt: `Для кодирования букв используют неравномерный двоичный код. В каком наборе кодов выполняется условие Фано (однозначное декодирование)?`,
+        options: [
+          `А — 0, Б — 01, В — 11`,
+          `А — 1, Б — 01, В — 001, Г — 000`,
+          `А — 10, Б — 101, В — 11`,
+          `А — 00, Б — 001, В — 11`
+        ],
+        answerIndex: 1,
+        conflicts: [
+          `Код «0» является началом «01» (010 можно прочитать неоднозначно).`,
+          ``,
+          `Код «10» является началом «101».`,
+          `Код «00» является началом «001».`
+        ],
+        explanation: `В наборе Б («1», «01», «001», «000») ни одно кодовое слово не является началом другого — условие Фано выполнено.`,
+        trapNote: `Ловушка: проверять только соседние коды или коды одинаковой длины — нужно сравнивать каждую пару.`
+      },
+      {
+        id: `c6`,
+        type: `fano_decode`,
+        level: `C`,
+        title: `Декодирование по префиксному дереву Фано`,
+        prompt: `Дана таблица: А = 0, Б = 10, В = 110, Г = 111. Расшифруйте последовательность 0101100111 (используйте интерактивный разделитель или введите слово).`,
+        bits: `0101100111`,
+        codeTable: [
+          { letter: `А`, code: `0` },
+          { letter: `Б`, code: `10` },
+          { letter: `В`, code: `110` },
+          { letter: `Г`, code: `111` }
+        ],
+        expectedAnswer: `АБВАГ`,
+        explanation: `Отделяем кодовые слова слева направо: 0 | 10 | 110 | 0 | 111 → А Б В А Г.`,
+        trapNote: `Благодаря условию Фано сообщение декодируется единственным способом без разделителей.`
+      }
+    ];
+
+    const BLITZ_TASKS = [
+      {
+        id: `b1`,
+        level: `A`,
+        topic: `10 → 2`,
+        question: `Переведите число 38₁₀ в двоичную систему счисления.`,
+        options: [`11001₂`, `100110₂`, `100101₂`, `110010₂`],
+        answerIndex: 1,
+        explanation: `38 = 32 + 4 + 2 → 100110₂.`,
+        trap: `Ловушка: 11001₂ = 25₁₀ (остатки прочитаны сверху вниз!); 100101₂ = 37₁₀ (ошибка на 1).`
+      },
+      {
+        id: `b2`,
+        level: `A`,
+        topic: `2 → 10`,
+        question: `Чему равно число 110101₂ в десятичной системе счисления?`,
+        options: [`43`, `35`, `53`, `106`],
+        answerIndex: 2,
+        explanation: `1·32 + 1·16 + 0·8 + 1·4 + 0·2 + 1·1 = 53.`,
+        trap: `Ловушка: 106 получается, если пронумеровать разряды с 1, а не с 0 (результат удваивается).`
+      },
+      {
+        id: `b3`,
+        level: `B`,
+        topic: `16 → 8 (мост)`,
+        question: `Переведите число 3D₁₆ в восьмеричную систему счисления.`,
+        options: [`61₈`, `75₈`, `315₈`, `73₈`],
+        answerIndex: 1,
+        explanation: `3 → 0011, D → 1101 ⇒ 00111101₂. По триадам справа: 000 | 111 | 101 → 75₈.`,
+        trap: `Ловушка: 61 — десятичное значение числа 3D₁₆; 315 — ошибочный перевод «цифра в цифру».`
+      },
+      {
+        id: `b4`,
+        level: `B`,
+        topic: `Сравнение`,
+        question: `Какое из следующих чисел является наибольшим?`,
+        options: [`1101011₂`, `155₈`, `6C₁₆`, `106₁₀`],
+        answerIndex: 1,
+        explanation: `1101011₂ = 107; 155₈ = 64 + 40 + 5 = 109; 6C₁₆ = 96 + 12 = 108; 106₁₀. Наибольшее — 155₈.`,
+        trap: `Сравнивать числа по количеству цифр нельзя — нужно перевести все в одну систему.`
+      },
+      {
+        id: `b5`,
+        level: `A`,
+        topic: `10 → 8`,
+        question: `Переведите число 75₁₀ в восьмеричную систему счисления.`,
+        options: [`311₈`, `113₈`, `103₈`, `115₈`],
+        answerIndex: 1,
+        explanation: `75 : 8 = 9 (ост. 3), 9 : 8 = 1 (ост. 1), 1 : 8 = 0 (ост. 1). Снизу вверх: 113₈.`,
+        trap: `Ловушка: 311₈ — остатки записаны сверху вниз.`
+      },
+      {
+        id: `b6`,
+        level: `B`,
+        topic: `10 → 16`,
+        question: `Переведите число 2024₁₀ в шестнадцатеричную систему счисления.`,
+        options: [`8E7₁₆`, `7148₁₆`, `7E8₁₆`, `7D8₁₆`],
+        answerIndex: 2,
+        explanation: `2024:16 = 126 (ост. 8), 126:16 = 7 (ост. 14 = E), 7:16 = 0 (ост. 7). Ответ: 7E8₁₆.`,
+        trap: `Остатки 10–15 заменяются буквами A–F (14 = E), запись «7148» неверна.`
+      },
+      {
+        id: `b7`,
+        level: `B`,
+        topic: `16 → 10`,
+        question: `Переведите число 2AF₁₆ в десятичную систему счисления.`,
+        options: [`687`, `677`, `587`, `703`],
+        answerIndex: 0,
+        explanation: `2·16² + 10·16¹ + 15·16⁰ = 512 + 160 + 15 = 687.`,
+        trap: `Помните: A = 10, F = 15, правый разряд умножается на 16⁰ = 1.`
+      },
+      {
+        id: `b8`,
+        level: `B`,
+        topic: `Триады 2 → 8`,
+        question: `Переведите 1101011₂ в восьмеричную систему методом триад.`,
+        options: [`651₈`, `153₈`, `143₈`, `155₈`],
+        answerIndex: 1,
+        explanation: `Делим справа налево: 001 | 101 | 011 → 1 | 5 | 3 = 153₈.`,
+        trap: `Ловушка: начинать группировку слева направо (тогда получают 65... вместо 153₈).`
+      },
+      {
+        id: `b9`,
+        level: `B`,
+        topic: `Тетрады 2 → 16`,
+        question: `Переведите 1101011₂ в шестнадцатеричную систему методом тетрад.`,
+        options: [`D6₁₆`, `6A₁₆`, `6B₁₆`, `7B₁₆`],
+        answerIndex: 2,
+        explanation: `Делим справа по 4 бита: 0110 | 1011 → 6 | B = 6B₁₆.`,
+        trap: `1011₂ = 8 + 2 + 1 = 11 = B (а не A=10).`
+      },
+      {
+        id: `b10`,
+        level: `B`,
+        topic: `16 → 8 (мост)`,
+        question: `Переведите число A5₁₆ в восьмеричную систему счисления.`,
+        options: [`165₈`, `105₈`, `245₈`, `254₈`],
+        answerIndex: 2,
+        explanation: `A → 1010, 5 → 0101 ⇒ 10100101₂. По триадам справа: 010 | 100 | 101 → 245₈.`,
+        trap: `Ловушка: 165 — это десятичное значение числа A5₁₆.`
+      },
+      {
+        id: `b11`,
+        level: `C`,
+        topic: `8 → 16 (мост)`,
+        question: `Переведите число 357₈ в шестнадцатеричную систему счисления.`,
+        options: [`357₁₆`, `EF₁₆`, `DF₁₆`, `239₁₆`],
+        answerIndex: 1,
+        explanation: `3→011, 5→101, 7→111 ⇒ 011101111₂. По тетрадам справа: 1110 | 1111 → EF₁₆.`,
+        trap: `239 — это десятичное значение; 8 ↔ 16 нельзя переводить цифра в цифру.`
+      },
+      {
+        id: `b12`,
+        level: `B`,
+        topic: `Двоичная арифметика`,
+        question: `Вычислите сумму в двоичной системе: 1011₂ + 110₂.`,
+        options: [`1111₂`, `10001₂`, `10011₂`, `10000₂`],
+        answerIndex: 1,
+        explanation: `Складываем по разрядам: 1+0=1, 1+1=10 (0 пишем, 1 переносим), 0+1+1=10, 1+1=10 ⇒ 10001₂. Проверка: 11 + 6 = 17.`,
+        trap: `Помните перенос в старший разряд при 1 + 1 = 10₂.`
+      },
+      {
+        id: `b13`,
+        level: `A`,
+        topic: `Правило q − 1`,
+        question: `Какая из приведённых записей чисел невозможна?`,
+        options: [`1011₂`, `2AF₁₆`, `158₈`, `3507₁₀`],
+        answerIndex: 2,
+        explanation: `Наибольшая цифра в системе с основанием q равна q − 1. В восьмеричной системе нет цифры 8 (максимум 7).`,
+        trap: `В тесте ОЗП наличие цифры ≥ q — мгновенный признак неверного варианта.`
+      }
+    ];
+
+    const DETECTIVE_CASES = [
+      {
+        id: `d1`,
+        level: `B`,
+        title: `Дело №1 (Задание 5 ОЗП): Русский алфавит`,
+        statement: `Сообщение записано буквами русского алфавита (33 буквы) и содержит 150 символов. Найти информационный объём в битах.`,
+        steps: [
+          `Шаг 1: N = 33. Так как 2⁵ = 32, берём i = 5 бит на символ.`,
+          `Шаг 2: Количество символов K = 150.`,
+          `Шаг 3: I = K · i = 150 · 5 = 750 бит.`
+        ],
+        faultyStep: 0,
+        trapOptions: [
+          `Округлили вес символа i вниз до 5 бит вместо округления вверх до 6 бит`,
+          `Умножили K на N вместо K на i`,
+          `Забыли перевести биты в байты`,
+          `Разделили на 1000 вместо 1024`
+        ],
+        correctTrapIdx: 0,
+        answerOptions: [`750 бит`, `900 бит`, `4950 бит`, `150 байт`],
+        correctAnswerIdx: 1,
+        explanation: `2⁵ = 32 < 33 ≤ 64 = 2⁶ ⇒ наименьшее целое i = 6 бит. Тогда I = 150 · 6 = 900 бит.`
+      },
+      {
+        id: `d2`,
+        level: `B`,
+        title: `Дело №2 (Задание 8 ОЗП, Клуб №1): Биты и байты`,
+        statement: `Алфавит сообщения №1 имеет мощность N = 64 символа, длина сообщения K = 512 символов. Найти объём сообщения в байтах.`,
+        steps: [
+          `Шаг 1: N = 64 = 2⁶ ⇒ i = 6 бит.`,
+          `Шаг 2: I = K · i = 512 · 6 = 3072.`,
+          `Шаг 3: Ответ: информационный объём равен 3072 байт.`
+        ],
+        faultyStep: 2,
+        trapOptions: [
+          `Округлили i неверно`,
+          `Забыли перевести биты в байты (разделить на 8)`,
+          `Перепутали i и N`,
+          `Не учли пробелы`
+        ],
+        correctTrapIdx: 1,
+        answerOptions: [`384 байт`, `3072 байт`, `512 байт`, `4 Кбайт`],
+        correctAnswerIdx: 0,
+        explanation: `512 · 6 = 3072 бит. Переводим в байты: 3072 : 8 = 384 байт.`
+      },
+      {
+        id: `d3`,
+        level: `C`,
+        title: `Дело №3 (Задание 9 ОЗП, Клуб №2): Обратная задача`,
+        statement: `Сообщение №2 длиной K = 3072 символа имеет объём 1,5 Кбайт. Какое наибольшее количество символов N могло быть в алфавите?`,
+        steps: [
+          `Шаг 1: I = 1,5 · 1024 · 8 = 12 288 бит.`,
+          `Шаг 2: i = I : K = 12 288 : 3072 = 4 бит.`,
+          `Шаг 3: Так как i = 4, наибольшая мощность алфавита N = 4.`
+        ],
+        faultyStep: 2,
+        trapOptions: [
+          `Разделили на 1000 вместо 1024`,
+          `Перепутали вес символа i с мощностью алфавита N = 2ⁱ`,
+          `Умножили K на N`,
+          `Забыли умножить на 8 бит`
+        ],
+        correctTrapIdx: 1,
+        answerOptions: [`4`, `8`, `16`, `32`],
+        correctAnswerIdx: 2,
+        explanation: `Вес одного символа i = 4 бит, следовательно мощность алфавита N ≤ 2⁴ = 16 символов.`
+      },
+      {
+        id: `d4`,
+        level: `C`,
+        title: `Дело №4 (Задание 10 ОЗП, Клуб №3): Кбайты`,
+        statement: `Сообщение №3: N = 20 символов, 2 страницы по 32 строки, 48 символов в строке. Найти объём в Кбайтах.`,
+        steps: [
+          `Шаг 1: K = 2 · 32 · 48 = 3072 символа.`,
+          `Шаг 2: 2⁴ = 16 < 20 ≤ 32 = 2⁵ ⇒ i = 5 бит.`,
+          `Шаг 3: I = 3072 · 5 = 15 360 бит = 1920 байт.`,
+          `Шаг 4: Переводим в Кбайты: 1920 : 1000 = 1,92 Кбайт.`
+        ],
+        faultyStep: 3,
+        trapOptions: [
+          `Округлили i вниз до 4 бит`,
+          `Забыли перевести биты в байты`,
+          `Разделили байты на 1000 вместо 1024`,
+          `Не учли количество страниц`
+        ],
+        correctTrapIdx: 2,
+        answerOptions: [`1,5 Кбайт`, `1,875 Кбайт`, `15 Кбайт`, `1,92 Кбайт`],
+        correctAnswerIdx: 1,
+        explanation: `1 Кбайт = 1024 байт: 1920 : 1024 = 1,875 Кбайт.`
+      },
+      {
+        id: `d5`,
+        level: `B`,
+        title: `Дело №5 (Анти-ловушка 3.3): Формула объёма`,
+        statement: `Сообщение из 200 символов записано с помощью алфавита мощностью N = 16 символов. Найти информационный объём.`,
+        steps: [
+          `Шаг 1: N = 16 = 2⁴ ⇒ вес одного символа i = 4 бит.`,
+          `Шаг 2: Количество символов K = 200.`,
+          `Шаг 3: Объём I = K · N = 200 · 16 = 3200 бит.`
+        ],
+        faultyStep: 2,
+        trapOptions: [
+          `Умножили K на мощность N вместо веса символа i`,
+          `Ошиблись в степени двойки для 16`,
+          `Разделили на 1000`,
+          `Посчитали в байтах вместо бит`
+        ],
+        correctTrapIdx: 0,
+        answerOptions: [`800 бит`, `3200 бит`, `400 бит`, `1600 бит`],
+        correctAnswerIdx: 0,
+        explanation: `Объём равен I = K · i, а не K · N! Правильно: 200 · 4 = 800 бит (= 100 байт).`
+      },
+      {
+        id: `d6`,
+        level: `A`,
+        title: `Дело №6 (Анти-ловушка 3): Пробелы и знаки`,
+        statement: `В однобайтовой кодировке (N = 256, i = 8 бит) записано сообщение: «КОД ОЗП!». Найти его информационный объём в битах.`,
+        steps: [
+          `Шаг 1: Для N = 256 вес символа i = 8 бит.`,
+          `Шаг 2: Считаем буквы в сообщении «КОД ОЗП!»: всего 6 букв (K = 6).`,
+          `Шаг 3: Объём I = 6 · 8 = 48 бит.`
+        ],
+        faultyStep: 1,
+        trapOptions: [
+          `Взяли неверную кодировку`,
+          `Пропустили пробел и восклицательный знак — они тоже символы`,
+          `Перепутали 8 бит и 8 байт`,
+          `Округлили i вверх`
+        ],
+        correctTrapIdx: 1,
+        answerOptions: [`48 бит`, `56 бит`, `64 бит`, `8 байт = 32 бит`],
+        correctAnswerIdx: 2,
+        explanation: `Пробел и «!» также кодируются: в строке «КОД ОЗП!» ровно K = 8 символов. I = 8 · 8 = 64 бит.`
+      },
+      {
+        id: `d7`,
+        level: `C`,
+        title: `Дело №7 (Задача 3.3): Формула Хартли в обратном расчёте`,
+        statement: `Сообщение из 2048 символов занимает 1,25 Кбайт. Какова максимальная мощность алфавита N?`,
+        steps: [
+          `Шаг 1: I = 1,25 · 1024 · 8 = 10 240 бит.`,
+          `Шаг 2: i = 10 240 : 2048 = 5 бит на символ.`,
+          `Шаг 3: По формуле Хартли мощность алфавита N = i · 2 = 5 · 2 = 10 символов.`
+        ],
+        faultyStep: 2,
+        trapOptions: [
+          `Неправильно перевели Кбайты в биты`,
+          `Вместо возведения 2ⁱ умножили i на 2`,
+          `Поделили K на I вместо I на K`,
+          `Забыли учесть пробелы`
+        ],
+        correctTrapIdx: 1,
+        answerOptions: [`10`, `25`, `32`, `64`],
+        correctAnswerIdx: 2,
+        explanation: `По формуле Хартли N = 2ⁱ: при i = 5 бит максимальная мощность алфавита N = 2⁵ = 32 символа.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeMode: `crypto`,
+      xp: 0,
+      streak: 0,
+      bestStreak: 0,
+      solvedIds: [],
+      cryptoStage: 0,
+      blitzIdx: 0,
+      blitzMode: `practice`,
+      blitzBestScore: 0,
+      detectiveCaseIdx: 0,
+      soundEnabled: true
+    };
+
+    // Transient UI states
+    let blitzTimerId = null;
+    let blitzSecondsLeft = 60;
+    let blitzSessionScore = 0;
+    let blitzAnsweredCurrent = false;
+    let cryptoAnsweredCurrent = false;
+    let fanoSplits = {}; // index -> boolean
+    let detectiveStepFound = false;
+    let detectiveSelectedTrap = null;
+    let detectiveFinishedCase = false;
+    let bitStates = [0, 0, 0, 0, 0, 0, 0]; // 64, 32, 16, 8, 4, 2, 1
+
+    // Audio Synthesizer (Web Audio API - zero external files)
+    let audioCtx = null;
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === `ok`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === `err`) {
+          osc.type = `sawtooth`;
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        }
+      } catch (e) { /* Ignore audio block */ }
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeMode: appState.activeMode,
+            xp: appState.xp,
+            streak: appState.streak,
+            bestStreak: appState.bestStreak,
+            solvedIds: appState.solvedIds,
+            cryptoStage: appState.cryptoStage,
+            blitzIdx: appState.blitzIdx,
+            blitzMode: appState.blitzMode,
+            blitzBestScore: appState.blitzBestScore,
+            detectiveCaseIdx: appState.detectiveCaseIdx,
+            soundEnabled: appState.soundEnabled
+          });
+        }
+      } catch (e) { /* Safe fallback */ }
+    }
+
+    function markSolved(id, xpBonus) {
+      if (!appState.solvedIds.includes(id)) {
+        appState.solvedIds.push(id);
+        appState.xp += xpBonus;
+      } else {
+        appState.xp += Math.round(xpBonus / 3);
+      }
+      appState.streak += 1;
+      if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+      updateHud();
+      saveAppState();
+    }
+
+    function registerMiss() {
+      appState.streak = 0;
+      updateHud();
+      saveAppState();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateHud() {
+      const xpEl = document.getElementById(`hud-xp`);
+      const streakEl = document.getElementById(`hud-streak`);
+      const solvedEl = document.getElementById(`hud-solved`);
+      if (xpEl) xpEl.textContent = String(appState.xp);
+      if (streakEl) streakEl.textContent = String(appState.streak);
+      if (solvedEl) solvedEl.textContent = `${appState.solvedIds.length}/26`;
+
+      const cCount = CRYPTO_MISSIONS.filter(m => appState.solvedIds.includes(m.id)).length;
+      const bCount = BLITZ_TASKS.filter(t => appState.solvedIds.includes(t.id)).length;
+      const dCount = DETECTIVE_CASES.filter(d => appState.solvedIds.includes(d.id)).length;
+
+      const bc = document.getElementById(`badge-crypto`);
+      const bb = document.getElementById(`badge-blitz`);
+      const bd = document.getElementById(`badge-detective`);
+      if (bc) bc.textContent = `${cCount}/${CRYPTO_MISSIONS.length}`;
+      if (bb) bb.textContent = `${bCount}/${BLITZ_TASKS.length}`;
+      if (bd) bd.textContent = `${dCount}/${DETECTIVE_CASES.length}`;
+
+      const soundLbl = document.getElementById(`sound-label`);
+      if (soundLbl) soundLbl.textContent = appState.soundEnabled ? `Звук: вкл` : `Звук: выкл`;
+    }
+
+    // =========================================================================
+    // GLOBAL ACTIONS (HOISTED FUNCTIONS FOR ONCLICK/ONINPUT)
+    // =========================================================================
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateHud();
+      saveAppState();
+      if (appState.soundEnabled) playTone(`click`);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Точно сбросить?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Сбросить`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Сбросить`;
+
+      appState.xp = 0;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.solvedIds = [];
+      appState.cryptoStage = 0;
+      appState.blitzIdx = 0;
+      appState.blitzBestScore = 0;
+      appState.detectiveCaseIdx = 0;
+      stopBlitzTimer();
+      saveAppState();
+      updateHud();
+      renderCryptoMode();
+      renderBlitzMode();
+      renderDetectiveMode();
+    }
+
+    function exportProgressReport() {
+      const cDone = CRYPTO_MISSIONS.filter(m => appState.solvedIds.includes(m.id)).length;
+      const bDone = BLITZ_TASKS.filter(t => appState.solvedIds.includes(t.id)).length;
+      const dDone = DETECTIVE_CASES.filter(d => appState.solvedIds.includes(d.id)).length;
+      const report = [
+        `ОТЧЁТ ПО ТРЕНАЖЁРУ ОЗП · ИНФОРМАТИКА · ДЕНЬ 2 ИЗ 14`,
+        `Тема: Системы счисления, измерение информации и шифрование`,
+        `----------------------------------------------------------`,
+        `Набрано XP: ${appState.xp}`,
+        `Лучшая серия верных ответов: ${appState.bestStreak}`,
+        `Всего решено уникальных заданий: ${appState.solvedIds.length} из 26`,
+        `- Режим 1 (Криптографический квест): ${cDone} из ${CRYPTO_MISSIONS.length}`,
+        `- Режим 2 (Блиц-спринт 2-8-10-16): ${bDone} из ${BLITZ_TASKS.length} (Рекорд блица: ${appState.blitzBestScore})`,
+        `- Режим 3 (Детектив ловушек ОЗП): ${dDone} из ${DETECTIVE_CASES.length}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `OZP_Day2_Report.txt`
+        });
+      }
+    }
+
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      const modes = [`crypto`, `blitz`, `detective`];
+      modes.forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (tab) tab.classList.toggle(`active`, m === mode);
+        if (panel) panel.classList.toggle(`hidden-panel`, m !== mode);
+      });
+      if (mode !== `blitz`) stopBlitzTimer();
+      saveAppState();
+      playTone(`click`);
+    }
+
+    // =========================================================================
+    // MODE 1: CRYPTOGRAPHIC QUEST
+    // =========================================================================
+    function renderAlphabetGrid() {
+      const grid = document.getElementById(`crypto-alphabet-grid`);
+      if (!grid) return;
+      grid.innerHTML = RUS_ALPHABET.map((ch, idx) => {
+        const num = idx + 1;
+        const yoCls = ch === `Ё` ? ` highlight-yo` : ``;
+        return `<button type="button" class="alpha-cell${yoCls}" onclick="inspectLetter(${idx})"><span class="a-let">${ch}</span><span class="a-num">${num}</span></button>`;
+      }).join(``);
+    }
+
+    function inspectLetter(idx) {
+      const grid = document.getElementById(`crypto-alphabet-grid`);
+      if (grid) {
+        const btns = grid.querySelectorAll(`.alpha-cell`);
+        btns.forEach((b, i) => b.classList.toggle(`selected`, i === idx));
+      }
+      const n = idx + 1;
+      const ch = RUS_ALPHABET[idx];
+      const atbashNum = 34 - n;
+      const atbashCh = RUS_ALPHABET[atbashNum - 1];
+      const plus3Num = ((n - 1 + 3) % 33) + 1;
+      const plus3Ch = RUS_ALPHABET[plus3Num - 1];
+      const minus3Num = ((n - 1 - 3 + 33) % 33) + 1;
+      const minus3Ch = RUS_ALPHABET[minus3Num - 1];
+
+      const box = document.getElementById(`alpha-inspector`);
+      if (box) {
+        box.innerHTML = `<strong>${ch} (№ ${n})</strong> · Цезарь +3: <strong>${plus3Ch} (${plus3Num})</strong> · Цезарь −3: <strong>${minus3Ch} (${minus3Num})</strong> · Атбаш: <strong>${atbashCh} (${atbashNum})</strong>`;
+      }
+      playTone(`click`);
+    }
+
+    function applyCaesar(word, k) {
+      const clean = word.toUpperCase().replace(/[^А-ЯЁ]/g, ``);
+      return clean.split(``).map(ch => {
+        const idx = RUS_ALPHABET.indexOf(ch);
+        if (idx === -1) return ch;
+        const shifted = ((idx + k) % 33 + 33) % 33;
+        return RUS_ALPHABET[shifted];
+      }).join(``);
+    }
+
+    function applyAtbash(word) {
+      const clean = word.toUpperCase().replace(/[^А-ЯЁ]/g, ``);
+      return clean.split(``).map(ch => {
+        const idx = RUS_ALPHABET.indexOf(ch);
+        if (idx === -1) return ch;
+        return RUS_ALPHABET[32 - idx];
+      }).join(``);
+    }
+
+    function updateCipherSandbox() {
+      const wordEl = document.getElementById(`sandbox-word`);
+      const methodEl = document.getElementById(`sandbox-method`);
+      const keyEl = document.getElementById(`sandbox-key`);
+      const keyWrap = document.getElementById(`sandbox-key-wrap`);
+      const outEl = document.getElementById(`sandbox-output`);
+      if (!wordEl || !methodEl || !keyEl || !outEl) return;
+
+      const method = methodEl.value;
+      if (keyWrap) keyWrap.style.display = method === `caesar` ? `flex` : `none`;
+
+      const clean = wordEl.value.toUpperCase().replace(/[^А-ЯЁ]/g, ``);
+      if (!clean) {
+        outEl.textContent = `Введите русские буквы (А–Я, Ё)`;
+        return;
+      }
+      const k = parseInt(keyEl.value, 10) || 0;
+      const result = method === `caesar` ? applyCaesar(clean, k) : applyAtbash(clean);
+      const trace = clean.split(``).map((ch, i) => {
+        const n1 = RUS_ALPHABET.indexOf(ch) + 1;
+        const n2 = RUS_ALPHABET.indexOf(result[i]) + 1;
+        return `${ch}(${n1})→${result[i]}(${n2})`;
+      }).join(` · `);
+      outEl.innerHTML = `<div style="font-size:1.05rem; margin-bottom:4px;">Результат: <strong>${result}</strong></div><div style="font-size:0.74rem; color:var(--primary-container);">${trace}</div>`;
+    }
+
+    function setCryptoStage(idx) {
+      appState.cryptoStage = idx;
+      cryptoAnsweredCurrent = false;
+      fanoSplits = {};
+      saveAppState();
+      renderCryptoMode();
+      playTone(`click`);
+    }
+
+    function renderCryptoMode() {
+      const pillsEl = document.getElementById(`crypto-stage-pills`);
+      const bodyEl = document.getElementById(`crypto-stage-body`);
+      const subEl = document.getElementById(`crypto-subtitle`);
+      const lvlEl = document.getElementById(`crypto-level-tag`);
+      if (!pillsEl || !bodyEl) return;
+
+      pillsEl.innerHTML = CRYPTO_MISSIONS.map((m, idx) => {
+        const isCurrent = idx === appState.cryptoStage;
+        const isSolved = appState.solvedIds.includes(m.id);
+        let cls = `stage-pill`;
+        if (isCurrent) cls += ` current`;
+        else if (isSolved) cls += ` solved`;
+        const icon = isSolved ? ` ✓` : ``;
+        return `<button type="button" class="${cls}" onclick="setCryptoStage(${idx})">Этап ${idx + 1}${icon}</button>`;
+      }).join(``);
+
+      const m = CRYPTO_MISSIONS[appState.cryptoStage] || CRYPTO_MISSIONS[0];
+      if (subEl) subEl.textContent = `Этап ${appState.cryptoStage + 1} из ${CRYPTO_MISSIONS.length} · ${m.title}`;
+      if (lvlEl) {
+        lvlEl.textContent = `Уровень ${m.level}`;
+        lvlEl.className = `level-tag level-${m.level}`;
+      }
+
+      let interactiveHtml = ``;
+
+      if (m.type === `caesar_decode` || m.type === `caesar_encode` || m.type === `atbash_decode`) {
+        const tiles = m.cipherText.split(``).map(ch => {
+          const num = RUS_ALPHABET.indexOf(ch) + 1;
+          return `<div class="letter-tile"><span class="char">${ch}</span><span class="idx">№ ${num}</span></div>`;
+        }).join(``);
+        interactiveHtml += `
+          <div class="cipher-box">
+            <div style="font-family:var(--font-label); font-size:0.78rem; color:var(--primary-container);">ИСХОДНЫЕ ПЛИТКИ ТЕКСТА:</div>
+            <div class="cipher-tiles">${tiles}</div>
+          </div>
+        `;
+      }
+
+      if (m.type === `table_transposition`) {
+        // Fill 3x4 grid visually by columns from cipherText so student can read rows!
+        const gridCols = [[], [], [], []];
+        for (let c = 0; c < 4; c++) {
+          for (let r = 0; r < 3; r++) {
+            gridCols[c][r] = m.cipherText[c * 3 + r];
+          }
+        }
+        let cellsHtml = ``;
+        for (let c = 1; c <= 4; c++) cellsHtml += `<div class="trans-head">Ст.${c}</div>`;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            cellsHtml += `<div class="trans-cell">${gridCols[c][r]}</div>`;
+          }
+        }
+        interactiveHtml += `
+          <div class="cipher-box">
+            <div style="font-family:var(--font-label); font-size:0.78rem; color:var(--primary-container);">СТОЛБЦЫ ЗАПОЛНЕНЫ ИЗ «${m.cipherText}» (ПО 3 БУКВЫ В СТОЛБЕЦ):</div>
+            <div class="transposition-grid">${cellsHtml}</div>
+          </div>
+        `;
+      }
+
+      if (m.type === `caesar_decode` || m.type === `fano_check`) {
+        const letters = [`А`, `Б`, `В`, `Г`];
+        interactiveHtml += `<div class="options-grid">`;
+        m.options.forEach((opt, i) => {
+          interactiveHtml += `<button type="button" class="option-btn" id="crypto-opt-${i}" onclick="answerCryptoOption(${i})"><span class="opt-key">${letters[i]}</span><span>${opt}</span></button>`;
+        });
+        interactiveHtml += `</div>`;
+      } else if (m.type === `fano_decode`) {
+        const bitChars = m.bits.split(``);
+        let splitHtml = ``;
+        bitChars.forEach((b, i) => {
+          splitHtml += `<span class="bit-node">${b}</span>`;
+          if (i < bitChars.length - 1) {
+            const active = fanoSplits[i] ? ` active` : ``;
+            splitHtml += `<button type="button" class="split-gap${active}" id="fano-gap-${i}" onclick="toggleFanoGap(${i})" aria-label="Разделитель после бита ${i + 1}">|</button>`;
+          }
+        });
+        const decodedPreview = computeFanoPreview(m);
+        interactiveHtml += `
+          <div style="margin-bottom:var(--space-md);">
+            <div class="field-label" style="margin-bottom:6px;">Кодовая таблица: А=0 · Б=10 · В=110 · Г=111. Нажмите между битами, чтобы разделить коды:</div>
+            <div class="bit-splitter-row">${splitHtml}</div>
+            <div id="fano-preview" style="margin-top:8px; font-family:var(--font-label); font-weight:700; color:var(--primary);">${decodedPreview}</div>
+          </div>
+          <div class="input-row-end">
+            <div class="field-group" style="flex:1; min-width:180px;">
+              <label class="field-label" for="crypto-text-input">Расшифрованное слово</label>
+              <input id="crypto-text-input" class="text-input" type="text" placeholder="Введите слово..." value="">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkCryptoText()">Проверить ответ</button>
+          </div>
+        `;
+      } else {
+        interactiveHtml += `
+          <div class="input-row-end">
+            <div class="field-group" style="flex:1; min-width:180px;">
+              <label class="field-label" for="crypto-text-input">Ваш ответ (русские буквы)</label>
+              <input id="crypto-text-input" class="text-input" type="text" placeholder="Например: БАЙТ">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkCryptoText()">Проверить ответ</button>
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = `
+        <p style="margin:0 0 var(--space-md); font-weight:600; font-size:1.02rem;">${m.prompt}</p>
+        ${interactiveHtml}
+        <div id="crypto-feedback"></div>
+      `;
+    }
+
+    function computeFanoPreview(mission) {
+      const bits = mission.bits;
+      let segments = [];
+      let current = ``;
+      for (let i = 0; i < bits.length; i++) {
+        current += bits[i];
+        if (fanoSplits[i]) {
+          segments.push(current);
+          current = ``;
+        }
+      }
+      if (current) segments.push(current);
+      const map = { '0': `А`, '10': `Б`, '110': `В`, '111': `Г` };
+      const letters = segments.map(seg => map[seg] || `?`).join(``);
+      return `Разделение: ${segments.join(` | `)}  →  ${letters}`;
+    }
+
+    function toggleFanoGap(idx) {
+      fanoSplits[idx] = !fanoSplits[idx];
+      const gap = document.getElementById(`fano-gap-${idx}`);
+      if (gap) gap.classList.toggle(`active`, Boolean(fanoSplits[idx]));
+      const m = CRYPTO_MISSIONS[appState.cryptoStage];
+      const prev = document.getElementById(`fano-preview`);
+      if (prev && m) {
+        const text = computeFanoPreview(m);
+        prev.textContent = text;
+        const inp = document.getElementById(`crypto-text-input`);
+        const parts = text.split(`→`);
+        if (inp && parts[1] && !parts[1].includes(`?`)) {
+          inp.value = parts[1].trim();
+        }
+      }
+      playTone(`click`);
+    }
+
+    function showCryptoFeedback(isOk, title, msg, trap) {
+      const fb = document.getElementById(`crypto-feedback`);
+      if (!fb) return;
+      const nextBtn = appState.cryptoStage < CRYPTO_MISSIONS.length - 1
+        ? `<button type="button" class="btn btn-gold" style="margin-top:10px;" onclick="setCryptoStage(${appState.cryptoStage + 1})">Следующий этап →</button>`
+        : `<button type="button" class="btn btn-gold" style="margin-top:10px;" onclick="switchMode('blitz')">Перейти к Блиц-спринту →</button>`;
+
+      fb.innerHTML = `
+        <div class="feedback-box ${isOk ? `ok` : `err`}">
+          <div class="feedback-title">${title}</div>
+          <p style="margin:0 0 6px;">${msg}</p>
+          ${trap ? `<p style="margin:0; font-size:0.86rem; color:var(--on-surface-variant);"><strong>Важно для ОЗП:</strong> ${trap}</p>` : ``}
+          ${isOk ? nextBtn : ``}
+        </div>
+      `;
+    }
+
+    function answerCryptoOption(idx) {
+      const m = CRYPTO_MISSIONS[appState.cryptoStage];
+      if (!m) return;
+      for (let i = 0; i < m.options.length; i++) {
+        const b = document.getElementById(`crypto-opt-${i}`);
+        if (b) b.classList.remove(`correct`, `wrong`);
+      }
+      const clicked = document.getElementById(`crypto-opt-${idx}`);
+      if (idx === m.answerIndex) {
+        if (clicked) clicked.classList.add(`correct`);
+        markSolved(m.id, 30);
+        playTone(`ok`);
+        showCryptoFeedback(true, `Отлично! Этап пройден (+30 XP)`, m.explanation, m.trapNote);
+      } else {
+        if (clicked) clicked.classList.add(`wrong`);
+        registerMiss();
+        playTone(`err`);
+        const conflictHint = (m.conflicts && m.conflicts[idx]) ? m.conflicts[idx] : m.trapNote;
+        showCryptoFeedback(false, `Ловушка! Попробуйте другой вариант`, conflictHint, ``);
+      }
+    }
+
+    function checkCryptoText() {
+      const m = CRYPTO_MISSIONS[appState.cryptoStage];
+      const inp = document.getElementById(`crypto-text-input`);
+      if (!m || !inp) return;
+      const val = inp.value.trim().toUpperCase().replace(/\s+/g, ``);
+      if (!val) {
+        showCryptoFeedback(false, `Пустой ответ`, `Введите расшифрованное слово русскими заглавными буквами.`, ``);
+        return;
+      }
+      if (val === m.expectedAnswer) {
+        markSolved(m.id, 35);
+        playTone(`ok`);
+        showCryptoFeedback(true, `Блестяще! Шифр взломан (+35 XP)`, m.explanation, m.trapNote);
+      } else {
+        registerMiss();
+        playTone(`err`);
+        showCryptoFeedback(false, `Пока неверно`, `Получено «${val}». Проверьте нумерацию букв (не забудьте Ё № 7) и направление сдвига.`, m.trapNote);
+      }
+    }
+
+    // =========================================================================
+    // MODE 2: BLITZ-SPRINT 2-8-10-16
+    // =========================================================================
+    function renderTriadTetradTables() {
+      const triadBody = document.getElementById(`triad-table-body`);
+      const tetradBody = document.getElementById(`tetrad-table-body`);
+      if (triadBody) {
+        let rows = ``;
+        for (let i = 0; i < 8; i++) {
+          rows += `<tr onclick="highlightRefRow(this)" style="cursor:pointer;"><td>${i}</td><td>${i.toString(2).padStart(3, `0`)}</td></tr>`;
+        }
+        triadBody.innerHTML = rows;
+      }
+      if (tetradBody) {
+        let rows = ``;
+        for (let i = 0; i < 16; i++) {
+          rows += `<tr onclick="highlightRefRow(this)" style="cursor:pointer;"><td>${i.toString(16).toUpperCase()}</td><td>${i.toString(2).padStart(4, `0`)}</td></tr>`;
+        }
+        tetradBody.innerHTML = rows;
+      }
+    }
+
+    function highlightRefRow(tr) {
+      if (!tr || !tr.parentElement) return;
+      const wasActive = tr.classList.contains(`active-row`);
+      tr.parentElement.querySelectorAll(`tr`).forEach(r => r.classList.remove(`active-row`));
+      if (!wasActive) tr.classList.add(`active-row`);
+    }
+
+    function renderBitBuilder() {
+      const row = document.getElementById(`bit-pills-row`);
+      const summary = document.getElementById(`bit-builder-summary`);
+      if (!row) return;
+      const weights = [64, 32, 16, 8, 4, 2, 1];
+      row.innerHTML = weights.map((w, i) => {
+        const on = bitStates[i] === 1;
+        return `<button type="button" class="bit-toggle${on ? ` on` : ``}" onclick="toggleBit(${i})"><span class="b-pow">${w}</span><span class="b-val">${bitStates[i]}</span></button>`;
+      }).join(``);
+
+      const dec = weights.reduce((acc, w, i) => acc + (bitStates[i] ? w : 0), 0);
+      const binStr = bitStates.join(``).replace(/^0+(?=\d)/, ``);
+      if (summary) summary.textContent = `${binStr}₂ = ${dec}₁₀`;
+    }
+
+    function toggleBit(i) {
+      bitStates[i] = bitStates[i] ? 0 : 1;
+      renderBitBuilder();
+      playTone(`click`);
+    }
+
+    function resetBitBuilder() {
+      bitStates = [0, 0, 0, 0, 0, 0, 0];
+      renderBitBuilder();
+    }
+
+    function stopBlitzTimer() {
+      if (blitzTimerId) {
+        clearInterval(blitzTimerId);
+        blitzTimerId = null;
+      }
+    }
+
+    function setBlitzMode(mode) {
+      appState.blitzMode = mode;
+      stopBlitzTimer();
+      const btnP = document.getElementById(`btn-blitz-practice`);
+      const btnT = document.getElementById(`btn-blitz-timed`);
+      const track = document.getElementById(`blitz-timer-track`);
+      const timerTxt = document.getElementById(`blitz-timer-text`);
+
+      if (btnP) btnP.className = mode === `practice` ? `btn btn-primary` : `btn btn-ghost`;
+      if (btnT) btnT.className = mode === `timed` ? `btn btn-gold` : `btn btn-ghost`;
+
+      if (mode === `timed`) {
+        blitzSecondsLeft = 60;
+        blitzSessionScore = 0;
+        if (track) track.style.display = `block`;
+        updateBlitzTimerBar();
+        blitzTimerId = setInterval(() => {
+          blitzSecondsLeft -= 1;
+          updateBlitzTimerBar();
+          if (blitzSecondsLeft <= 0) {
+            stopBlitzTimer();
+            finishBlitzSprint();
+          }
+        }, 1000);
+      } else {
+        if (track) track.style.display = `none`;
+        if (timerTxt) timerTxt.textContent = `Режим тренировки · без таймера`;
+      }
+      saveAppState();
+      renderBlitzMode();
+    }
+
+    function updateBlitzTimerBar() {
+      const timerTxt = document.getElementById(`blitz-timer-text`);
+      const fill = document.getElementById(`blitz-timer-fill`);
+      const scoreTxt = document.getElementById(`blitz-score-text`);
+      if (timerTxt) timerTxt.textContent = `Осталось: ${blitzSecondsLeft} сек · Очки раунда: ${blitzSessionScore}`;
+      if (fill) fill.style.width = `${Math.max(0, (blitzSecondsLeft / 60) * 100)}%`;
+      if (scoreTxt) scoreTxt.textContent = `Рекорд блица: ${appState.blitzBestScore}`;
+    }
+
+    function finishBlitzSprint() {
+      if (blitzSessionScore > appState.blitzBestScore) {
+        appState.blitzBestScore = blitzSessionScore;
+        saveAppState();
+      }
+      const area = document.getElementById(`blitz-question-area`);
+      if (area) {
+        area.innerHTML = `
+          <div class="feedback-box ok" style="margin-top:0;">
+            <div class="feedback-title">Время вышло! Блиц-спринт завершён</div>
+            <p style="margin:0 0 10px;">Вы набрали <strong>${blitzSessionScore}</strong> очков за 60 секунд. Лучший рекорд: <strong>${appState.blitzBestScore}</strong>.</p>
+            <button type="button" class="btn btn-gold" onclick="setBlitzMode('timed')">Сыграть ещё раз</button>
+            <button type="button" class="btn btn-ghost" onclick="setBlitzMode('practice')" style="margin-left:8px;">Вернуться в тренировку</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderBlitzMode() {
+      const area = document.getElementById(`blitz-question-area`);
+      const progLbl = document.getElementById(`blitz-progress-label`);
+      const scoreTxt = document.getElementById(`blitz-score-text`);
+      if (!area) return;
+
+      if (appState.blitzIdx >= BLITZ_TASKS.length) appState.blitzIdx = 0;
+      const t = BLITZ_TASKS[appState.blitzIdx];
+      blitzAnsweredCurrent = false;
+
+      if (progLbl) progLbl.textContent = `Задание ${appState.blitzIdx + 1} из ${BLITZ_TASKS.length} · Тема: ${t.topic}`;
+      if (scoreTxt) scoreTxt.textContent = `Рекорд блица: ${appState.blitzBestScore}`;
+
+      const letters = [`А`, `Б`, `В`, `Г`];
+      const optsHtml = t.options.map((opt, i) => `
+        <button type="button" class="option-btn" id="blitz-opt-${i}" onclick="answerBlitz(${i})">
+          <span class="opt-key">${letters[i]}</span>
+          <span style="font-family:var(--font-label); font-size:1.05rem;">${opt}</span>
+        </button>
+      `).join(``);
+
+      area.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <span class="level-tag level-${t.level}">Уровень ${t.level}</span>
+          <span style="font-family:var(--font-label); font-size:0.78rem; color:var(--on-surface-variant);">
+            ${appState.solvedIds.includes(t.id) ? `✓ Уже решено` : `Новое задание`}
+          </span>
+        </div>
+        <p style="margin:0; font-size:1.15rem; font-weight:700; font-family:var(--font-headline);">${t.question}</p>
+        <div class="options-grid">${optsHtml}</div>
+        <div id="blitz-feedback"></div>
+      `;
+    }
+
+    function answerBlitz(idx) {
+      if (blitzAnsweredCurrent) return;
+      const t = BLITZ_TASKS[appState.blitzIdx];
+      if (!t) return;
+      blitzAnsweredCurrent = true;
+
+      const chosen = document.getElementById(`blitz-opt-${idx}`);
+      const right = document.getElementById(`blitz-opt-${t.answerIndex}`);
+      const fb = document.getElementById(`blitz-feedback`);
+      const isOk = idx === t.answerIndex;
+
+      if (isOk) {
+        if (chosen) chosen.classList.add(`correct`);
+        markSolved(t.id, 25);
+        playTone(`ok`);
+        if (appState.blitzMode === `timed`) {
+          blitzSessionScore += 10 + Math.min(appState.streak * 2, 10);
+          if (blitzSessionScore > appState.blitzBestScore) appState.blitzBestScore = blitzSessionScore;
+          updateBlitzTimerBar();
+        }
+      } else {
+        if (chosen) chosen.classList.add(`wrong`);
+        if (right) right.classList.add(`correct`);
+        registerMiss();
+        playTone(`err`);
+      }
+
+      if (fb) {
+        fb.innerHTML = `
+          <div class="feedback-box ${isOk ? `ok` : `err`}">
+            <div class="feedback-title">${isOk ? `Верно! (+25 XP)` : `Попались в ловушку!`}</div>
+            <p style="margin:0 0 6px;">${t.explanation}</p>
+            <p style="margin:0 0 10px; font-size:0.86rem; color:var(--on-surface-variant);"><strong>Ловушка ОЗП:</strong> ${t.trap}</p>
+            <button type="button" class="btn btn-primary" onclick="nextBlitzTask()">Следующее задание →</button>
+          </div>
+        `;
+      }
+    }
+
+    function nextBlitzTask() {
+      appState.blitzIdx = (appState.blitzIdx + 1) % BLITZ_TASKS.length;
+      saveAppState();
+      renderBlitzMode();
+      playTone(`click`);
+    }
+
+    // =========================================================================
+    // MODE 3: OZP TRAP DETECTIVE & HARTLEY CALCULATOR
+    // =========================================================================
+    function setDetectiveCase(idx) {
+      appState.detectiveCaseIdx = idx;
+      detectiveStepFound = false;
+      detectiveSelectedTrap = null;
+      detectiveFinishedCase = false;
+      saveAppState();
+      renderDetectiveMode();
+      playTone(`click`);
+    }
+
+    function renderDetectiveMode() {
+      const pills = document.getElementById(`detective-case-pills`);
+      const body = document.getElementById(`detective-case-body`);
+      const sub = document.getElementById(`detective-subtitle`);
+      const lvl = document.getElementById(`detective-level-tag`);
+      if (!pills || !body) return;
+
+      pills.innerHTML = DETECTIVE_CASES.map((c, idx) => {
+        const isCurrent = idx === appState.detectiveCaseIdx;
+        const isSolved = appState.solvedIds.includes(c.id);
+        let cls = `stage-pill`;
+        if (isCurrent) cls += ` current`;
+        else if (isSolved) cls += ` solved`;
+        return `<button type="button" class="${cls}" onclick="setDetectiveCase(${idx})">Дело ${idx + 1}${isSolved ? ` ✓` : ``}</button>`;
+      }).join(``);
+
+      const c = DETECTIVE_CASES[appState.detectiveCaseIdx] || DETECTIVE_CASES[0];
+      if (sub) sub.textContent = `Дело ${appState.detectiveCaseIdx + 1} из ${DETECTIVE_CASES.length} · ${c.title}`;
+      if (lvl) {
+        lvl.textContent = `Уровень ${c.level}`;
+        lvl.className = `level-tag level-${c.level}`;
+      }
+
+      const stepsHtml = c.steps.map((s, idx) => `
+        <button type="button" class="detective-step" id="det-step-${idx}" onclick="inspectDetectiveStep(${idx})">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="step-num-badge">Шаг ${idx + 1}</span>
+            <span style="font-weight:600;">${s.replace(/^Шаг \d+:\s*/, ``)}</span>
+          </div>
+          <span id="det-step-mark-${idx}" style="font-family:var(--font-label); font-size:0.8rem; font-weight:700;">Проверить</span>
+        </button>
+      `).join(``);
+
+      body.innerHTML = `
+        <div style="background:var(--surface-container); border-radius:var(--rounded); padding:var(--space-md); margin-bottom:var(--space-md);">
+          <div class="field-label" style="margin-bottom:4px;">УСЛОВИЕ ЗАДАЧИ:</div>
+          <p style="margin:0; font-weight:700;">${c.statement}</p>
+        </div>
+
+        <h3 class="subhead">1. Найдите шаг, в котором ученик допустил ошибку ОЗП:</h3>
+        <div class="step-list">${stepsHtml}</div>
+        <div id="detective-step-hint"></div>
+        <div id="detective-phase2" class="hidden-panel"></div>
+        <div id="detective-final-feedback"></div>
+      `;
+    }
+
+    function inspectDetectiveStep(idx) {
+      if (detectiveStepFound) return;
+      const c = DETECTIVE_CASES[appState.detectiveCaseIdx];
+      const stepBtn = document.getElementById(`det-step-${idx}`);
+      const mark = document.getElementById(`det-step-mark-${idx}`);
+      const hint = document.getElementById(`detective-step-hint`);
+      if (!c || !stepBtn) return;
+
+      if (idx === c.faultyStep) {
+        detectiveStepFound = true;
+        stepBtn.classList.add(`found-trap`);
+        if (mark) mark.textContent = `⚠ ЛОВУШКА НАЙДЕНА!`;
+        playTone(`ok`);
+        if (hint) {
+          hint.innerHTML = `
+            <div class="feedback-box ok" style="margin-top:8px;">
+              <div class="feedback-title">Верно! Ошибка именно в Шаге ${idx + 1}</div>
+              <p style="margin:0;">Теперь назовите тип ловушки и укажите правильный ответ задачи.</p>
+            </div>
+          `;
+        }
+        renderDetectivePhase2(c);
+      } else {
+        stepBtn.classList.add(`safe-checked`);
+        if (mark) mark.textContent = `✓ Здесь всё верно`;
+        playTone(`err`);
+        if (hint) {
+          hint.innerHTML = `
+            <div class="feedback-box err" style="margin-top:8px;">
+              <div class="feedback-title">В Шаге ${idx + 1} ошибки нет</div>
+              <p style="margin:0;">Проверьте вычисления в других шагах (вспомните округление i вверх, ÷ 8, ÷ 1024, пробелы).</p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function renderDetectivePhase2(c) {
+      const p2 = document.getElementById(`detective-phase2`);
+      if (!p2) return;
+      p2.classList.remove(`hidden-panel`);
+
+      const trapBtns = c.trapOptions.map((t, i) => `
+        <button type="button" class="option-btn" id="det-trap-${i}" onclick="selectDetectiveTrap(${i})">
+          <span class="opt-key">${i + 1}</span>
+          <span>${t}</span>
+        </button>
+      `).join(``);
+
+      const letters = [`А`, `Б`, `В`, `Г`];
+      const ansBtns = c.answerOptions.map((a, i) => `
+        <button type="button" class="option-btn" id="det-ans-${i}" onclick="submitDetectiveAnswer(${i})">
+          <span class="opt-key">${letters[i]}</span>
+          <span style="font-family:var(--font-label);">${a}</span>
+        </button>
+      `).join(``);
+
+      p2.innerHTML = `
+        <div style="margin-top:var(--space-md); padding-top:var(--space-md); border-top:2px dashed var(--outline-variant);">
+          <h3 class="subhead">2. Какая ловушка сработала в этом шаге?</h3>
+          <div class="options-grid" style="margin-bottom:var(--space-md);">${trapBtns}</div>
+
+          <h3 class="subhead">3. Выберите верный итоговый ответ задачи:</h3>
+          <div class="options-grid">${ansBtns}</div>
+        </div>
+      `;
+    }
+
+    function selectDetectiveTrap(idx) {
+      if (detectiveFinishedCase) return;
+      const c = DETECTIVE_CASES[appState.detectiveCaseIdx];
+      detectiveSelectedTrap = idx;
+      for (let i = 0; i < c.trapOptions.length; i++) {
+        const b = document.getElementById(`det-trap-${i}`);
+        if (b) b.classList.remove(`correct`, `wrong`);
+      }
+      const btn = document.getElementById(`det-trap-${idx}`);
+      if (idx === c.correctTrapIdx) {
+        if (btn) btn.classList.add(`correct`);
+        playTone(`ok`);
+      } else {
+        if (btn) btn.classList.add(`wrong`);
+        playTone(`err`);
+      }
+    }
+
+    function submitDetectiveAnswer(idx) {
+      if (detectiveFinishedCase) return;
+      const c = DETECTIVE_CASES[appState.detectiveCaseIdx];
+      const fb = document.getElementById(`detective-final-feedback`);
+      if (!c || !fb) return;
+
+      if (detectiveSelectedTrap === null) {
+        fb.innerHTML = `<div class="feedback-box err"><div class="feedback-title">Сначала выберите причину ошибки (пункт 2)</div><p style="margin:0;">Укажите, какая именно ловушка сработала, а затем выберите итоговый ответ.</p></div>`;
+        return;
+      }
+
+      const btn = document.getElementById(`det-ans-${idx}`);
+      const rightBtn = document.getElementById(`det-ans-${c.correctAnswerIdx}`);
+
+      if (idx === c.correctAnswerIdx && detectiveSelectedTrap === c.correctTrapIdx) {
+        detectiveFinishedCase = true;
+        if (btn) btn.classList.add(`correct`);
+        markSolved(c.id, 40);
+        playTone(`ok`);
+        const nextBtn = appState.detectiveCaseIdx < DETECTIVE_CASES.length - 1
+          ? `<button type="button" class="btn btn-gold" style="margin-top:10px;" onclick="setDetectiveCase(${appState.detectiveCaseIdx + 1})">Следующее дело →</button>`
+          : ``;
+        fb.innerHTML = `
+          <div class="feedback-box ok">
+            <div class="feedback-title">Дело раскрыто! (+40 XP)</div>
+            <p style="margin:0;">${c.explanation}</p>
+            ${nextBtn}
+          </div>
+        `;
+      } else {
+        registerMiss();
+        playTone(`err`);
+        if (idx !== c.correctAnswerIdx && btn) btn.classList.add(`wrong`);
+        fb.innerHTML = `
+          <div class="feedback-box err">
+            <div class="feedback-title">Проверьте расчёт или тип ловушки</div>
+            <p style="margin:0;">Воспользуйтесь калькулятором Хартли справа, чтобы пересчитать <span class="mono-chip">i</span> и <span class="mono-chip">I</span>.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Live Hartley Calculator
+    function loadCalcPreset(n, k) {
+      const nEl = document.getElementById(`calc-n`);
+      const kEl = document.getElementById(`calc-k`);
+      if (nEl) nEl.value = String(n);
+      if (kEl) kEl.value = String(k);
+      updateHartleyCalc();
+      playTone(`click`);
+    }
+
+    function updateHartleyCalc() {
+      const nEl = document.getElementById(`calc-n`);
+      const kEl = document.getElementById(`calc-k`);
+      const mainEl = document.getElementById(`calc-res-main`);
+      const subEl = document.getElementById(`calc-res-sub`);
+      const formEl = document.getElementById(`calc-res-formula`);
+      if (!nEl || !kEl || !mainEl || !subEl || !formEl) return;
+
+      let n = parseInt(nEl.value, 10);
+      let k = parseInt(kEl.value, 10);
+      if (isNaN(n) || n < 2) n = 2;
+      if (isNaN(k) || k < 1) k = 1;
+
+      let i = 1;
+      while (Math.pow(2, i) < n && i < 32) i += 1;
+
+      const bits = k * i;
+      const bytes = bits / 8;
+      const kbytes = bytes / 1024;
+
+      mainEl.textContent = `${bits.toLocaleString(`ru-RU`)} бит`;
+      subEl.textContent = `${Number(bytes.toFixed(4))} байт · ${Number(kbytes.toFixed(4))} Кбайт`;
+
+      if (Math.pow(2, i) === n) {
+        formEl.textContent = `N = ${n} = 2^${i} ⇒ i = ${i} бит`;
+      } else {
+        formEl.textContent = `2^${i - 1}=${Math.pow(2, i - 1)} < ${n} ≤ ${Math.pow(2, i)}=2^${i} ⇒ i = ${i} бит`;
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeMode: saved.activeMode || `crypto`,
+              xp: typeof saved.xp === `number` ? saved.xp : 0,
+              streak: typeof saved.streak === `number` ? saved.streak : 0,
+              bestStreak: typeof saved.bestStreak === `number` ? saved.bestStreak : 0,
+              solvedIds: Array.isArray(saved.solvedIds) ? saved.solvedIds : [],
+              cryptoStage: typeof saved.cryptoStage === `number` ? saved.cryptoStage : 0,
+              blitzIdx: typeof saved.blitzIdx === `number` ? saved.blitzIdx : 0,
+              blitzMode: saved.blitzMode || `practice`,
+              blitzBestScore: typeof saved.blitzBestScore === `number` ? saved.blitzBestScore : 0,
+              detectiveCaseIdx: typeof saved.detectiveCaseIdx === `number` ? saved.detectiveCaseIdx : 0,
+              soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true
+            };
+          }
+        }
+      } catch (e) { /* Use default state */ }
+
+      renderAlphabetGrid();
+      updateCipherSandbox();
+      renderTriadTetradTables();
+      renderBitBuilder();
+      updateHartleyCalc();
+
+      renderCryptoMode();
+      renderBlitzMode();
+      renderDetectiveMode();
+      updateHud();
+
+      // Switch to saved mode silently
+      const modes = [`crypto`, `blitz`, `detective`];
+      modes.forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (tab) tab.classList.toggle(`active`, m === appState.activeMode);
+        if (panel) panel.classList.toggle(`hidden-panel`, m !== appState.activeMode);
+      });
+
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
