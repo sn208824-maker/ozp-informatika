@@ -1,0 +1,3350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>Кибер-Академия: Код и Сигнал — Интерактивная игра по информатике</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Deep Navy 3D tiers */
+      --background: #071020;
+      --surface-container-low: #0b162b;
+      --surface-container: #10203b;
+      --surface-container-high: #172c50;
+      --surface-elevated: #1e3762;
+
+      /* Text */
+      --on-surface: #f4f7fb;
+      --on-surface-variant: #a6bad9;
+
+      /* Borders */
+      --outline: #385888;
+      --outline-variant: #21375c;
+
+      /* Accents: Noble Gold + Saturated Turquoise + White */
+      --primary: #ebb347;
+      --primary-deep: #b8811d;
+      --primary-bright: #ffd97d;
+      --on-primary: #091224;
+      --primary-container: #2c2414;
+      --on-primary-container: #fde6ad;
+
+      --secondary: #6884ad;
+      --tertiary: #19c8cc;
+      --tertiary-deep: #0e888c;
+      --tertiary-bright: #6ef0f2;
+      --on-tertiary: #04191c;
+
+      /* Semantic */
+      --positive: #39d996;
+      --positive-deep: #1b8c5d;
+      --warning: #f5a623;
+      --error: #f47272;
+      --on-error: #1f0606;
+      --focus: #ebb347;
+
+      /* Data series */
+      --data-1: #ebb347;
+      --data-2: #19c8cc;
+      --data-3: #39d996;
+      --data-4: #f47272;
+      --data-context: #46618c;
+
+      /* 3D RGB visualizer channels */
+      --rgb-red: #ff5c6c;
+      --rgb-green: #3ee08e;
+      --rgb-blue: #4ba3ff;
+
+      /* Fonts */
+      --font-headline: 'Rubik', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & 3D Cartoon Effects */
+      --rounded: 0.75rem;
+      --rounded-lg: 1.125rem;
+      --rounded-xl: 1.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 color-mix(in srgb, var(--on-surface) 14%, transparent);
+      --card-3d-shadow: 0 10px 24px color-mix(in srgb, var(--background) 85%, transparent), 0 4px 0 var(--surface-container-low), var(--panel-highlight);
+      --btn-gold-shadow: 0 4px 0 var(--primary-deep), 0 8px 18px color-mix(in srgb, var(--primary) 28%, transparent), inset 0 1px 0 var(--primary-bright);
+      --btn-teal-shadow: 0 4px 0 var(--tertiary-deep), 0 8px 18px color-mix(in srgb, var(--tertiary) 25%, transparent), inset 0 1px 0 var(--tertiary-bright);
+      --btn-dark-shadow: 0 3px 0 var(--background), inset 0 1px 0 color-mix(in srgb, var(--on-surface) 10%, transparent);
+
+      --brass-glow: radial-gradient(circle at 86% 14%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 48%), radial-gradient(circle at 12% 85%, color-mix(in srgb, var(--tertiary) 14%, transparent), transparent 50%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+    [hidden] { display: none !important; }
+    .cipher-area { display: grid; gap: var(--space-sm); }
+
+    /* Kazakh Ornament Divider & Frame */
+    .ornament-strip {
+      width: 100%;
+      height: 22px;
+      display: block;
+      overflow: hidden;
+    }
+
+    /* Hero Header */
+    .hero-card {
+      position: relative;
+      background-color: var(--surface-container);
+      background-image: var(--brass-glow);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-xl);
+      box-shadow: var(--card-3d-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .mascot-stage {
+      width: 108px;
+      height: 108px;
+      background: radial-gradient(circle at 35% 28%, var(--surface-elevated), var(--surface-container-low));
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 var(--surface-container-low), 0 0 24px color-mix(in srgb, var(--tertiary) 24%, transparent);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .mascot-svg {
+      width: 88px;
+      height: 88px;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .mascot-stage[data-mood="cheer"] .mascot-svg {
+      transform: translateY(-4px) scale(1.06);
+    }
+    .mascot-stage[data-mood="oops"] .mascot-svg {
+      transform: rotate(-4deg);
+    }
+
+    .hero-title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .coord-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .title-main {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .title-accent {
+      color: var(--primary);
+    }
+
+    .subtitle-main {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .mascot-speech {
+      background: var(--surface-container-low);
+      border: 1px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      max-width: 310px;
+      box-shadow: var(--panel-highlight);
+    }
+    .mascot-speech-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Telemetry HUD */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .hud-tile {
+      background: linear-gradient(180deg, var(--surface-container-high) 0%, var(--surface-container-low) 100%);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--panel-highlight);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .hud-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .hud-value.gold { color: var(--primary); }
+    .hud-value.teal { color: var(--tertiary); }
+    .hud-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Hero Action Strip & Mode Switcher */
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .mode-tab {
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      background: linear-gradient(180deg, var(--surface-container-high) 0%, var(--surface-container) 100%);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      box-shadow: var(--btn-dark-shadow);
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .mode-tab:hover {
+      border-color: var(--tertiary);
+      transform: translateY(-1px);
+    }
+
+    .mode-tab:active {
+      transform: translateY(2px);
+    }
+
+    .mode-tab.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface-container) 100%);
+      box-shadow: 0 4px 0 var(--primary-deep), 0 10px 24px color-mix(in srgb, var(--primary) 20%, transparent), inset 0 1px 0 var(--primary-bright);
+    }
+
+    .mode-tab-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      background: var(--sky-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .mode-tab.active .mode-tab-badge {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mode-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      display: block;
+      color: var(--on-surface);
+    }
+
+    .mode-tab-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Buttons (3D tactile) */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--primary-bright) 0%, var(--primary) 100%);
+      color: var(--on-primary);
+      box-shadow: var(--btn-gold-shadow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, var(--primary-bright) 0%, var(--primary-bright) 100%);
+    }
+
+    .btn-teal {
+      background: linear-gradient(180deg, var(--tertiary-bright) 0%, var(--tertiary) 100%);
+      color: var(--on-tertiary);
+      box-shadow: var(--btn-teal-shadow);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      box-shadow: var(--btn-dark-shadow);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      background: var(--surface-elevated);
+    }
+
+    .btn-danger-soft {
+      background: var(--error-tint);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--error);
+    }
+
+    /* Panels */
+    .panel {
+      background: linear-gradient(180deg, var(--surface-container) 0%, var(--surface-container-low) 100%);
+      border: var(--hairline);
+      border-radius: var(--rounded-xl);
+      box-shadow: var(--card-3d-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    /* Cheat Sheet Collapsible Drawer */
+    .cheatsheet-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--card-3d-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cheatsheet-panel[hidden] { display: none; }
+
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .formula-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-code {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Mode Visibility */
+    .mode-view { display: grid; gap: var(--space-lg); }
+    .mode-view[hidden] { display: none; }
+
+    /* Mode 1 Layout */
+    .mode1-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Pill groups */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .pill-btn.active {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary-bright);
+      font-weight: 600;
+    }
+
+    .pill-btn.done {
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Timer & Combo Bar */
+    .game-status-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .status-chip {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--hairline);
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--tertiary) 0%, var(--primary) 100%);
+      transition: width 250ms linear;
+    }
+    .timer-fill.danger {
+      background: var(--error);
+    }
+
+    /* Question Card */
+    .question-box {
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .level-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      background: var(--brass-tint);
+      color: var(--primary);
+    }
+
+    .level-badge.teal {
+      border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+    }
+
+    .q-text {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: var(--btn-dark-shadow);
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      background: var(--surface-elevated);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      border-color: var(--positive);
+      background: var(--positive-tint);
+      color: var(--on-surface);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--on-surface);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    /* Interactive 8-bit Tiles */
+    .bit-rack {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .bit-tile {
+      min-height: 62px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: var(--space-xs);
+      box-shadow: var(--btn-dark-shadow);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .bit-tile:hover:not(:disabled) {
+      border-color: var(--tertiary);
+    }
+
+    .bit-tile.on {
+      background: linear-gradient(180deg, var(--tertiary) 0%, var(--tertiary-deep) 100%);
+      border-color: var(--tertiary-bright);
+      color: var(--on-tertiary);
+      box-shadow: 0 3px 0 var(--background), 0 0 14px color-mix(in srgb, var(--tertiary) 35%, transparent);
+    }
+
+    .bit-val {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .bit-weight {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      opacity: 0.85;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+    }
+    .feedback-box.ok {
+      border-color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .feedback-box.bad {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+    .feedback-box[hidden] { display: none; }
+
+    .trap-note {
+      font-size: 0.875rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Sandbox Converter */
+    .converter-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input, .field-select {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .conversion-table {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .conv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+    }
+    .conv-row strong {
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .powers-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .power-chip {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+    }
+    .power-chip span {
+      display: block;
+      color: var(--on-surface-variant);
+    }
+    .power-chip strong {
+      color: var(--primary);
+    }
+
+    /* Mode 2: Shannon Pipeline */
+    .shannon-pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: stretch;
+      position: relative;
+    }
+
+    .shannon-slot {
+      background: var(--background);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-align: left;
+      color: var(--on-surface);
+    }
+
+    .shannon-slot:hover {
+      border-color: var(--tertiary);
+      transform: translateY(-2px);
+    }
+
+    .shannon-slot.selected-target {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .shannon-slot.filled {
+      border-style: solid;
+      border-color: var(--tertiary);
+      background: var(--surface-container-high);
+    }
+
+    .shannon-slot.slot-ok {
+      border-color: var(--positive);
+      background: var(--positive-tint);
+    }
+
+    .shannon-slot.slot-err {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    .slot-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+    }
+
+    .slot-role {
+      font-family: var(--font-headline);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .slot-assigned {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--tertiary-bright);
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .slot-assigned.empty {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    /* Animated Signal Conduit SVG */
+    .signal-conduit-wrap {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .signal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .toggle-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      color: var(--primary-bright);
+    }
+    .toggle-btn.noise[aria-pressed="true"] {
+      border-color: var(--error);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .bank-chip {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: linear-gradient(180deg, var(--surface-container-high) 0%, var(--surface-container) 100%);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--btn-dark-shadow);
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .bank-chip:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .bank-chip.picked {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+    }
+    .bank-chip.used {
+      opacity: 0.45;
+    }
+
+    /* Mode 2B: Encoding Lab & Quiz Split */
+    .lab-quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .lab-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .lab-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lab-tab-btn.active {
+      border-color: var(--tertiary);
+      background: var(--sky-tint);
+      color: var(--tertiary-bright);
+    }
+
+    .lab-pane[hidden] { display: none; }
+    .lab-pane { display: grid; gap: var(--space-md); }
+
+    /* Text Encoding Comparison Table */
+    .enc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .enc-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: var(--hairline-strong);
+    }
+    .enc-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-variant-numeric: tabular-nums;
+    }
+    .enc-table td.mono {
+      font-family: var(--font-label);
+      color: var(--tertiary);
+    }
+
+    /* RGB 3D Sphere & Sliders */
+    .rgb-stage {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .rgb-orb {
+      width: 104px;
+      height: 104px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      box-shadow: inset -12px -14px 24px color-mix(in srgb, var(--background) 65%, transparent), inset 10px 10px 18px color-mix(in srgb, var(--on-surface) 30%, transparent), 0 8px 20px color-mix(in srgb, var(--background) 80%, transparent);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 72px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    .range-slider.red { accent-color: var(--rgb-red); }
+    .range-slider.green { accent-color: var(--rgb-green); }
+    .range-slider.blue { accent-color: var(--rgb-blue); }
+
+    .wave-container {
+      width: 100%;
+      min-height: 130px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .locked-overlay {
+      background: var(--brass-tint);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-primary-container);
+    }
+    .locked-overlay[hidden] { display: none; }
+
+    /* Responsive Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+
+    @media (max-width: 960px) {
+      .mode1-grid,
+      .lab-quiz-grid {
+        grid-template-columns: 1fr;
+      }
+      .shannon-pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-top {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .mode-switcher,
+      .shannon-pipeline,
+      .converter-form,
+      .rgb-stage {
+        grid-template-columns: 1fr;
+      }
+      .bit-rack {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .lab-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & HUD -->
+    <header class="hero-card">
+      <!-- Top Kazakh Ornament Border ("Қошқар мүйіз") -->
+      <svg class="ornament-strip" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="koshkarPatternTop" width="80" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0,20 L14,20 C22,20 24,10 18,6 C13,3 8,7 10,12 C12,16 17,15 17,11 M40,20 L26,20 C18,20 16,10 22,6 C27,3 32,7 30,12 C28,16 23,15 23,11 M40,20 L54,20 C62,20 64,10 58,6 C53,3 48,7 50,12 C52,16 57,15 57,11 M80,20 L66,20 C58,20 56,10 62,6 C67,3 72,7 70,12 C68,16 63,15 63,11" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="40" cy="6" r="2.5" fill="var(--tertiary)"/>
+            <circle cx="0" cy="6" r="2.5" fill="var(--tertiary)"/>
+            <circle cx="80" cy="6" r="2.5" fill="var(--tertiary)"/>
+          </pattern>
+        </defs>
+        <rect width="1000" height="24" fill="url(#koshkarPatternTop)"/>
+      </svg>
+
+      <div class="hero-top">
+        <!-- 3D Cartoon Mascot: Байт-Батыр -->
+        <div class="mascot-stage" id="mascot-stage" data-mood="idle" aria-hidden="true">
+          <svg class="mascot-svg" viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="armorGrad" cx="35%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="var(--surface-elevated)"/>
+                <stop offset="65%" stop-color="var(--surface-container)"/>
+                <stop offset="100%" stop-color="var(--background)"/>
+              </radialGradient>
+              <linearGradient id="goldCrest" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--primary-bright)"/>
+                <stop offset="100%" stop-color="var(--primary-deep)"/>
+              </linearGradient>
+              <linearGradient id="visorGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--tertiary-deep)"/>
+                <stop offset="50%" stop-color="var(--tertiary-bright)"/>
+                <stop offset="100%" stop-color="var(--tertiary)"/>
+              </linearGradient>
+            </defs>
+            <!-- Cute 3D ears / antennae with gold horn motif -->
+            <path d="M26,42 C18,22 30,12 42,24" fill="none" stroke="url(#goldCrest)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M94,42 C102,22 90,12 78,24" fill="none" stroke="url(#goldCrest)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="24" cy="20" r="5" fill="var(--tertiary-bright)"/>
+            <circle cx="96" cy="20" r="5" fill="var(--tertiary-bright)"/>
+            <!-- 3D Rounded Head -->
+            <rect x="20" y="26" width="80" height="72" rx="26" fill="url(#armorGrad)" stroke="url(#goldCrest)" stroke-width="3.5"/>
+            <!-- Forehead Kazakh Ornament Jewel -->
+            <path d="M52,33 C48,29 44,33 48,37 M68,33 C72,29 76,33 72,37" fill="none" stroke="var(--primary-bright)" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="60,28 65,34 60,40 55,34" fill="var(--tertiary-bright)"/>
+            <!-- Visor Screen -->
+            <rect x="30" y="45" width="60" height="30" rx="13" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+            <!-- Eyes -->
+            <ellipse id="mascot-eye-l" cx="46" cy="60" rx="5.5" ry="7" fill="url(#visorGlow)"/>
+            <ellipse id="mascot-eye-r" cx="74" cy="60" rx="5.5" ry="7" fill="url(#visorGlow)"/>
+            <circle cx="44" cy="57" r="2" fill="var(--on-surface)"/>
+            <circle cx="72" cy="57" r="2" fill="var(--on-surface)"/>
+            <!-- Smile -->
+            <path id="mascot-mouth" d="M51,84 Q60,91 69,84" fill="none" stroke="var(--primary-bright)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="hero-title-block">
+          <div class="coord-kicker">
+            <span>ТЕМА 01 · ОЗП ИНФОРМАТИКА</span>
+            <span>·</span>
+            <span>КОД, ЕДИНИЦЫ И ПЕРЕДАЧА СИГНАЛА</span>
+          </div>
+          <h1 class="title-main">Кибер-Академия: <span class="title-accent">Код и Сигнал</span></h1>
+          <p class="subtitle-main">Интерактивная игра на закрепление двоичного кодирования, единиц измерения, формулы Хартли, схемы Шеннона и кодирования текста, графики RGB и звука.</p>
+        </div>
+
+        <div class="mascot-speech" id="mascot-speech" aria-live="polite">
+          <span class="mascot-speech-name">Наставник Байт-Батыр</span>
+          <span id="mascot-text">Выбери игровой режим: прокачай скорость в «Шифровальщике» или собери каналы связи как «Архитектор»!</span>
+        </div>
+      </div>
+
+      <!-- Progress Telemetry HUD -->
+      <div class="hud-grid">
+        <div class="hud-tile">
+          <span class="hud-label">Опыт и ранг</span>
+          <span class="hud-value gold" id="hud-xp">0 XP</span>
+          <span class="hud-sub" id="hud-rank">Стажёр кодирования</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-label">Рекорд блица (Режим 1)</span>
+          <span class="hud-value teal" id="hud-best-blitz">0</span>
+          <span class="hud-sub" id="hud-blitz-acc">Точность: —</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-label">Схемы Шеннона (Режим 2А)</span>
+          <span class="hud-value" id="hud-shannon-done">0 / 8</span>
+          <span class="hud-sub">Конструктор связи</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-label">Викторина кодирования (2Б)</span>
+          <span class="hud-value" id="hud-quiz-done">0 / 10</span>
+          <span class="hud-sub">Текст · RGB · Звук</span>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="mode-switcher" role="tablist" aria-label="Игровые режимы">
+        <button type="button" class="mode-tab active" id="tab-mode1" role="tab" aria-selected="true" onclick="switchMode('mode1')">
+          <span class="mode-tab-badge">01</span>
+          <span>
+            <span class="mode-tab-title">Двоичный шифровальщик и калькулятор единиц</span>
+            <span class="mode-tab-desc">Тренажёр на время: бит/байт/Кбайт/Мбайт, N=2^i, I=K·i и 8-битный шифратор</span>
+          </span>
+        </button>
+        <button type="button" class="mode-tab" id="tab-mode2" role="tab" aria-selected="false" onclick="switchMode('mode2')">
+          <span class="mode-tab-badge">02</span>
+          <span>
+            <span class="mode-tab-title">Архитектор каналов связи и кодирования</span>
+            <span class="mode-tab-desc">Конструктор схемы Шеннона + лаборатория и викторина (ASCII/Unicode, RGB, звук)</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Utility Controls -->
+      <div class="hero-controls">
+        <div class="pill-row">
+          <button type="button" class="btn btn-secondary" id="btn-toggle-cheatsheet" onclick="toggleCheatsheet()">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span>Шпаргалка формул ОЗП</span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-danger-soft" id="btn-reset-progress" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Сбросить прогресс</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- COLLAPSIBLE FORMULA CHEATSHEET -->
+    <section class="cheatsheet-panel" id="cheatsheet-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">Шпаргалка формул и ловушек ОЗП (День 1)</h2>
+          <p class="section-sub">Сверяйтесь в любой момент тренировки — главные формулы из спецификации.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleCheatsheet()">Скрыть</button>
+      </div>
+      <div class="cheatsheet-grid">
+        <div class="formula-card">
+          <span class="hud-label">Единицы измерения</span>
+          <span class="formula-code">1 байт = 8 бит · 1 Кбайт = 1024 байт</span>
+          <span>1 Мбайт = 1024 Кбайт = 2²⁰ байт. В скоростях: 1 Кбит/с = 1000 бит/с.</span>
+        </div>
+        <div class="formula-card">
+          <span class="hud-label">Формула Хартли и текст</span>
+          <span class="formula-code">N = 2ⁱ · I = K · i</span>
+          <span>ASCII: 7 (8) бит; Win-1251: 1 байт; UTF-16: 2 байта; UTF-8 кириллица (и қаз): 2 байта. Пробел — символ!</span>
+        </div>
+        <div class="formula-card">
+          <span class="hud-label">Графика (RGB) и звук</span>
+          <span class="formula-code">V = W · H · i · V = f · i · t · k</span>
+          <span>RGB 24 бита = по 8 бит на канал (0–255). Моно k=1, стерео k=2. f в Гц.</span>
+        </div>
+        <div class="formula-card">
+          <span class="hud-label">Схема Шеннона (1948)</span>
+          <span class="formula-code">Источник → Кодер → Канал → Декодер → Приёмник</span>
+          <span>Канал — среда (оптоволокно, радиоволны, воздух). I = v · t.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 1: ДВОИЧНЫЙ ШИФРОВАЛЬЩИК И КАЛЬКУЛЯТОР ЕДИНИЦ
+         ========================================================= -->
+    <section class="mode-view" id="view-mode1" aria-labelledby="tab-mode1">
+      <div class="mode1-grid">
+        <!-- Left: Timed Blitz Arena -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Блиц-тренажёр вычислений и шифрования</h2>
+              <p class="section-sub">Отвечайте быстро и точно — серия верных ответов умножает очки до ×3.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-start-blitz" onclick="startBlitzRound()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>Начать раунд</span>
+            </button>
+          </div>
+
+          <!-- Setup Controls -->
+          <div class="well" id="blitz-setup">
+            <div class="field-group">
+              <span class="field-label">Тема заданий</span>
+              <div class="pill-row" role="group" aria-label="Выбор категории блица">
+                <button type="button" class="pill-btn active" data-cat="all" onclick="selectBlitzCategory('all', this)">Все темы (Микс)</button>
+                <button type="button" class="pill-btn" data-cat="units" onclick="selectBlitzCategory('units', this)">Бит / Байт / Кбайт / Мбайт</button>
+                <button type="button" class="pill-btn" data-cat="hartley" onclick="selectBlitzCategory('hartley', this)">Хартли N=2ⁱ и I=K·i</button>
+                <button type="button" class="pill-btn" data-cat="binary" onclick="selectBlitzCategory('binary', this)">Шифратор 0 и 1</button>
+                <button type="button" class="pill-btn" data-cat="media" onclick="selectBlitzCategory('media', this)">Графика, звук и канал</button>
+              </div>
+            </div>
+            <div class="field-group" style="margin-top: var(--space-md);">
+              <span class="field-label">Ограничение по времени</span>
+              <div class="pill-row" role="group" aria-label="Таймер раунда">
+                <button type="button" class="pill-btn active" data-time="60" onclick="selectBlitzTime(60, this)">60 сек (Блиц)</button>
+                <button type="button" class="pill-btn" data-time="90" onclick="selectBlitzTime(90, this)">90 сек (Марафон)</button>
+                <button type="button" class="pill-btn" data-time="0" onclick="selectBlitzTime(0, this)">Без таймера (Спокойно)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Game Bar -->
+          <div class="game-status-bar">
+            <div class="status-chip">
+              <span>Время</span>
+              <strong id="blitz-timer-text">01:00</strong>
+            </div>
+            <div class="status-chip">
+              <span>Счёт раунда</span>
+              <strong id="blitz-score" style="color: var(--primary);">0</strong>
+            </div>
+            <div class="status-chip">
+              <span>Комбо</span>
+              <strong id="blitz-combo" style="color: var(--tertiary);">×1 (0)</strong>
+            </div>
+            <div class="status-chip">
+              <span>Вопрос</span>
+              <strong id="blitz-q-count">0 / 10</strong>
+            </div>
+          </div>
+
+          <div class="timer-track" aria-hidden="true">
+            <div class="timer-fill" id="blitz-timer-bar"></div>
+          </div>
+
+          <!-- Active Question Stage -->
+          <div class="question-box" id="blitz-stage">
+            <div class="q-meta">
+              <span class="level-badge" id="blitz-q-badge">Готовность к старту</span>
+              <span class="level-badge teal" id="blitz-q-topic">ОЗП · Тема 01</span>
+            </div>
+            <p class="q-text" id="blitz-q-text">Нажмите «Начать раунд», чтобы получить первую задачу на перевод единиц, формулу Хартли или сборку байта в двоичном шифраторе.</p>
+
+            <!-- 4-option container -->
+            <div class="options-grid" id="blitz-options"></div>
+
+            <!-- Interactive Binary Cipher challenge inside Blitz -->
+            <div id="blitz-cipher-area" class="cipher-area" hidden>
+              <div class="bit-rack" id="blitz-bit-rack"></div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <span class="coord-kicker">Ваше число: <strong id="blitz-cipher-preview" style="color: var(--primary); font-size: 1rem;">0 (00000000₂)</strong></span>
+                <button type="button" class="btn btn-teal" id="btn-submit-cipher" onclick="submitBlitzCipher()">Проверить двоичный код</button>
+              </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="feedback-box" id="blitz-feedback" hidden>
+              <strong id="blitz-fb-title"></strong>
+              <span id="blitz-fb-explain"></span>
+              <div class="trap-note" id="blitz-fb-trap" hidden></div>
+              <div>
+                <button type="button" class="btn btn-primary" id="btn-blitz-next" onclick="nextBlitzQuestion()">Следующий вопрос →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive 8-bit Decoder & Unit Calculator Sandbox -->
+        <aside class="panel card-wrapper">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Песочница: 8-бит и конвертер</h2>
+              <p class="section-sub">Щёлкайте по битам (0/1) и проверяйте степени двойки.</p>
+            </div>
+          </div>
+
+          <div class="locked-overlay" id="sandbox-lock-banner" hidden>
+            На время активного блица с таймером песочница-подсказка заблокирована — проверьте свои знания честно!
+          </div>
+
+          <div id="sandbox-content" style="display: grid; gap: var(--space-md);">
+            <div class="well" style="display: grid; gap: var(--space-sm);">
+              <div class="panel-header">
+                <span class="field-label">Интерактивный 1 байт (8 бит)</span>
+                <button type="button" class="pill-btn" onclick="clearSandboxByte()">Обнулить (0)</button>
+              </div>
+              <div class="bit-rack" id="sandbox-bit-rack"></div>
+              <div class="conversion-table">
+                <div class="conv-row">
+                  <span>Двоичный код</span>
+                  <strong id="sb-bin">01000001₂</strong>
+                </div>
+                <div class="conv-row">
+                  <span>Десятичное (0–255)</span>
+                  <strong id="sb-dec">65₁₀</strong>
+                </div>
+                <div class="conv-row">
+                  <span>Символ ASCII (коды 32–126)</span>
+                  <strong id="sb-ascii">'A'</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="well" style="display: grid; gap: var(--space-sm);">
+              <span class="field-label">Быстрый конвертер единиц (×8 и ×1024)</span>
+              <div class="converter-form">
+                <div class="field-group">
+                  <label class="field-label" for="conv-val">Значение</label>
+                  <input class="field-input" type="number" id="conv-val" min="0" max="1000000" step="any" value="3" oninput="updateUnitConverter()">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="conv-unit">Единица</label>
+                  <select class="field-select" id="conv-unit" onchange="updateUnitConverter()">
+                    <option value="bit">бит</option>
+                    <option value="byte">байт</option>
+                    <option value="kb" selected>Кбайт (1024 байт)</option>
+                    <option value="mb">Мбайт (1024 Кбайт)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="conversion-table" id="conv-results"></div>
+            </div>
+
+            <div class="well" style="display: grid; gap: var(--space-xs);">
+              <span class="field-label">Таблица степеней двойки (2ⁿ — для N = 2ⁱ)</span>
+              <div class="powers-strip" id="powers-strip"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 2: АРХИТЕКТОР КАНАЛОВ СВЯЗИ И КОДИРОВАНИЯ
+         ========================================================= -->
+    <section class="mode-view" id="view-mode2" aria-labelledby="tab-mode2" hidden>
+
+      <!-- 2A: Shannon Architecture Constructor -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">2А. Конструктор схемы передачи информации (модель К. Шеннона)</h2>
+            <p class="section-sub">Выберите ситуацию, расставьте все 5 узлов по схеме (кликом: выберите узел в банке и нажмите на слот) и запустите сигнал.</p>
+          </div>
+          <span class="level-badge" id="shannon-scenario-badge">Ситуация 1 из 8</span>
+        </div>
+
+        <!-- Scenario Selector -->
+        <div class="pill-row" id="shannon-scenario-pills" role="group" aria-label="Ситуации схемы Шеннона"></div>
+
+        <!-- Signal Conduit Visualization -->
+        <div class="signal-conduit-wrap">
+          <div class="signal-controls">
+            <span class="coord-kicker" id="shannon-scenario-desc">Ситуация: Видеозвонок учителя классу</span>
+            <div class="pill-row">
+              <button type="button" class="toggle-btn noise" id="btn-toggle-noise" aria-pressed="false" onclick="toggleChannelNoise()">
+                <i data-lucide="zap" aria-hidden="true"></i>
+                <span>Помехи (шум): Выкл</span>
+              </button>
+              <button type="button" class="toggle-btn" id="btn-toggle-parity" aria-pressed="true" onclick="toggleErrorControl()">
+                <i data-lucide="shield-check" aria-hidden="true"></i>
+                <span>Контроль ошибок (бит чётности): Вкл</span>
+              </button>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 900 54" width="100%" height="54" aria-hidden="true">
+            <line x1="40" y1="27" x2="860" y2="27" stroke="var(--outline)" stroke-width="4" stroke-linecap="round"/>
+            <line id="signal-beam" x1="40" y1="27" x2="860" y2="27" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="10 8"/>
+            <g id="noise-spikes" opacity="0">
+              <polyline points="380,27 395,10 410,44 425,8 440,46 455,14 470,40 485,27" fill="none" stroke="var(--error)" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+            <circle cx="40" cy="27" r="7" fill="var(--primary)"/>
+            <circle cx="245" cy="27" r="7" fill="var(--tertiary)"/>
+            <circle cx="450" cy="27" r="9" fill="var(--primary)"/>
+            <circle cx="655" cy="27" r="7" fill="var(--tertiary)"/>
+            <circle cx="860" cy="27" r="7" fill="var(--positive)"/>
+          </svg>
+          <span class="section-sub" id="signal-status-text">Цифровой канал с контролем ошибок устойчиво передаёт последовательность 0 и 1 без потери смысла.</span>
+        </div>
+
+        <!-- 5-Step Shannon Pipeline -->
+        <div class="shannon-pipeline" id="shannon-pipeline"></div>
+
+        <!-- Component Bank -->
+        <div class="well" style="display: grid; gap: var(--space-sm);">
+          <div class="panel-header">
+            <span class="field-label" id="shannon-bank-hint">Банк элементов — нажмите на элемент, затем на нужный слот схемы (или наоборот)</span>
+            <div class="pill-row">
+              <button type="button" class="btn btn-secondary" onclick="clearShannonSlots()">Очистить слоты</button>
+              <button type="button" class="btn btn-primary" onclick="checkShannonPipeline()">Проверить схему</button>
+            </div>
+          </div>
+          <div class="bank-grid" id="shannon-bank"></div>
+        </div>
+
+        <div class="feedback-box" id="shannon-feedback" hidden>
+          <strong id="shannon-fb-title"></strong>
+          <span id="shannon-fb-explain"></span>
+          <div class="trap-note" id="shannon-fb-trap" hidden></div>
+        </div>
+      </div>
+
+      <!-- Ornament Separator -->
+      <svg class="ornament-strip" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="1000" height="24" fill="url(#koshkarPatternTop)"/>
+      </svg>
+
+      <!-- 2B: Interactive Encoding Lab + Mini-Quiz -->
+      <div class="lab-quiz-grid">
+        <!-- Left: Interactive Lab (Text, RGB, Sound) -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">2Б. Интерактивная лаборатория кодирования</h2>
+              <p class="section-sub">Исследуйте параметры текста, цвета RGB и звуковой волны в реальном времени.</p>
+            </div>
+          </div>
+
+          <div class="lab-tabs" role="tablist" aria-label="Лаборатории кодирования">
+            <button type="button" class="lab-tab-btn active" id="lab-btn-text" onclick="switchLabTab('text')">Текст (ASCII / Unicode)</button>
+            <button type="button" class="lab-tab-btn" id="lab-btn-rgb" onclick="switchLabTab('rgb')">Графика (RGB)</button>
+            <button type="button" class="lab-tab-btn" id="lab-btn-sound" onclick="switchLabTab('sound')">Звук (АЦП / Гц)</button>
+          </div>
+
+          <!-- Lab 1: Text Encoding -->
+          <div class="lab-pane" id="lab-pane-text">
+            <div class="field-group">
+              <label class="field-label" for="lab-text-input">Введите фразу (учитываются пробелы и знаки)</label>
+              <input class="field-input" type="text" id="lab-text-input" maxlength="40" value="ДОМ" oninput="updateTextLab()">
+            </div>
+            <div class="pill-row">
+              <button type="button" class="pill-btn" onclick="setTextLabPreset('ДОМ')">«ДОМ»</button>
+              <button type="button" class="pill-btn" onclick="setTextLabPreset('ИНФОРМАТИКА')">«ИНФОРМАТИКА»</button>
+              <button type="button" class="pill-btn" onclick="setTextLabPreset('ҚАЗАҚСТАН')">«ҚАЗАҚСТАН»</button>
+              <button type="button" class="pill-btn" onclick="setTextLabPreset('A = 65!')">«A = 65!»</button>
+            </div>
+
+            <div class="well">
+              <table class="enc-table">
+                <thead>
+                  <tr>
+                    <th>Кодировка</th>
+                    <th>На символ (i)</th>
+                    <th>Объём (V = K·i)</th>
+                    <th>Статус символов</th>
+                  </tr>
+                </thead>
+                <tbody id="lab-text-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="well" style="display: grid; gap: var(--space-xs);">
+              <span class="field-label">Посимвольный разбор (первые 5 символов)</span>
+              <div id="lab-text-bytes" class="conversion-table"></div>
+            </div>
+          </div>
+
+          <!-- Lab 2: Graphics RGB -->
+          <div class="lab-pane" id="lab-pane-rgb" hidden>
+            <div class="well rgb-stage">
+              <div class="rgb-orb" id="rgb-orb"></div>
+              <div style="display: grid; gap: var(--space-xs);">
+                <div class="slider-row">
+                  <label class="field-label" for="rgb-r">Красный (R)</label>
+                  <input class="range-slider red" type="range" id="rgb-r" min="0" max="255" value="25" oninput="updateRgbFromSlider()">
+                  <input class="field-input" type="number" id="rgb-r-num" min="0" max="255" value="25" oninput="updateRgbFromNumber('r', this.value)" aria-label="Красный канал число">
+                </div>
+                <div class="slider-row">
+                  <label class="field-label" for="rgb-g">Зелёный (G)</label>
+                  <input class="range-slider green" type="range" id="rgb-g" min="0" max="255" value="200" oninput="updateRgbFromSlider()">
+                  <input class="field-input" type="number" id="rgb-g-num" min="0" max="255" value="200" oninput="updateRgbFromNumber('g', this.value)" aria-label="Зелёный канал число">
+                </div>
+                <div class="slider-row">
+                  <label class="field-label" for="rgb-b">Синий (B)</label>
+                  <input class="range-slider blue" type="range" id="rgb-b" min="0" max="255" value="204" oninput="updateRgbFromSlider()">
+                  <input class="field-input" type="number" id="rgb-b-num" min="0" max="255" value="204" oninput="updateRgbFromNumber('b', this.value)" aria-label="Синий канал число">
+                </div>
+              </div>
+            </div>
+
+            <div class="pill-row">
+              <button type="button" class="pill-btn" onclick="setRgbPreset(0,0,0)">Чёрный (0,0,0)</button>
+              <button type="button" class="pill-btn" onclick="setRgbPreset(255,255,255)">Белый (255,255,255)</button>
+              <button type="button" class="pill-btn" onclick="setRgbPreset(255,0,0)">Красный (255,0,0)</button>
+              <button type="button" class="pill-btn" onclick="setRgbPreset(255,255,0)">Жёлтый (255,255,0)</button>
+              <button type="button" class="pill-btn" onclick="setRgbPreset(235,179,71)">Золотой</button>
+            </div>
+
+            <div class="converter-form">
+              <div class="field-group">
+                <label class="field-label" for="rgb-res">Разрешение (W × H)</label>
+                <select class="field-select" id="rgb-res" onchange="updateRgbLabStats()">
+                  <option value="64">64 × 64 пикселя</option>
+                  <option value="128" selected>128 × 128 пикселей</option>
+                  <option value="1920x1080">1920 × 1080 (Full HD)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="rgb-depth">Глубина цвета (i)</label>
+                <select class="field-select" id="rgb-depth" onchange="updateRgbLabStats()">
+                  <option value="1">1 бит (2 цвета)</option>
+                  <option value="8">8 бит (256 цветов)</option>
+                  <option value="16">16 бит (65 536 цветов)</option>
+                  <option value="24" selected>24 бита (True Color)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="conversion-table" id="rgb-stats"></div>
+          </div>
+
+          <!-- Lab 3: Sound Encoding -->
+          <div class="lab-pane" id="lab-pane-sound" hidden>
+            <div class="converter-form">
+              <div class="field-group">
+                <label class="field-label" for="snd-freq">Частота f (Гц)</label>
+                <select class="field-select" id="snd-freq" onchange="updateSoundLab()">
+                  <option value="8000" selected>8 000 Гц (Телефон)</option>
+                  <option value="44100">44 100 Гц (Аудио-CD)</option>
+                  <option value="48000">48 000 Гц (Видео)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="snd-depth">Глубина i (бит)</label>
+                <select class="field-select" id="snd-depth" onchange="updateSoundLab()">
+                  <option value="3">3 бита (8 уровней наглядно)</option>
+                  <option value="8">8 бит (256 уровней)</option>
+                  <option value="16" selected>16 бит (65 536 уровней)</option>
+                  <option value="24">24 бита (16,7 млн уровней)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="snd-time">Длительность t (сек)</label>
+                <input class="field-input" type="number" id="snd-time" min="1" max="300" value="10" oninput="updateSoundLab()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="snd-ch">Каналы k</label>
+                <select class="field-select" id="snd-ch" onchange="updateSoundLab()">
+                  <option value="1" selected>Моно (k = 1)</option>
+                  <option value="2">Стерео (k = 2)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="wave-container">
+              <svg id="sound-wave-svg" viewBox="0 0 440 120" width="100%" height="120" aria-label="Дискретизация и квантование звука"></svg>
+            </div>
+
+            <div class="conversion-table" id="snd-stats"></div>
+          </div>
+        </div>
+
+        <!-- Right: Mini-Quiz on Text, RGB, Sound & OZP Context -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="section-title">Мини-викторина кодирования (уровни A–C)</h2>
+              <p class="section-sub">Определите параметры текста, графики RGB, звука и кейса «Портфолио ученика».</p>
+            </div>
+            <span class="level-badge teal" id="quiz-progress-badge">1 / 10</span>
+          </div>
+
+          <div class="pill-row" id="quiz-nav-dots" role="group" aria-label="Навигация по вопросам викторины"></div>
+
+          <div class="question-box">
+            <div class="q-meta">
+              <span class="level-badge" id="quiz-level-badge">Уровень A</span>
+              <span class="level-badge teal" id="quiz-topic-badge">Текст</span>
+            </div>
+            <p class="q-text" id="quiz-q-text"></p>
+            <div class="options-grid" id="quiz-options"></div>
+
+            <div class="feedback-box" id="quiz-feedback" hidden>
+              <strong id="quiz-fb-title"></strong>
+              <span id="quiz-fb-explain"></span>
+              <div class="trap-note" id="quiz-fb-trap" hidden></div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="moveQuiz(-1)">← Назад</button>
+            <button type="button" class="btn btn-primary" onclick="moveQuiz(1)">Следующий вопрос →</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="well" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); font-size: 0.85rem; color: var(--on-surface-variant);">
+      <span>Материалы и задания основаны на конспекте подготовки к ОЗП по информатике (Тема 01, Подтема 01).</span>
+      <span>Все вычисления используют двоичную шкалу (1 Кбайт = 1024 байт) и десятичную скорость канала (1 Кбит/с = 1000 бит/с).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATA: Grounded strictly in День01_Конспект_Представление_информации.docx
+       ===================================================================== */
+
+    const BLITZ_QUESTIONS = [
+      {
+        id: `b_u1`,
+        cat: `units`,
+        level: `Уровень A`,
+        topic: `Единицы измерения`,
+        type: `choice`,
+        text: `Сколько бит содержится в 3 Кбайт?`,
+        options: [`3000 бит`, `24 000 бит`, `24 576 бит`, `3072 бит`],
+        correct: 2,
+        explain: `3 Кбайт = 3 · 1024 = 3072 байт; 3072 · 8 = 24 576 бит.`,
+        trap: `Ловушка: 3072 — это байты (забыли ×8); 24 000 — взяли 1000 вместо 1024.`
+      },
+      {
+        id: `b_u2`,
+        cat: `units`,
+        level: `Уровень A`,
+        topic: `Единицы измерения`,
+        type: `choice`,
+        text: `Переведите 32 768 бит в килобайты:`,
+        options: [`4 Кбайт`, `32 Кбайт`, `4096 Кбайт`, `2 Кбайт`],
+        correct: 0,
+        explain: `32 768 / 8 = 4096 байт; 4096 / 1024 = 4 Кбайт.`,
+        trap: `Ловушка: делить нужно на 8 (бит→байт), а затем на 1024 (байт→Кбайт).`
+      },
+      {
+        id: `b_u3`,
+        cat: `units`,
+        level: `Уровень B`,
+        topic: `Единицы измерения`,
+        type: `choice`,
+        text: `Сколько байт занимает 1 Мбайт в школьном курсе ОЗП?`,
+        options: [`1 000 000 байт`, `1 048 576 байт`, `1024 байта`, `8 388 608 байт`],
+        correct: 1,
+        explain: `1 Мбайт = 1024 Кбайт = 1024 · 1024 = 2²⁰ = 1 048 576 байт.`,
+        trap: `Ловушка: 8 388 608 — это количество бит в 1 Мбайт, а 1024 — это Кбайт в Мбайте.`
+      },
+      {
+        id: `b_u4`,
+        cat: `units`,
+        level: `Уровень A`,
+        topic: `Единицы измерения`,
+        type: `choice`,
+        text: `Сколько бит составляет половина килобайта (0,5 Кбайт)?`,
+        options: [`512 бит`, `4096 бит`, `4000 бит`, `256 бит`],
+        correct: 1,
+        explain: `0,5 Кбайт = 512 байт; 512 · 8 = 4096 бит.`,
+        trap: `Ловушка: 512 — это байты, нужно обязательно умножить на 8.`
+      },
+      {
+        id: `b_u5`,
+        cat: `units`,
+        level: `Уровень B`,
+        topic: `Единицы измерения`,
+        type: `choice`,
+        text: `Переведите 2048 байт в килобайты:`,
+        options: [`2 Кбайт`, `256 Кбайт`, `16 Кбайт`, `2,048 Кбайт`],
+        correct: 0,
+        explain: `2048 / 1024 = 2 Кбайт.`,
+        trap: `Ловушка: 256 — это результат деления на 8, а не на 1024.`
+      },
+      {
+        id: `b_u6`,
+        cat: `units`,
+        level: `Уровень B`,
+        topic: `Единицы измерения`,
+        type: `choice`,
+        text: `Сколько гигабайт составляют 4096 Мбайт?`,
+        options: [`4 Гбайт`, `4,096 Гбайт`, `512 Гбайт`, `8 Гбайт`],
+        correct: 0,
+        explain: `4096 / 1024 = 4 Гбайт (так как 1 Гбайт = 1024 Мбайт).`,
+        trap: `Ловушка: используйте двоичный коэффициент 1024, а не 1000.`
+      },
+      {
+        id: `b_h1`,
+        cat: `hartley`,
+        level: `Уровень A`,
+        topic: `Формула Хартли N = 2ⁱ`,
+        type: `choice`,
+        text: `Сколько различных значений можно закодировать одним байтом (8 бит) по формуле N = 2ⁱ?`,
+        options: [`8 значений`, `128 значений`, `256 значений`, `512 значений`],
+        correct: 2,
+        explain: `При i = 8 бит: N = 2⁸ = 256 различных значений (от 00000000 до 11111111, то есть 0–255).`,
+        trap: `Ловушка: не путайте 2⁸ = 256 и 2⁷ = 128.`
+      },
+      {
+        id: `b_h2`,
+        cat: `hartley`,
+        level: `Уровень B`,
+        topic: `Формула Хартли N = 2ⁱ`,
+        type: `choice`,
+        text: `Какое минимальное количество бит i нужно для кодирования палитры из N = 64 цветов?`,
+        options: [`5 бит`, `6 бит`, `8 бит`, `32 бита`],
+        correct: 1,
+        explain: `По формуле N = 2ⁱ: 64 = 2⁶, значит глубина цвета i = 6 бит.`,
+        trap: `Ловушка: 2⁵ = 32 (не хватает для 64 цветов), поэтому берём i = 6.`
+      },
+      {
+        id: `b_h3`,
+        cat: `hartley`,
+        level: `Уровень B`,
+        topic: `Формула I = K · i`,
+        type: `choice`,
+        text: `Слово «ИНФОРМАТИКА» (11 символов) перекодировали из Windows-1251 (1 байт) в UTF-16 (2 байта). Как изменился объём?`,
+        options: [`Уменьшился на 11 байт`, `Увеличился на 11 байт`, `Увеличился на 22 байта`, `Не изменился`],
+        correct: 1,
+        explain: `Было I = 11 · 1 = 11 байт, стало 11 · 2 = 22 байта. Прирост: 22 − 11 = 11 байт.`,
+        trap: `Ловушка: 22 байта — это итоговый объём, а в вопросе спрашивают изменение!`
+      },
+      {
+        id: `b_h4`,
+        cat: `hartley`,
+        level: `Уровень B`,
+        topic: `Формула I = K · i`,
+        type: `choice`,
+        text: `Сколько бит займёт сообщение «ОЗП 2026» (с учётом пробела!) в кодировке Windows-1251?`,
+        options: [`7 бит`, `56 бит`, `64 бита`, `128 бит`],
+        correct: 2,
+        explain: `В строке «ОЗП 2026» ровно K = 8 символов (3 буквы + 1 пробел + 4 цифры). В Windows-1251 i = 8 бит: I = 8 · 8 = 64 бита.`,
+        trap: `Ловушка: пропуск пробела даёт K = 7 и неверный ответ 56 бит!`
+      },
+      {
+        id: `b_h5`,
+        cat: `hartley`,
+        level: `Уровень A`,
+        topic: `Формула Хартли N = 2ⁱ`,
+        type: `choice`,
+        text: `Мощность алфавита N = 16 символов. Каков информационный вес i одного символа?`,
+        options: [`2 бита`, `4 бита`, `8 бит`, `16 бит`],
+        correct: 1,
+        explain: `По формуле Хартли N = 2ⁱ: 16 = 2⁴, значит i = 4 бита.`,
+        trap: `Не путайте N (число символов) и i (бит на один символ).`
+      },
+      {
+        id: `b_h6`,
+        cat: `hartley`,
+        level: `Уровень B`,
+        topic: `Формула I = K · i`,
+        type: `choice`,
+        text: `Слово «ДОМ» (3 символа) в кодировке UTF-16 занимает сколько бит?`,
+        options: [`24 бита`, `48 бит`, `6 бит`, `16 бит`],
+        correct: 1,
+        explain: `В UTF-16 каждый символ занимает 2 байта = 16 бит. I = 3 · 16 = 48 бит (6 байт).`,
+        trap: `Ловушка: 6 — это байты, а спрашивают биты; 24 — для однобайтовой кодировки.`
+      },
+      {
+        id: `b_c1`,
+        cat: `binary`,
+        level: `Уровень A`,
+        topic: `Двоичный шифратор`,
+        type: `cipher`,
+        target: 13,
+        text: `Зашифруйте десятичное число 13 в 8-битном двоичном коде (нажмите нужные биты):`,
+        explain: `13₁₀ = 8 + 4 + 1 = 2³ + 2² + 2⁰ = 00001101₂.`,
+        trap: `Ловушка: двоичная запись длиннее десятичной (13 → 1101), компьютер использует 0 и 1 ради надёжности двух устойчивых состояний.`
+      },
+      {
+        id: `b_c2`,
+        cat: `binary`,
+        level: `Уровень B`,
+        topic: `Двоичный шифратор (ASCII)`,
+        type: `cipher`,
+        target: 65,
+        text: `Символ латиницы «A» в таблице ASCII имеет десятичный код 65. Соберите этот код в 1 байте:`,
+        explain: `65₁₀ = 64 + 1 = 2⁶ + 2⁰ = 01000001₂.`,
+        trap: `Подсказка: в 8-битном байте старший бит имеет вес 128, следующий — 64.`
+      },
+      {
+        id: `b_c3`,
+        cat: `binary`,
+        level: `Уровень B`,
+        topic: `Двоичный шифратор`,
+        type: `cipher`,
+        target: 42,
+        text: `Соберите в 8-битной ячейке десятичное число 42:`,
+        explain: `42₁₀ = 32 + 8 + 2 = 00101010₂.`,
+        trap: `Проверяйте сумму весов включённых битов: 32 + 8 + 2 = 42.`
+      },
+      {
+        id: `b_c4`,
+        cat: `binary`,
+        level: `Уровень A`,
+        topic: `Двоичный шифратор`,
+        type: `cipher`,
+        target: 25,
+        text: `Закодируйте в 1 байте число 25:`,
+        explain: `25₁₀ = 16 + 8 + 1 = 00011001₂.`,
+        trap: `2⁴ = 16, 2³ = 8, 2⁰ = 1.`
+      },
+      {
+        id: `b_c5`,
+        cat: `binary`,
+        level: `Уровень B`,
+        topic: `Двоичный шифратор`,
+        type: `cipher`,
+        target: 196,
+        text: `В Windows-1251 буква «Д» имеет код 196. Соберите 196 в 8-битном байте:`,
+        explain: `196₁₀ = 128 + 64 + 4 = 11000100₂ (пример «ДОМ» из конспекта).`,
+        trap: `Подсказка: 128 + 64 = 192, остаётся добавить 4.`
+      },
+      {
+        id: `b_c6`,
+        cat: `binary`,
+        level: `Уровень C`,
+        topic: `Двоичный шифратор`,
+        type: `cipher`,
+        target: 255,
+        text: `Соберите максимально возможное целое число в одном байте:`,
+        explain: `Максимальное значение 8-битного байта — 255₁₀ = 11111111₂ (все 8 бит включены).`,
+        trap: `Одним байтом кодируется 256 значений, но диапазон от 0 до 255.`
+      },
+      {
+        id: `b_m1`,
+        cat: `media`,
+        level: `Уровень B`,
+        topic: `Растровая графика`,
+        type: `choice`,
+        text: `Растровый рисунок имеет размер 64 × 64 пикселя, глубина цвета 8 бит. Каков его объём?`,
+        options: [`4 Кбайт`, `32 Кбайт`, `512 байт`, `4096 бит`],
+        correct: 0,
+        explain: `V = 64 · 64 · 8 = 32 768 бит = 4096 байт = 4 Кбайт.`,
+        trap: `Ловушка: 32 Кбайт получают, если биты сразу принять за байты; 4096 — это байты, а не биты.`
+      },
+      {
+        id: `b_m2`,
+        cat: `media`,
+        level: `Уровень C`,
+        topic: `Кодирование звука`,
+        type: `choice`,
+        text: `Звук: моно, 8000 Гц, глубина 16 бит, время 10 секунд. Каков объём файла без сжатия?`,
+        options: [`160 Кбайт`, `156,25 Кбайт`, `1250 Кбайт`, `78,125 Кбайт`],
+        correct: 1,
+        explain: `V = 8000 · 16 · 10 · 1 = 1 280 000 бит = 160 000 байт; 160 000 / 1024 = 156,25 Кбайт.`,
+        trap: `Ловушка: 160 получается при делении на 1000 вместо 1024.`
+      },
+      {
+        id: `b_m3`,
+        cat: `media`,
+        level: `Уровень B`,
+        topic: `Скорость передачи I = v · t`,
+        type: `choice`,
+        text: `Файл объёмом 500 Кбайт передают по каналу со скоростью 128 000 бит/с. Сколько секунд займёт передача?`,
+        options: [`4 с`, `32 с`, `3,9 с`, `256 с`],
+        correct: 1,
+        explain: `Переводим объём в биты: 500 · 1024 · 8 = 4 096 000 бит. t = I / v = 4 096 000 / 128 000 = 32 с.`,
+        trap: `Ловушка: скорость дана в бит/с (десятичная), а объём в Кбайт — обязательно переведите всё в биты!`
+      },
+      {
+        id: `b_m4`,
+        cat: `media`,
+        level: `Уровень B`,
+        topic: `Растровая графика`,
+        type: `choice`,
+        text: `Сколько байт занимает чёрно-белое (1 бит) изображение размером 5 × 5 пикселей в битах?`,
+        options: [`25 бит`, `5 бит`, `200 бит`, `10 бит`],
+        correct: 0,
+        explain: `V = W · H · i = 5 · 5 · 1 = 25 бит (как в примере «плюс» 5×5 из раздела 4.2).`,
+        trap: `Чёрно-белая схема из 2 цветов требует ровно i = 1 бит на пиксель.`
+      },
+      {
+        id: `b_m5`,
+        cat: `media`,
+        level: `Уровень C`,
+        topic: `Кодирование звука`,
+        type: `choice`,
+        text: `Аудиофайл «Домбыра.wav» (моно, 8000 Гц, 8 бит, 4 с) имеет какой объём в Кбайтах?`,
+        options: [`32 Кбайт`, `31,25 Кбайт`, `250 Кбайт`, `62,5 Кбайт`],
+        correct: 1,
+        explain: `V = 8000 · 8 · 4 · 1 = 256 000 бит = 32 000 байт; 32 000 / 1024 = 31,25 Кбайт.`,
+        trap: `Ловушка: 32 — деление на 1000 вместо 1024; 62,5 — ошибочно умножили на 2 (стерео).`
+      },
+      {
+        id: `b_m6`,
+        cat: `media`,
+        level: `Уровень A`,
+        topic: `Схема передачи (Шеннон)`,
+        type: `choice`,
+        text: `При видеозвонке по оптоволоконной линии провайдера что является каналом связи?`,
+        options: [`Веб-камера ученика`, `Оптоволоконный кабель`, `Монитор учителя`, `Ученик`],
+        correct: 1,
+        explain: `Канал связи — физическая среда передачи сигнала (оптоволоконный кабель передаёт световые импульсы).`,
+        trap: `Веб-камера — кодер, монитор — декодер, ученик — источник.`
+      }
+    ];
+
+    const SHANNON_SCENARIOS = [
+      {
+        id: `sc_video`,
+        title: `Видеозвонок учителя классу`,
+        desc: `Учитель объясняет новую тему ученику по оптоволоконной сети и Wi-Fi`,
+        slots: [
+          `Учитель (объясняет тему)`,
+          `Микрофон и веб-камера ноутбука`,
+          `Wi-Fi роутер и оптоволоконная линия`,
+          `Смартфон ученика (динамик и экран)`,
+          `Ученик (слушает объяснение)`
+        ],
+        explain: `Учитель создаёт сообщение (источник), микрофон и камера превращают речь/видео в двоичный сигнал (кодер), Wi-Fi и оптоволокно — физическая среда (канал), смартфон восстанавливает звук и картинку (декодер), ученик воспринимает урок (приёмник).`,
+        trap: `Не путайте веб-камеру (кодирующее устройство) с каналом связи (оптоволоконный кабель).`
+      },
+      {
+        id: `sc_lesson`,
+        title: `Урок в классе`,
+        desc: `Живое объяснение материала учителем ученику в аудитории`,
+        slots: [
+          `Учитель`,
+          `Речевой аппарат`,
+          `Воздух (звуковые волны)`,
+          `Уши ученика`,
+          `Ученик`
+        ],
+        explain: `В естественном разговоре речевой аппарат кодирует мысли в звуковые колебания, воздух служит каналом связи, а уши декодируют звук для мозга ученика.`,
+        trap: `Воздух — это среда передачи (канал), а не кодер.`
+      },
+      {
+        id: `sc_phone`,
+        title: `Звонок внука бабушке`,
+        desc: `Внук звонит бабушке по сотовому телефону и рассказывает об олимпиаде`,
+        slots: [
+          `Внук`,
+          `Микрофон и телефон внука`,
+          `Радиоканал сотовой сети`,
+          `Телефон бабушки с динамиком`,
+          `Бабушка`
+        ],
+        explain: `Телефон внука кодирует голос в цифровой радиосигнал, сотовая сеть передаёт его, а телефон бабушки с динамиком выполняет роль декодирующего устройства.`,
+        trap: `Ловушка ОЗП: декодирующее устройство находится на стороне приёмника (телефон бабушки), а не у звонящего.`
+      },
+      {
+        id: `sc_email`,
+        title: `Письмо по электронной почте`,
+        desc: `Завуч отправляет расписание учителю на электронную почту`,
+        slots: [
+          `Завуч`,
+          `Клавиатура и компьютер отправителя`,
+          `Интернет (кабели и оптоволокно)`,
+          `Компьютер и монитор получателя`,
+          `Учитель`
+        ],
+        explain: `Клавиатура и ПО кодируют текст в двоичные пакеты, интернет-кабели переносят их, а монитор получателя отображает декодированный текст учителю.`,
+        trap: `Компьютеры по краям выступают преобразователями (кодер и декодер), а не самим источником/приёмником.`
+      },
+      {
+        id: `sc_remote`,
+        title: `Пульт и телевизор`,
+        desc: `Человек нажимает кнопку переключения канала на ИК-пульте`,
+        slots: [
+          `Человек (нажимает кнопку)`,
+          `Пульт дистанционного управления`,
+          `Инфракрасные лучи`,
+          `ИК-приёмник телевизора`,
+          `Телевизор`
+        ],
+        explain: `Пульт кодирует нажатие кнопки в импульсы ИК-излучения; инфракрасный свет (оптический канал) идёт до ИК-приёмника телевизора.`,
+        trap: `Инфракрасные лучи относятся к оптическим каналам связи (как и оптоволокно).`
+      },
+      {
+        id: `sc_tv`,
+        title: `Телепередача`,
+        desc: `Трансляция вечерних новостей для телезрителя`,
+        slots: [
+          `Телестудия`,
+          `Передатчик телецентра`,
+          `Эфир или спутниковый канал`,
+          `Телевизор`,
+          `Зритель`
+        ],
+        explain: `Телестудия формирует программу, передатчик телецентра преобразует её в радиоволны эфира/спутника, а телевизор декодирует сигнал для зрителя.`,
+        trap: `Телевизор в этой схеме — декодирующее устройство, а приёмник информации — зритель.`
+      },
+      {
+        id: `sc_nervous`,
+        title: `Нервная система человека`,
+        desc: `Биологический канал связи при прикосновении к горячей поверхности`,
+        slots: [
+          `Рецептор кожи`,
+          `Нервные окончания`,
+          `Нервные волокна`,
+          `Нейроны мозга`,
+          `Мозг`
+        ],
+        explain: `Даже в живой природе работает схема Шеннона: рецептор фиксирует раздражение, окончания кодируют импульс, нервные волокна (биологический канал) несут сигнал в мозг.`,
+        trap: `Нервные волокна — это биологический канал связи.`
+      },
+      {
+        id: `sc_fire`,
+        title: `Сигнал костра (древность)`,
+        desc: `Древний способ передачи тревоги между сторожевыми башнями`,
+        slots: [
+          `Дозорный`,
+          `Костёр (дым и пламя)`,
+          `Воздух и свет`,
+          `Глаза наблюдателя`,
+          `Дозорный на соседней башне`
+        ],
+        explain: `Первый дозорный — источник, костёр — кодер (превращает тревогу в дымовой сигнал), воздух и свет — канал, глаза — декодер, соседний дозорный — приёмник.`,
+        trap: `Костёр — это кодирующее устройство, создающее условный сигнал.`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        level: `Уровень A`,
+        topic: `Двоичный код`,
+        text: `Почему в компьютере используется именно двоичное кодирование (0 и 1)?`,
+        options: [
+          `Двоичная запись чисел короче десятичной`,
+          `Элементы с двумя устойчивыми состояниями проще и надёжнее различаются при помехах`,
+          `Двоичный код занимает меньше памяти, чем любой другой`,
+          `Человеку удобнее читать двоичный код`
+        ],
+        correct: 1,
+        explain: `Технически проще создать элементы с двумя состояниями (есть ток / нет тока) и надёжнее отличить 0 от 1 при помехах.`,
+        trap: `Ловушка: двоичная запись наоборот длиннее десятичной (13 = 1101).`
+      },
+      {
+        id: `q2`,
+        level: `Уровень B`,
+        topic: `Кодирование текста`,
+        text: `Какую кодировку необходимо выбрать для корректного хранения казахского текста с буквами ә, ғ, қ, ң, ө, ұ, ү, һ?`,
+        options: [`ASCII (7 бит)`, `Windows-1251`, `Unicode (UTF-8 / UTF-16)`, `КОИ-8Р`],
+        correct: 2,
+        explain: `В однобайтовой таблице Windows-1251 нет большинства букв казахского алфавита — для них нужен стандарт Unicode.`,
+        trap: `Ловушка: если открыть текст не в той кодировке, появляются «кракозябры».`
+      },
+      {
+        id: `q3`,
+        level: `Уровень B`,
+        topic: `Кодирование текста`,
+        text: `Сколько байт займёт слово «ДОМ» в кодировке Windows-1251 и в UTF-16 (2 байта на символ)?`,
+        options: [
+          `3 байта и 6 байт`,
+          `24 байта и 48 байт`,
+          `6 байт и 3 байта`,
+          `3 байта и 3 байта`
+        ],
+        correct: 0,
+        explain: `В слове «ДОМ» 3 символа: в Windows-1251 (1 байт/символ) — 3 байта (24 бита), в UTF-16 (2 байта/символ) — 6 байт.`,
+        trap: `Ловушка: 24 — это биты для Windows-1251, а спрашивают байты.`
+      },
+      {
+        id: `q4`,
+        level: `Уровень A`,
+        topic: `Графика RGB`,
+        text: `В цветовой модели RGB (24 бита, по 8 бит от 0 до 255 на канал) какой код задаёт жёлтый цвет?`,
+        options: [`(0, 0, 0)`, `(255, 0, 0)`, `(255, 255, 0)`, `(255, 255, 255)`],
+        correct: 2,
+        explain: `Жёлтый цвет в излучении экрана (RGB) получается смешением максимального красного и зелёного: (255, 255, 0).`,
+        trap: `(0,0,0) — чёрный (нет лучей), (255,255,255) — белый.`
+      },
+      {
+        id: `q5`,
+        level: `Уровень B`,
+        topic: `Графика и палитра`,
+        text: `Сколько цветов содержится в палитре изображения с глубиной цвета i = 24 бита (True Color)?`,
+        options: [`256 цветов`, `65 536 цветов`, `16 777 216 цветов`, `24 цвета`],
+        correct: 2,
+        explain: `По формуле палитры N = 2ⁱ: N = 2²⁴ = 16 777 216 цветов.`,
+        trap: `2⁸ = 256 (GIF), 2¹⁶ = 65 536 (High Color), 2²⁴ = 16 777 216 (True Color).`
+      },
+      {
+        id: `q6`,
+        level: `Уровень B`,
+        topic: `Кодирование звука`,
+        text: `Какое устройство преобразует непрерывную звуковую волну с микрофона в двоичный код при записи?`,
+        options: [`ЦАП (цифро-аналоговый)`, `АЦП (аналого-цифровой)`, `Монитор`, `Видеокарта`],
+        correct: 1,
+        explain: `Аналого-цифровой преобразователь (АЦП) выполняет дискретизацию и квантование, превращая сигнал в двоичный код. ЦАП работает при воспроизведении.`,
+        trap: `Запоминайте направление: Аналог → Цифра (АЦП при записи).`
+      },
+      {
+        id: `q7`,
+        level: `Уровень A`,
+        topic: `Кодирование звука`,
+        text: `В каких единицах измеряется частота дискретизации звука f?`,
+        options: [`В битах`, `В байтах в секунду`, `В герцах (Гц)`, `В пикселях`],
+        correct: 2,
+        explain: `Частота дискретизации — количество измерений амплитуды в секунду, измеряется в герцах (например, 8 кГц, 44,1 кГц).`,
+        trap: `Ловушка: в битах измеряется глубина кодирования (i), а не частота (f)!`
+      },
+      {
+        id: `q8`,
+        level: `Уровень B (Портфолио)`,
+        topic: `Контекст: Графика`,
+        text: `В портфолио ученицы файл «Орнамент.bmp» имеет размер 128 × 128 пикселей и глубину цвета 24 бита. Каков его объём?`,
+        options: [`48 Кбайт`, `384 Кбайт`, `16 Кбайт`, `3 Кбайт`],
+        correct: 0,
+        explain: `V = 128 · 128 · 24 = 393 216 бит = 49 152 байт = 48 Кбайт.`,
+        trap: `Ловушка: 384 получают, разделив биты сразу на 1024 (забыв про деление на 8).`
+      },
+      {
+        id: `q9`,
+        level: `Уровень C (Портфолио)`,
+        topic: `Контекст: Сравнение`,
+        text: `В портфолио: «Доклад.txt» (2048 симв., Win-1251), «Орнамент.bmp» (48 Кбайт), «Домбыра.wav» (моно, 8000 Гц, 8 бит, 4 с). Что верно?`,
+        options: [
+          `Самый большой файл — «Домбыра.wav»`,
+          `Суммарный объём превышает 100 Кбайт`,
+          `При перекодировке в UTF-16 текст займёт 4 Кбайт, а крупнейшим останется «Орнамент.bmp»`,
+          `«Домбыра.wav» занимает меньше 30 Кбайт`
+        ],
+        correct: 2,
+        explain: `Доклад: 2 Кбайт (в UTF-16 → 4 Кбайт). Орнамент: 48 Кбайт. Звук: 8000·8·4 = 256 000 бит = 32 000 байт = 31,25 Кбайт. Сумма = 81,25 Кбайт.`,
+        trap: `Ловушка: звук кажется самым тяжёлым, но 31,25 Кбайт < 48 Кбайт, и 31,25 > 30.`
+      },
+      {
+        id: `q10`,
+        level: `Уровень C (Портфолио)`,
+        topic: `Контекст: Передача`,
+        text: `Все три исходных файла портфолио (суммарно 81,25 Кбайт) отправляют по каналу 32 000 бит/с. Сколько секунд займёт передача?`,
+        options: [`20,8 с`, `20,3 с`, `2,6 с`, `166,4 с`],
+        correct: 0,
+        explain: `81,25 Кбайт = 81,25 · 1024 · 8 = 665 600 бит. Время t = 665 600 / 32 000 = 20,8 с.`,
+        trap: `Ловушка: 2,6 с — забыли ×8; 20,3 с — взяли 1000 вместо 1024.`
+      }
+    ];
+
+    /* =====================================================================
+       APP STATE (Persisted via window.notebookAppApi)
+       ===================================================================== */
+    const DEFAULT_STATE = {
+      activeMode: `mode1`,
+      xp: 0,
+      bestBlitzScore: 0,
+      bestBlitzAcc: null,
+      shannonCompleted: [],
+      quizSolved: []
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+
+    // Ephemeral runtime state for Mode 1 Blitz
+    let blitzCategory = `all`;
+    let blitzTimeLimit = 60;
+    let blitzActive = false;
+    let blitzTimerId = null;
+    let blitzTimeLeft = 60;
+    let blitzScore = 0;
+    let blitzStreak = 0;
+    let blitzCorrectCount = 0;
+    let blitzQueue = [];
+    let blitzIdx = 0;
+    let blitzAnswered = false;
+    let blitzCipherBits = [0, 0, 0, 0, 0, 0, 0, 0];
+
+    // Ephemeral runtime state for Sandbox Byte
+    let sandboxBits = [0, 1, 0, 0, 0, 0, 0, 1]; // 65 = 'A'
+
+    // Ephemeral runtime state for Mode 2 Shannon
+    let currentScenarioIdx = 0;
+    let shannonPlaced = [null, null, null, null, null];
+    let shannonBankItems = [];
+    let selectedSlotIdx = null;
+    let selectedBankText = null;
+    let channelNoiseOn = false;
+    let channelParityOn = true;
+
+    // Ephemeral runtime state for Mode 2B Quiz
+    let currentQuizIdx = 0;
+    let quizAnswers = {}; // qId -> { chosen, ok }
+
+    /* =====================================================================
+       INITIALIZATION & PERSISTENCE
+       ===================================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!Array.isArray(appState.shannonCompleted)) appState.shannonCompleted = [];
+            if (!Array.isArray(appState.quizSolved)) appState.quizSolved = [];
+          }
+        }
+      } catch (e) {
+        // Fallback silently to defaults
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      renderPowersStrip();
+      renderSandboxByte();
+      updateUnitConverter();
+
+      initShannonConstructor();
+      updateTextLab();
+      updateRgbLabStats();
+      updateSoundLab();
+      renderQuizNav();
+      renderQuizQuestion();
+
+      switchMode(appState.activeMode === `mode2` ? `mode2` : `mode1`, true);
+      updateHud();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {}
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeMode: appState.activeMode,
+            xp: appState.xp,
+            bestBlitzScore: appState.bestBlitzScore,
+            bestBlitzAcc: appState.bestBlitzAcc,
+            shannonCompleted: appState.shannonCompleted,
+            quizSolved: appState.quizSolved
+          });
+        }
+      } catch (e) {}
+    }
+
+    function setMascot(mood, message) {
+      const stage = document.getElementById(`mascot-stage`);
+      const textEl = document.getElementById(`mascot-text`);
+      if (stage) stage.setAttribute(`data-mood`, mood);
+      if (textEl && message) textEl.textContent = message;
+    }
+
+    function getRankName(xp) {
+      if (xp >= 700) return `Мастер Шеннона`;
+      if (xp >= 400) return `Архитектор байтов`;
+      if (xp >= 150) return `Кодировщик II ранга`;
+      return `Стажёр кодирования`;
+    }
+
+    function updateHud() {
+      const xpEl = document.getElementById(`hud-xp`);
+      const rankEl = document.getElementById(`hud-rank`);
+      const bestEl = document.getElementById(`hud-best-blitz`);
+      const accEl = document.getElementById(`hud-blitz-acc`);
+      const shEl = document.getElementById(`hud-shannon-done`);
+      const qzEl = document.getElementById(`hud-quiz-done`);
+
+      if (xpEl) xpEl.textContent = `${appState.xp} XP`;
+      if (rankEl) rankEl.textContent = getRankName(appState.xp);
+      if (bestEl) bestEl.textContent = String(appState.bestBlitzScore);
+      if (accEl) accEl.textContent = appState.bestBlitzAcc !== null ? `Точность: ${appState.bestBlitzAcc}%` : `Точность: —`;
+      if (shEl) shEl.textContent = `${appState.shannonCompleted.length} / ${SHANNON_SCENARIOS.length}`;
+      if (qzEl) qzEl.textContent = `${appState.quizSolved.length} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function switchMode(mode, skipSave) {
+      appState.activeMode = mode;
+      const v1 = document.getElementById(`view-mode1`);
+      const v2 = document.getElementById(`view-mode2`);
+      const t1 = document.getElementById(`tab-mode1`);
+      const t2 = document.getElementById(`tab-mode2`);
+
+      if (v1) v1.hidden = mode !== `mode1`;
+      if (v2) v2.hidden = mode !== `mode2`;
+      if (t1) {
+        t1.classList.toggle(`active`, mode === `mode1`);
+        t1.setAttribute(`aria-selected`, mode === `mode1` ? `true` : `false`);
+      }
+      if (t2) {
+        t2.classList.toggle(`active`, mode === `mode2`);
+        t2.setAttribute(`aria-selected`, mode === `mode2` ? `true` : `false`);
+      }
+      if (!skipSave) saveAppState();
+    }
+
+    function toggleCheatsheet() {
+      const panel = document.getElementById(`cheatsheet-panel`);
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<span>Нажмите ещё раз для сброса</span>`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<span>Сбросить прогресс</span>`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<span>Сбросить прогресс</span>`;
+
+      appState = Object.assign({}, DEFAULT_STATE, { activeMode: appState.activeMode });
+      quizAnswers = {};
+      initShannonConstructor();
+      renderQuizNav();
+      renderQuizQuestion();
+      updateHud();
+      saveAppState();
+      setMascot(`idle`, `Прогресс очищен! Готовы к новому рекорду по информатике.`);
+    }
+
+    /* =====================================================================
+       MODE 1: BLITZ TRAINER + 8-BIT SANDBOX + UNIT CONVERTER
+       ===================================================================== */
+    function selectBlitzCategory(cat, btn) {
+      if (blitzActive) return;
+      blitzCategory = cat;
+      const btns = document.querySelectorAll(`[data-cat]`);
+      btns.forEach(b => b.classList.toggle(`active`, b === btn));
+    }
+
+    function selectBlitzTime(sec, btn) {
+      if (blitzActive) return;
+      blitzTimeLimit = sec;
+      const btns = document.querySelectorAll(`[data-time]`);
+      btns.forEach(b => b.classList.toggle(`active`, b === btn));
+      const tt = document.getElementById(`blitz-timer-text`);
+      if (tt) tt.textContent = sec === 0 ? `∞` : formatTime(sec);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function setSandboxLocked(locked) {
+      const banner = document.getElementById(`sandbox-lock-banner`);
+      const content = document.getElementById(`sandbox-content`);
+      if (banner) banner.hidden = !locked;
+      if (content) content.style.display = locked ? `none` : `grid`;
+    }
+
+    function startBlitzRound() {
+      if (blitzTimerId) clearInterval(blitzTimerId);
+
+      const pool = blitzCategory === `all`
+        ? BLITZ_QUESTIONS
+        : BLITZ_QUESTIONS.filter(q => q.cat === blitzCategory);
+
+      blitzQueue = shuffleArray(pool).slice(0, 10);
+      blitzIdx = 0;
+      blitzScore = 0;
+      blitzStreak = 0;
+      blitzCorrectCount = 0;
+      blitzActive = true;
+      blitzTimeLeft = blitzTimeLimit;
+
+      const startBtn = document.getElementById(`btn-start-blitz`);
+      if (startBtn) startBtn.innerHTML = `<span>Перезапустить</span>`;
+
+      setSandboxLocked(blitzTimeLimit > 0);
+      updateBlitzHud();
+      renderBlitzQuestion();
+      setMascot(`idle`, `Раунд пошёл! Внимательно переводите Кбайт в байты (×1024) и байты в биты (×8).`);
+
+      if (blitzTimeLimit > 0) {
+        blitzTimerId = setInterval(() => {
+          blitzTimeLeft -= 1;
+          updateBlitzHud();
+          if (blitzTimeLeft <= 0) {
+            finishBlitzRound(`Время вышло!`);
+          }
+        }, 1000);
+      }
+    }
+
+    function updateBlitzHud() {
+      const tt = document.getElementById(`blitz-timer-text`);
+      const bar = document.getElementById(`blitz-timer-bar`);
+      const sc = document.getElementById(`blitz-score`);
+      const cb = document.getElementById(`blitz-combo`);
+      const qc = document.getElementById(`blitz-q-count`);
+
+      const mult = blitzStreak >= 4 ? 3 : blitzStreak >= 2 ? 2 : 1;
+      if (tt) tt.textContent = blitzTimeLimit === 0 ? `∞` : formatTime(Math.max(0, blitzTimeLeft));
+      if (bar) {
+        const pct = blitzTimeLimit === 0 ? 100 : Math.max(0, (blitzTimeLeft / blitzTimeLimit) * 100);
+        bar.style.width = `${pct}%`;
+        bar.classList.toggle(`danger`, blitzTimeLimit > 0 && blitzTimeLeft <= 12);
+      }
+      if (sc) sc.textContent = String(blitzScore);
+      if (cb) cb.textContent = `×${mult} (${blitzStreak})`;
+      if (qc) qc.textContent = `${Math.min(blitzIdx + 1, blitzQueue.length)} / ${blitzQueue.length}`;
+    }
+
+    function renderBlitzQuestion() {
+      const q = blitzQueue[blitzIdx];
+      if (!q) {
+        finishBlitzRound(`Раунд завершён!`);
+        return;
+      }
+
+      blitzAnswered = false;
+      const badge = document.getElementById(`blitz-q-badge`);
+      const topic = document.getElementById(`blitz-q-topic`);
+      const textEl = document.getElementById(`blitz-q-text`);
+      const optBox = document.getElementById(`blitz-options`);
+      const cipherArea = document.getElementById(`blitz-cipher-area`);
+      const fb = document.getElementById(`blitz-feedback`);
+
+      if (badge) badge.textContent = q.level;
+      if (topic) topic.textContent = q.topic;
+      if (textEl) textEl.textContent = q.text;
+      if (fb) fb.hidden = true;
+
+      if (q.type === `choice`) {
+        if (cipherArea) cipherArea.hidden = true;
+        if (optBox) {
+          optBox.hidden = false;
+          const letters = [`А`, `Б`, `В`, `Г`];
+          optBox.innerHTML = q.options.map((opt, idx) =>
+            `<button type="button" class="option-btn" onclick="answerBlitzChoice(${idx}, this)"><span class="option-letter">${letters[idx]}</span><span>${opt}</span></button>`
+          ).join(``);
+        }
+      } else {
+        if (optBox) optBox.hidden = true;
+        if (cipherArea) {
+          cipherArea.hidden = false;
+          blitzCipherBits = [0, 0, 0, 0, 0, 0, 0, 0];
+          renderBlitzCipherRack();
+        }
+      }
+    }
+
+    function renderBlitzCipherRack() {
+      const rack = document.getElementById(`blitz-bit-rack`);
+      const prev = document.getElementById(`blitz-cipher-preview`);
+      if (!rack) return;
+      const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+      let sum = 0;
+      rack.innerHTML = blitzCipherBits.map((bit, idx) => {
+        if (bit === 1) sum += weights[idx];
+        return `<button type="button" class="bit-tile ${bit === 1 ? `on` : ``}" onclick="toggleBlitzBit(${idx})" ${blitzAnswered ? `disabled` : ``}><span class="bit-val">${bit}</span><span class="bit-weight">${weights[idx]}</span></button>`;
+      }).join(``);
+      if (prev) prev.textContent = `${sum} (${blitzCipherBits.join(``)}₂)`;
+    }
+
+    function toggleBlitzBit(idx) {
+      if (!blitzActive || blitzAnswered) return;
+      blitzCipherBits[idx] = blitzCipherBits[idx] === 1 ? 0 : 1;
+      renderBlitzCipherRack();
+    }
+
+    function answerBlitzChoice(idx, btn) {
+      if (!blitzActive || blitzAnswered) return;
+      blitzAnswered = true;
+      const q = blitzQueue[blitzIdx];
+      const allBtns = document.querySelectorAll(`#blitz-options .option-btn`);
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.correct) b.classList.add(`correct`);
+        else if (i === idx) b.classList.add(`wrong`);
+      });
+      resolveBlitzAnswer(idx === q.correct, q);
+    }
+
+    function submitBlitzCipher() {
+      if (!blitzActive || blitzAnswered) return;
+      blitzAnswered = true;
+      const q = blitzQueue[blitzIdx];
+      const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+      const sum = blitzCipherBits.reduce((acc, b, i) => acc + b * weights[i], 0);
+      renderBlitzCipherRack();
+      resolveBlitzAnswer(sum === q.target, q);
+    }
+
+    function resolveBlitzAnswer(isCorrect, q) {
+      const fb = document.getElementById(`blitz-feedback`);
+      const fbTitle = document.getElementById(`blitz-fb-title`);
+      const fbExplain = document.getElementById(`blitz-fb-explain`);
+      const fbTrap = document.getElementById(`blitz-fb-trap`);
+      const nextBtn = document.getElementById(`btn-blitz-next`);
+
+      if (isCorrect) {
+        blitzStreak += 1;
+        blitzCorrectCount += 1;
+        const mult = blitzStreak >= 4 ? 3 : blitzStreak >= 2 ? 2 : 1;
+        const pts = 20 * mult;
+        blitzScore += pts;
+        appState.xp += pts;
+        setMascot(`cheer`, `Точно в цель! +${pts} очков (комбо ×${mult}). Так держать!`);
+      } else {
+        blitzStreak = 0;
+        setMascot(`oops`, `Попались в ловушку! Разберите решение ниже — в следующий раз не ошибётесь.`);
+      }
+
+      if (fb) {
+        fb.hidden = false;
+        fb.className = `feedback-box ${isCorrect ? `ok` : `bad`}`;
+      }
+      if (fbTitle) fbTitle.textContent = isCorrect ? `Верно!` : `Ошибка!`;
+      if (fbExplain) fbExplain.textContent = q.explain;
+      if (fbTrap) {
+        if (q.trap) {
+          fbTrap.hidden = false;
+          fbTrap.textContent = q.trap;
+        } else {
+          fbTrap.hidden = true;
+        }
+      }
+      if (nextBtn) {
+        nextBtn.textContent = blitzIdx >= blitzQueue.length - 1 ? `Завершить раунд` : `Следующий вопрос →`;
+      }
+
+      updateBlitzHud();
+      updateHud();
+      saveAppState();
+    }
+
+    function nextBlitzQuestion() {
+      if (!blitzActive) return;
+      blitzIdx += 1;
+      if (blitzIdx >= blitzQueue.length) {
+        finishBlitzRound(`Отлично! Все ${blitzQueue.length} заданий пройдены.`);
+      } else {
+        updateBlitzHud();
+        renderBlitzQuestion();
+      }
+    }
+
+    function finishBlitzRound(reason) {
+      if (blitzTimerId) {
+        clearInterval(blitzTimerId);
+        blitzTimerId = null;
+      }
+      blitzActive = false;
+      setSandboxLocked(false);
+
+      const answeredCount = Math.max(1, blitzIdx + (blitzAnswered ? 1 : 0));
+      const totalShown = Math.min(blitzQueue.length, answeredCount);
+      const acc = Math.round((blitzCorrectCount / Math.max(1, totalShown)) * 100);
+
+      if (blitzScore > appState.bestBlitzScore) {
+        appState.bestBlitzScore = blitzScore;
+        appState.bestBlitzAcc = acc;
+      }
+      updateHud();
+      saveAppState();
+
+      const badge = document.getElementById(`blitz-q-badge`);
+      const textEl = document.getElementById(`blitz-q-text`);
+      const optBox = document.getElementById(`blitz-options`);
+      const cipherArea = document.getElementById(`blitz-cipher-area`);
+      const fb = document.getElementById(`blitz-feedback`);
+
+      if (badge) badge.textContent = `Итоги раунда`;
+      if (textEl) textEl.textContent = `${reason} Счёт: ${blitzScore} очков · Верных ответов: ${blitzCorrectCount} (${acc}%).`;
+      if (optBox) optBox.innerHTML = ``;
+      if (cipherArea) cipherArea.hidden = true;
+      if (fb) fb.hidden = true;
+
+      setMascot(`cheer`, `Раунд окончен! Итог: ${blitzScore} очков (${acc}% точности). Попробуете побить рекорд?`);
+    }
+
+    /* Sandbox 8-bit & Converter */
+    function renderSandboxByte() {
+      const rack = document.getElementById(`sandbox-bit-rack`);
+      const binEl = document.getElementById(`sb-bin`);
+      const decEl = document.getElementById(`sb-dec`);
+      const ascEl = document.getElementById(`sb-ascii`);
+      if (!rack) return;
+
+      const weights = [128, 64, 32, 16, 8, 4, 2, 1];
+      let sum = 0;
+      rack.innerHTML = sandboxBits.map((bit, idx) => {
+        if (bit === 1) sum += weights[idx];
+        return `<button type="button" class="bit-tile ${bit === 1 ? `on` : ``}" onclick="toggleSandboxBit(${idx})"><span class="bit-val">${bit}</span><span class="bit-weight">${weights[idx]}</span></button>`;
+      }).join(``);
+
+      if (binEl) binEl.textContent = `${sandboxBits.join(``)}₂`;
+      if (decEl) decEl.textContent = `${sum}₁₀`;
+      if (ascEl) {
+        if (sum >= 32 && sum <= 126) ascEl.textContent = `'${String.fromCharCode(sum)}'`;
+        else ascEl.textContent = `Управляющий / расш. код (${sum})`;
+      }
+    }
+
+    function toggleSandboxBit(idx) {
+      sandboxBits[idx] = sandboxBits[idx] === 1 ? 0 : 1;
+      renderSandboxByte();
+    }
+
+    function clearSandboxByte() {
+      sandboxBits = [0, 0, 0, 0, 0, 0, 0, 0];
+      renderSandboxByte();
+    }
+
+    function updateUnitConverter() {
+      const valEl = document.getElementById(`conv-val`);
+      const unitEl = document.getElementById(`conv-unit`);
+      const resEl = document.getElementById(`conv-results`);
+      if (!valEl || !unitEl || !resEl) return;
+
+      const raw = parseFloat(valEl.value);
+      const val = isNaN(raw) || raw < 0 ? 0 : raw;
+      const u = unitEl.value;
+
+      let bits = 0;
+      if (u === `bit`) bits = val;
+      else if (u === `byte`) bits = val * 8;
+      else if (u === `kb`) bits = val * 1024 * 8;
+      else if (u === `mb`) bits = val * 1024 * 1024 * 8;
+
+      const bytes = bits / 8;
+      const kb = bytes / 1024;
+      const mb = kb / 1024;
+
+      const fmt = n => Number.isInteger(n) ? n.toLocaleString(`ru-RU`) : Number(n.toFixed(4)).toLocaleString(`ru-RU`);
+      resEl.innerHTML = `
+        <div class="conv-row"><span>Биты</span><strong>${fmt(bits)} бит</strong></div>
+        <div class="conv-row"><span>Байты (÷ 8)</span><strong>${fmt(bytes)} байт</strong></div>
+        <div class="conv-row"><span>Килобайты (÷ 1024)</span><strong>${fmt(kb)} Кбайт</strong></div>
+        <div class="conv-row"><span>Мегабайты (÷ 1024)</span><strong>${fmt(mb)} Мбайт</strong></div>
+      `;
+    }
+
+    function renderPowersStrip() {
+      const strip = document.getElementById(`powers-strip`);
+      if (!strip) return;
+      let html = ``;
+      for (let n = 0; n <= 10; n++) {
+        html += `<div class="power-chip"><span>2^${n}</span><strong>${Math.pow(2, n)}</strong></div>`;
+      }
+      strip.innerHTML = html;
+    }
+
+    /* =====================================================================
+       MODE 2A: SHANNON PIPELINE CONSTRUCTOR
+       ===================================================================== */
+    function initShannonConstructor() {
+      renderShannonScenarioPills();
+      loadShannonScenario(currentScenarioIdx);
+    }
+
+    function renderShannonScenarioPills() {
+      const box = document.getElementById(`shannon-scenario-pills`);
+      if (!box) return;
+      box.innerHTML = SHANNON_SCENARIOS.map((sc, idx) => {
+        const isDone = appState.shannonCompleted.includes(sc.id);
+        return `<button type="button" class="pill-btn ${idx === currentScenarioIdx ? `active` : ``} ${isDone ? `done` : ``}" onclick="loadShannonScenario(${idx})">${isDone ? `✓ ` : ``}${sc.title}</button>`;
+      }).join(``);
+    }
+
+    function loadShannonScenario(idx) {
+      currentScenarioIdx = idx;
+      const sc = SHANNON_SCENARIOS[idx];
+      shannonPlaced = [null, null, null, null, null];
+      shannonBankItems = shuffleArray(sc.slots);
+      selectedSlotIdx = null;
+      selectedBankText = null;
+
+      const badge = document.getElementById(`shannon-scenario-badge`);
+      const desc = document.getElementById(`shannon-scenario-desc`);
+      const fb = document.getElementById(`shannon-feedback`);
+      if (badge) badge.textContent = `Ситуация ${idx + 1} из ${SHANNON_SCENARIOS.length}`;
+      if (desc) desc.textContent = `${sc.title}: ${sc.desc}`;
+      if (fb) fb.hidden = true;
+
+      renderShannonScenarioPills();
+      renderShannonPipeline();
+      renderShannonBank();
+    }
+
+    function renderShannonPipeline(validationResults) {
+      const pipe = document.getElementById(`shannon-pipeline`);
+      if (!pipe) return;
+      const roleNames = [
+        `Источник`,
+        `Кодирующее устройство`,
+        `Канал связи`,
+        `Декодирующее устройство`,
+        `Приёмник`
+      ];
+
+      pipe.innerHTML = roleNames.map((role, idx) => {
+        const val = shannonPlaced[idx];
+        let cls = `shannon-slot`;
+        if (val) cls += ` filled`;
+        if (selectedSlotIdx === idx) cls += ` selected-target`;
+        if (Array.isArray(validationResults)) {
+          cls += validationResults[idx] ? ` slot-ok` : ` slot-err`;
+        }
+        return `
+          <button type="button" class="${cls}" onclick="clickShannonSlot(${idx})">
+            <div>
+              <span class="slot-step-num">Шаг 0${idx + 1}</span>
+              <div class="slot-role">${role}</div>
+            </div>
+            <div class="slot-assigned ${val ? `` : `empty`}">${val ? val : `Нажмите, чтобы поместить элемент`}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderShannonBank() {
+      const bank = document.getElementById(`shannon-bank`);
+      if (!bank) return;
+      bank.innerHTML = shannonBankItems.map((item, idx) => {
+        const isUsed = shannonPlaced.includes(item);
+        const isPicked = selectedBankText === item;
+        return `<button type="button" class="bank-chip ${isUsed ? `used` : ``} ${isPicked ? `picked` : ``}" onclick="clickShannonBank(${idx})">${item}</button>`;
+      }).join(``);
+    }
+
+    function clickShannonBank(itemIdx) {
+      const item = shannonBankItems[itemIdx];
+      if (!item) return;
+
+      if (selectedSlotIdx !== null) {
+        // Remove item if it was placed in another slot
+        shannonPlaced = shannonPlaced.map(x => (x === item ? null : x));
+        shannonPlaced[selectedSlotIdx] = item;
+        selectedSlotIdx = null;
+        selectedBankText = null;
+        renderShannonPipeline();
+        renderShannonBank();
+        return;
+      }
+
+      selectedBankText = selectedBankText === item ? null : item;
+      renderShannonBank();
+    }
+
+    function clickShannonSlot(slotIdx) {
+      if (selectedBankText !== null) {
+        shannonPlaced = shannonPlaced.map(x => (x === selectedBankText ? null : x));
+        shannonPlaced[slotIdx] = selectedBankText;
+        selectedBankText = null;
+        selectedSlotIdx = null;
+        renderShannonPipeline();
+        renderShannonBank();
+        return;
+      }
+
+      if (shannonPlaced[slotIdx] !== null && selectedSlotIdx === null) {
+        // Selecting an empty slot or clicking occupied slot clears/selects
+        selectedSlotIdx = slotIdx;
+      } else if (selectedSlotIdx === slotIdx) {
+        shannonPlaced[slotIdx] = null;
+        selectedSlotIdx = null;
+      } else {
+        selectedSlotIdx = slotIdx;
+      }
+      renderShannonPipeline();
+    }
+
+    function clearShannonSlots() {
+      shannonPlaced = [null, null, null, null, null];
+      selectedSlotIdx = null;
+      selectedBankText = null;
+      const fb = document.getElementById(`shannon-feedback`);
+      if (fb) fb.hidden = true;
+      renderShannonPipeline();
+      renderShannonBank();
+    }
+
+    function checkShannonPipeline() {
+      const sc = SHANNON_SCENARIOS[currentScenarioIdx];
+      const fb = document.getElementById(`shannon-feedback`);
+      const fbTitle = document.getElementById(`shannon-fb-title`);
+      const fbExplain = document.getElementById(`shannon-fb-explain`);
+      const fbTrap = document.getElementById(`shannon-fb-trap`);
+
+      if (shannonPlaced.some(x => x === null)) {
+        if (fb) {
+          fb.hidden = false;
+          fb.className = `feedback-box bad`;
+        }
+        if (fbTitle) fbTitle.textContent = `Заполните все 5 слотов схемы Шеннона`;
+        if (fbExplain) fbExplain.textContent = `Выберите элемент из банка ниже и поместите его в пустые ячейки.`;
+        if (fbTrap) fbTrap.hidden = true;
+        return;
+      }
+
+      const results = shannonPlaced.map((val, idx) => val === sc.slots[idx]);
+      const allOk = results.every(Boolean);
+      renderShannonPipeline(results);
+
+      if (fb) {
+        fb.hidden = false;
+        fb.className = `feedback-box ${allOk ? `ok` : `bad`}`;
+      }
+      if (allOk) {
+        let bonusMsg = ``;
+        if (!appState.shannonCompleted.includes(sc.id)) {
+          appState.shannonCompleted.push(sc.id);
+          appState.xp += 50;
+          bonusMsg = ` (+50 XP)`;
+          updateHud();
+          renderShannonScenarioPills();
+          saveAppState();
+        }
+        if (fbTitle) fbTitle.textContent = `Схема Шеннона собрана безупречно!${bonusMsg}`;
+        if (fbExplain) fbExplain.textContent = sc.explain;
+        if (fbTrap) fbTrap.hidden = true;
+        setMascot(`cheer`, `Отличная работа архитектора! Сигнал прошёл весь путь от источника до приёмника.`);
+      } else {
+        const wrongCount = results.filter(x => !x).length;
+        if (fbTitle) fbTitle.textContent = `Найдены неточности (перепутано узлов: ${wrongCount})`;
+        if (fbExplain) fbExplain.textContent = `Подсвеченные красным ячейки стоят не на своих местах. Проверьте: Источник создаёт сообщение, Кодер превращает его в сигнал, Канал — среда передачи.`;
+        if (fbTrap) {
+          fbTrap.hidden = false;
+          fbTrap.textContent = sc.trap;
+        }
+        setMascot(`oops`, `Почти готово! Внимательно проверьте, где среда передачи (канал), а где преобразователь сигнала.`);
+      }
+    }
+
+    function toggleChannelNoise() {
+      channelNoiseOn = !channelNoiseOn;
+      updateChannelVisual();
+    }
+
+    function toggleErrorControl() {
+      channelParityOn = !channelParityOn;
+      updateChannelVisual();
+    }
+
+    function updateChannelVisual() {
+      const btnN = document.getElementById(`btn-toggle-noise`);
+      const btnP = document.getElementById(`btn-toggle-parity`);
+      const spikes = document.getElementById(`noise-spikes`);
+      const beam = document.getElementById(`signal-beam`);
+      const status = document.getElementById(`signal-status-text`);
+
+      if (btnN) {
+        btnN.setAttribute(`aria-pressed`, channelNoiseOn ? `true` : `false`);
+        btnN.innerHTML = `<span>Помехи (шум): ${channelNoiseOn ? `Вкл` : `Выкл`}</span>`;
+      }
+      if (btnP) {
+        btnP.setAttribute(`aria-pressed`, channelParityOn ? `true` : `false`);
+        btnP.innerHTML = `<span>Контроль ошибок (бит чётности): ${channelParityOn ? `Вкл` : `Выкл`}</span>`;
+      }
+      if (spikes) spikes.setAttribute(`opacity`, channelNoiseOn ? `1` : `0`);
+      if (beam) beam.setAttribute(`stroke`, channelNoiseOn && !channelParityOn ? `var(--error)` : `var(--tertiary)`);
+
+      if (status) {
+        if (!channelNoiseOn) {
+          status.textContent = `Канал чист: сигнал передаётся от источника к приёмнику без искажений.`;
+        } else if (channelParityOn) {
+          status.textContent = `В канале помехи, но цифровой сигнал с контрольным битом чётности и повторной передачей защищает данные!`;
+        } else {
+          status.textContent = `Внимание! Помехи (шум) без помехоустойчивого кодирования искажают сигнал в канале связи.`;
+        }
+      }
+    }
+
+    /* =====================================================================
+       MODE 2B: ENCODING LAB (TEXT / RGB / SOUND)
+       ===================================================================== */
+    function switchLabTab(tab) {
+      const tabs = [`text`, `rgb`, `sound`];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`lab-btn-${t}`);
+        const pane = document.getElementById(`lab-pane-${t}`);
+        if (btn) btn.classList.toggle(`active`, t === tab);
+        if (pane) pane.hidden = t !== tab;
+      });
+    }
+
+    function setTextLabPreset(txt) {
+      const inp = document.getElementById(`lab-text-input`);
+      if (inp) {
+        inp.value = txt;
+        updateTextLab();
+      }
+    }
+
+    function updateTextLab() {
+      const inp = document.getElementById(`lab-text-input`);
+      const tbody = document.getElementById(`lab-text-tbody`);
+      const bytesBox = document.getElementById(`lab-text-bytes`);
+      if (!inp || !tbody || !bytesBox) return;
+
+      const str = inp.value || ``;
+      const k = str.length;
+      const kazChars = /[әғқңөұүһӘҒҚҢӨҰҮҺ]/;
+      const cyrChars = /[а-яА-ЯёЁ]/;
+      const hasKaz = kazChars.test(str);
+      const hasCyr = cyrChars.test(str);
+
+      // UTF-8 byte calculation
+      let utf8Bytes = 0;
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+        if (code < 128) utf8Bytes += 1;
+        else if (code < 2048) utf8Bytes += 2;
+        else utf8Bytes += 3;
+      }
+
+      tbody.innerHTML = `
+        <tr>
+          <td>ASCII (7/8 бит)</td>
+          <td class="mono">1 байт</td>
+          <td class="mono">${k} байт (${k * 8} бит)</td>
+          <td>${hasCyr || hasKaz ? `<span style="color: var(--error);">Только латиница!</span>` : `<span style="color: var(--positive);">Поддерживается</span>`}</td>
+        </tr>
+        <tr>
+          <td>Windows-1251</td>
+          <td class="mono">1 байт</td>
+          <td class="mono">${k} байт (${k * 8} бит)</td>
+          <td>${hasKaz ? `<span style="color: var(--error);">Нет қаз букв (ә,ғ,қ...)</span>` : `<span style="color: var(--positive);">Поддерживается</span>`}</td>
+        </tr>
+        <tr>
+          <td>Unicode UTF-16</td>
+          <td class="mono">2 байта</td>
+          <td class="mono">${k * 2} байт (${k * 16} бит)</td>
+          <td><span style="color: var(--positive);">Все языки мира</span></td>
+        </tr>
+        <tr>
+          <td>Unicode UTF-8</td>
+          <td class="mono">1–4 байта</td>
+          <td class="mono">${utf8Bytes} байт (${utf8Bytes * 8} бит)</td>
+          <td><span style="color: var(--positive);">Веб-стандарт (қаз/кир — 2Б)</span></td>
+        </tr>
+      `;
+
+      // First 5 characters breakdown
+      const sample = str.slice(0, 5).split(``);
+      if (sample.length === 0) {
+        bytesBox.innerHTML = `<div class="conv-row"><span>Пустая строка</span><strong>K = 0</strong></div>`;
+      } else {
+        bytesBox.innerHTML = sample.map(ch => {
+          const code = ch.charCodeAt(0);
+          const bin = code.toString(2).padStart(code > 255 ? 16 : 8, `0`);
+          const label = ch === ` ` ? `Пробел` : `'${ch}'`;
+          return `<div class="conv-row"><span>${label} (код ${code})</span><strong>${bin}₂</strong></div>`;
+        }).join(``);
+      }
+    }
+
+    function updateRgbFromSlider() {
+      const rEl = document.getElementById(`rgb-r`);
+      const gEl = document.getElementById(`rgb-g`);
+      const bEl = document.getElementById(`rgb-b`);
+      const rnEl = document.getElementById(`rgb-r-num`);
+      const gnEl = document.getElementById(`rgb-g-num`);
+      const bnEl = document.getElementById(`rgb-b-num`);
+      if (!rEl || !gEl || !bEl) return;
+      if (rnEl) rnEl.value = rEl.value;
+      if (gnEl) gnEl.value = gEl.value;
+      if (bnEl) bnEl.value = bEl.value;
+      updateRgbLabStats();
+    }
+
+    function updateRgbFromNumber(ch, val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num)) num = 0;
+      num = Math.max(0, Math.min(255, num));
+      const slider = document.getElementById(`rgb-${ch}`);
+      if (slider) slider.value = num;
+      updateRgbLabStats();
+    }
+
+    function setRgbPreset(r, g, b) {
+      const ids = [`r`, `g`, `b`];
+      const vals = [r, g, b];
+      ids.forEach((ch, i) => {
+        const s = document.getElementById(`rgb-${ch}`);
+        const n = document.getElementById(`rgb-${ch}-num`);
+        if (s) s.value = vals[i];
+        if (n) n.value = vals[i];
+      });
+      updateRgbLabStats();
+    }
+
+    function updateRgbLabStats() {
+      const r = parseInt((document.getElementById(`rgb-r`) || {}).value || 0, 10);
+      const g = parseInt((document.getElementById(`rgb-g`) || {}).value || 0, 10);
+      const b = parseInt((document.getElementById(`rgb-b`) || {}).value || 0, 10);
+      const orb = document.getElementById(`rgb-orb`);
+      const resVal = (document.getElementById(`rgb-res`) || {}).value || `128`;
+      const depth = parseInt((document.getElementById(`rgb-depth`) || {}).value || 24, 10);
+      const stats = document.getElementById(`rgb-stats`);
+
+      if (orb) orb.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+      let w = 128, h = 128;
+      if (resVal === `64`) { w = 64; h = 64; }
+      else if (resVal === `1920x1080`) { w = 1920; h = 1080; }
+
+      const colorsCount = Math.pow(2, depth);
+      const bits = w * h * depth;
+      const bytes = bits / 8;
+      const kb = bytes / 1024;
+      const fmt = n => Number.isInteger(n) ? n.toLocaleString(`ru-RU`) : Number(n.toFixed(2)).toLocaleString(`ru-RU`);
+
+      const binR = r.toString(2).padStart(8, `0`);
+      const binG = g.toString(2).padStart(8, `0`);
+      const binB = b.toString(2).padStart(8, `0`);
+
+      if (stats) {
+        stats.innerHTML = `
+          <div class="conv-row"><span>24-бит код RGB (${r}, ${g}, ${b})</span><strong>${binR} ${binG} ${binB}</strong></div>
+          <div class="conv-row"><span>Палитра N = 2^${depth}</span><strong>${colorsCount.toLocaleString(`ru-RU`)} цветов</strong></div>
+          <div class="conv-row"><span>Объём кадра ${w}×${h} (V = W·H·i)</span><strong>${fmt(kb)} Кбайт (${fmt(bytes)} байт)</strong></div>
+        `;
+      }
+    }
+
+    function updateSoundLab() {
+      const f = parseInt((document.getElementById(`snd-freq`) || {}).value || 8000, 10);
+      const i = parseInt((document.getElementById(`snd-depth`) || {}).value || 16, 10);
+      let t = parseFloat((document.getElementById(`snd-time`) || {}).value || 10);
+      if (isNaN(t) || t < 1) t = 1;
+      const k = parseInt((document.getElementById(`snd-ch`) || {}).value || 1, 10);
+
+      const bits = f * i * t * k;
+      const bytes = bits / 8;
+      const kb = bytes / 1024;
+      const mb = kb / 1024;
+      const levels = Math.pow(2, i);
+      const fmt = n => Number.isInteger(n) ? n.toLocaleString(`ru-RU`) : Number(n.toFixed(2)).toLocaleString(`ru-RU`);
+
+      const stats = document.getElementById(`snd-stats`);
+      if (stats) {
+        stats.innerHTML = `
+          <div class="conv-row"><span>Уровней квантования (N = 2^${i})</span><strong>${levels.toLocaleString(`ru-RU`)}</strong></div>
+          <div class="conv-row"><span>Объём V = f·i·t·k</span><strong>${fmt(kb)} Кбайт (${fmt(mb)} Мбайт)</strong></div>
+          <div class="conv-row"><span>В битах и байтах</span><strong>${fmt(bits)} бит / ${fmt(bytes)} байт</strong></div>
+        `;
+      }
+
+      // Draw analog wave + quantized staircase wave in SVG
+      const svg = document.getElementById(`sound-wave-svg`);
+      if (!svg) return;
+      const w = 440, h = 120, mid = 60, amp = 44;
+      let analogPts = [];
+      for (let x = 10; x <= w - 10; x += 4) {
+        const y = mid - Math.sin((x - 10) / 55) * amp;
+        analogPts.push(`${x},${y.toFixed(1)}`);
+      }
+
+      const stepCount = f === 8000 ? 18 : f === 44100 ? 36 : 48;
+      const stepDx = (w - 20) / stepCount;
+      const qLevels = Math.min(32, levels);
+      let quantPath = ``;
+      for (let s = 0; s < stepCount; s++) {
+        const x0 = 10 + s * stepDx;
+        const x1 = x0 + stepDx;
+        const rawVal = Math.sin((x0 - 10) / 55); // -1..1
+        const snapped = Math.round(((rawVal + 1) / 2) * (qLevels - 1)) / (qLevels - 1);
+        const y = mid - (snapped * 2 - 1) * amp;
+        if (s === 0) quantPath += `M ${x0.toFixed(1)},${y.toFixed(1)} L ${x1.toFixed(1)},${y.toFixed(1)}`;
+        else quantPath += ` L ${x0.toFixed(1)},${y.toFixed(1)} L ${x1.toFixed(1)},${y.toFixed(1)}`;
+      }
+
+      svg.innerHTML = `
+        <line x1="10" y1="${mid}" x2="${w - 10}" y2="${mid}" stroke="var(--outline-variant)" stroke-width="1"/>
+        <polyline points="${analogPts.join(` `)}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="${quantPath}" fill="none" stroke="var(--tertiary)" stroke-width="2.2"/>
+        <text x="14" y="16" fill="var(--primary)" font-size="11" font-family="var(--font-label)">Аналоговая волна</text>
+        <text x="170" y="16" fill="var(--tertiary)" font-size="11" font-family="var(--font-label)">Квантование (${levels.toLocaleString(`ru-RU`)} уровней)</text>
+      `;
+    }
+
+    /* =====================================================================
+       MODE 2B: ENCODING MINI-QUIZ
+       ===================================================================== */
+    function renderQuizNav() {
+      const box = document.getElementById(`quiz-nav-dots`);
+      if (!box) return;
+      box.innerHTML = QUIZ_QUESTIONS.map((q, idx) => {
+        const isSolved = appState.quizSolved.includes(q.id);
+        const cls = `pill-btn ${idx === currentQuizIdx ? `active` : ``} ${isSolved ? `done` : ``}`;
+        return `<button type="button" class="${cls}" onclick="goToQuiz(${idx})">${idx + 1}</button>`;
+      }).join(``);
+    }
+
+    function goToQuiz(idx) {
+      currentQuizIdx = idx;
+      renderQuizNav();
+      renderQuizQuestion();
+    }
+
+    function moveQuiz(delta) {
+      const next = (currentQuizIdx + delta + QUIZ_QUESTIONS.length) % QUIZ_QUESTIONS.length;
+      goToQuiz(next);
+    }
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      if (!q) return;
+
+      const prog = document.getElementById(`quiz-progress-badge`);
+      const lvl = document.getElementById(`quiz-level-badge`);
+      const top = document.getElementById(`quiz-topic-badge`);
+      const txt = document.getElementById(`quiz-q-text`);
+      const opts = document.getElementById(`quiz-options`);
+      const fb = document.getElementById(`quiz-feedback`);
+
+      if (prog) prog.textContent = `${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}`;
+      if (lvl) lvl.textContent = q.level;
+      if (top) top.textContent = q.topic;
+      if (txt) txt.textContent = q.text;
+
+      const prevAns = quizAnswers[q.id];
+      const letters = [`А`, `Б`, `В`, `Г`];
+      if (opts) {
+        opts.innerHTML = q.options.map((opt, idx) => {
+          let cls = `option-btn`;
+          if (prevAns) {
+            if (idx === q.correct) cls += ` correct`;
+            else if (idx === prevAns.chosen) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" ${prevAns ? `disabled` : ``} onclick="answerQuizQuestion(${idx})"><span class="option-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+        }).join(``);
+      }
+
+      if (fb) {
+        if (prevAns) {
+          fb.hidden = false;
+          fb.className = `feedback-box ${prevAns.ok ? `ok` : `bad`}`;
+          const ft = document.getElementById(`quiz-fb-title`);
+          const fe = document.getElementById(`quiz-fb-explain`);
+          const ftr = document.getElementById(`quiz-fb-trap`);
+          if (ft) ft.textContent = prevAns.ok ? `Верно!` : `Есть ошибка!`;
+          if (fe) fe.textContent = q.explain;
+          if (ftr) {
+            ftr.hidden = !q.trap;
+            ftr.textContent = q.trap || ``;
+          }
+        } else {
+          fb.hidden = true;
+        }
+      }
+    }
+
+    function answerQuizQuestion(idx) {
+      const q = QUIZ_QUESTIONS[currentQuizIdx];
+      if (!q || quizAnswers[q.id]) return;
+
+      const isOk = idx === q.correct;
+      quizAnswers[q.id] = { chosen: idx, ok: isOk };
+
+      if (isOk) {
+        if (!appState.quizSolved.includes(q.id)) {
+          appState.quizSolved.push(q.id);
+          appState.xp += 30;
+        }
+        setMascot(`cheer`, `Отличный ответ по теме «${q.topic}»! Формула сработала безошибочно.`);
+      } else {
+        setMascot(`oops`, `Обратите внимание на разбор и «Типичную ловушку» — такие дистракторы часто бывают на ОЗП.`);
+      }
+
+      updateHud();
+      renderQuizNav();
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
