@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Лаборатория Баз Данных и SQL — Тренажёр ОЗП (День 8)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sapphire, Turquoise, Warm Gold & Pearl White) */
+      --background: #f2f6fc;
+      --surface-container-low: #ffffff;
+      --surface-container: #e6eef9;
+      --surface-container-high: #d7e4f5;
+
+      /* Ink */
+      --on-surface: #0d1e3a;
+      --on-surface-variant: #3c5273;
+
+      /* Rules & Outlines */
+      --outline: #8a9fbd;
+      --outline-variant: #cedbef;
+
+      /* Accents: Sapphire, Turquoise, Warm Gold */
+      --primary: #13428a;
+      --primary-hover: #0e336e;
+      --on-primary: #ffffff;
+      --primary-container: #dce9fb;
+      --on-primary-container: #0f3269;
+
+      --secondary: #0a7a82;
+      --secondary-hover: #086168;
+      --on-secondary: #ffffff;
+      --secondary-container: #d6f3f5;
+      --on-secondary-container: #064d52;
+
+      --tertiary: #966206;
+      --tertiary-fill: #e8aa2b;
+      --tertiary-fill-deep: #c48511;
+      --tertiary-container: #fef1cf;
+      --on-tertiary-container: #5c3b02;
+
+      /* Hero Navy 3D Surface */
+      --hero-bg-top: #15366b;
+      --hero-bg-bottom: #0b2044;
+      --hero-ink: #ffffff;
+      --hero-ink-muted: #c8daf4;
+      --hero-gold: #f2be49;
+      --hero-turquoise: #2fd0db;
+
+      /* Semantic */
+      --positive: #117a53;
+      --positive-container: #d8f5e9;
+      --on-positive-container: #0a4f35;
+      --warning: #9c5b07;
+      --warning-container: #fef0d5;
+      --error: #b8252e;
+      --error-container: #fce3e5;
+      --on-error: #ffffff;
+
+      /* Focus */
+      --focus: #0a7a82;
+
+      /* Data series */
+      --data-1: #13428a;
+      --data-2: #0a7a82;
+      --data-3: #e8aa2b;
+      --data-4: #117a53;
+      --data-context: #b9c8de;
+
+      /* Fonts */
+      --font-headline: 'Nunito', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale (Tool / Dashboard) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape (Sticker playful rounded slabs & pills) */
+      --rounded-sm: 0.625rem;
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* 3D Educational Cartoon Tinted Shadows & Effects */
+      --shadow-sapphire: 0 6px 20px rgb(19 66 138 / 0.14), 0 4px 0 rgb(19 66 138 / 0.12);
+      --shadow-sapphire-deep: 0 10px 28px rgb(19 66 138 / 0.24), 0 5px 0 rgb(15 50 105 / 0.22);
+      --shadow-turquoise: 0 6px 20px rgb(10 122 130 / 0.16), 0 4px 0 rgb(10 122 130 / 0.15);
+      --shadow-gold: 0 6px 20px rgb(196 133 17 / 0.18), 0 4px 0 rgb(196 133 17 / 0.18);
+      --shadow-card: 0 8px 24px rgb(13 30 58 / 0.08), 0 4px 0 rgb(206 219 239 / 0.9);
+      --shadow-btn-primary: 0 4px 0 #0a2450, 0 8px 18px rgb(19 66 138 / 0.24);
+      --shadow-btn-secondary: 0 4px 0 #064d52, 0 8px 18px rgb(10 122 130 / 0.22);
+      --shadow-btn-gold: 0 4px 0 #9e6a08, 0 8px 18px rgb(232 170 43 / 0.28);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-3px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* SVG Gradient Utility Stops (no inline hex in body) */
+    .stop-sapphire-light { stop-color: #3a7be0; }
+    .stop-sapphire-dark { stop-color: #13428a; }
+    .stop-turquoise-light { stop-color: #2fd0db; }
+    .stop-turquoise-dark { stop-color: #0a7a82; }
+    .stop-gold-light { stop-color: #ffe28a; }
+    .stop-gold-mid { stop-color: #e8aa2b; }
+    .stop-gold-dark { stop-color: #a86c08; }
+    .stop-pearl { stop-color: #ffffff; }
+    .stop-ice { stop-color: #dce9fb; }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Banner with 3D Sapphire Depth & Kazakh Ornament */
+    .hero-banner {
+      background: linear-gradient(155deg, var(--hero-bg-top) 0%, var(--hero-bg-bottom) 100%);
+      color: var(--hero-ink);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-sapphire-deep);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid var(--tertiary-fill);
+    }
+
+    .ornament-strip {
+      width: 100%;
+      height: 22px;
+      display: block;
+      margin-bottom: var(--space-md);
+      opacity: 0.92;
+    }
+    .ornament-strip-bottom {
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .hero-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: rgb(255 255 255 / 0.12);
+      border: 1px solid rgb(242 190 73 / 0.45);
+      color: var(--hero-gold);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm);
+      color: var(--hero-ink);
+    }
+    .hero-title .accent-gold {
+      color: var(--hero-gold);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--hero-ink-muted);
+      max-width: 60ch;
+      font-size: var(--body-size);
+    }
+
+    /* Scoreboard HUD inside Hero */
+    .hud-panel {
+      background: rgb(255 255 255 / 0.1);
+      border: 1px solid rgb(255 255 255 / 0.18);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      backdrop-filter: blur(6px);
+    }
+    .hud-stat {
+      background: rgb(9 25 52 / 0.48);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm);
+      text-align: center;
+      border-bottom: 2px solid rgb(47 208 219 / 0.45);
+    }
+    .hud-stat-label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--hero-ink-muted);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .hud-stat-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--hero-gold);
+      line-height: 1.1;
+    }
+    .hud-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+
+    /* Tactile 3D Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-btn-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-btn-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--secondary-hover);
+    }
+    .btn-gold {
+      background: var(--tertiary-fill);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-btn-gold);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--hero-gold);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: 0 3px 0 var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost-light {
+      background: rgb(255 255 255 / 0.14);
+      color: var(--hero-ink);
+      border: 1px solid rgb(255 255 255 / 0.25);
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.22);
+    }
+
+    /* Game Selector Cards (3 Modes) */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .mode-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-card:hover {
+      transform: var(--lift);
+    }
+    .mode-card.is-active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--surface-container-low) 0%, var(--primary-container) 100%);
+      box-shadow: var(--shadow-sapphire-deep);
+    }
+    .mode-card.mode-architect.is-active {
+      border-color: var(--secondary);
+      background: linear-gradient(180deg, var(--surface-container-low) 0%, var(--secondary-container) 100%);
+      box-shadow: var(--shadow-turquoise);
+    }
+    .mode-card.mode-detective.is-active {
+      border-color: var(--tertiary-fill-deep);
+      background: linear-gradient(180deg, var(--surface-container-low) 0%, var(--tertiary-container) 100%);
+      box-shadow: var(--shadow-gold);
+    }
+    .mode-icon-box {
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mode-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .mode-card.is-active .mode-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .mode-card.mode-architect.is-active .mode-badge {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .mode-card.mode-detective.is-active .mode-badge {
+      background: var(--tertiary-fill);
+      color: var(--on-surface);
+    }
+    .mode-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: 0;
+    }
+    .mode-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Reference Drawer (Student Table & Cheat Sheet) */
+    .ref-drawer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: none;
+    }
+    .ref-drawer.is-open {
+      display: block;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ref-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .ref-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Main Arena Card */
+    .arena-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .arena-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--surface-container);
+      margin-bottom: var(--space-lg);
+    }
+    .arena-title-group h2 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .arena-title-group p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Level Stepper Pills */
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .level-pill {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .level-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+    }
+    .level-pill.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sapphire);
+    }
+    .level-pill.is-solved {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .level-pill.is-current.is-solved {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Mission Briefing Box */
+    .mission-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-left: 5px solid var(--tertiary-fill);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .mission-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .mission-text {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .mission-hint-note {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Data Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .data-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--surface-container);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .data-table tbody tr:nth-child(even) {
+      background: var(--background);
+    }
+    .data-table tbody tr.row-match {
+      background: var(--secondary-container);
+      font-weight: 600;
+    }
+    .data-table tbody tr.row-match-gold {
+      background: var(--tertiary-container);
+      font-weight: 600;
+    }
+    .data-table tbody tr.row-match-both {
+      background: var(--positive-container);
+      font-weight: 700;
+    }
+    .data-table tbody tr.row-selected {
+      background: var(--primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      font-weight: 600;
+    }
+    .data-table tbody tr.is-clickable {
+      cursor: pointer;
+    }
+    .data-table tbody tr.is-clickable:hover {
+      background: var(--surface-container);
+    }
+
+    /* =====================================================================
+       GAME 1: SQL CONSTRUCTOR STYLES
+       ===================================================================== */
+    .sql-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sql-tray-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sql-dropzone {
+      min-height: 112px;
+      background: var(--hero-bg-bottom);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      align-content: flex-start;
+      border: 2px dashed var(--secondary);
+      box-shadow: inset 0 4px 14px rgb(0 0 0 / 0.25);
+      margin-bottom: var(--space-md);
+    }
+    .sql-dropzone-empty {
+      color: var(--hero-ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      margin: auto;
+      text-align: center;
+      padding: var(--space-sm);
+    }
+
+    .sql-bank {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      min-height: 84px;
+      margin-bottom: var(--space-md);
+    }
+
+    .sql-chip {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: 0 3px 0 var(--primary-container);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .sql-chip:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+    }
+    .sql-chip.is-keyword {
+      border-color: var(--tertiary-fill-deep);
+      color: var(--on-surface);
+      background: var(--tertiary-container);
+      box-shadow: 0 3px 0 var(--tertiary-fill);
+    }
+    .sql-chip.is-placed {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--hero-turquoise);
+      box-shadow: 0 3px 0 var(--hero-bg-top);
+    }
+    .sql-chip.is-placed.is-keyword {
+      background: var(--tertiary-fill);
+      color: var(--on-surface);
+      border-color: var(--hero-gold);
+    }
+    .sql-chip:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+    }
+
+    /* Pipeline Visualizer (FROM -> WHERE -> SELECT -> ORDER BY) */
+    .pipeline-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .pipeline-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .pipeline-step {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm);
+      text-align: center;
+      border: 2px solid var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-short) var(--ease-out);
+    }
+    .pipeline-step.is-lit {
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+      transform: translateY(-2px);
+    }
+    .pipeline-step-num {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-xs);
+    }
+    .pipeline-step-code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pipeline-step-desc {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       GAME 2: ARCHITECT OF RELATIONAL DB STYLES
+       ===================================================================== */
+    .architect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+      margin-bottom: var(--space-lg);
+    }
+    .db-table-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-sapphire);
+      overflow: hidden;
+    }
+    .db-table-card.is-secondary {
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-turquoise);
+    }
+    .db-table-card.is-bridge {
+      border-color: var(--tertiary-fill-deep);
+      box-shadow: var(--shadow-gold);
+    }
+    .db-table-head {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-headline);
+      font-weight: 900;
+    }
+    .db-table-card.is-secondary .db-table-head {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .db-table-card.is-bridge .db-table-head {
+      background: var(--tertiary-fill);
+      color: var(--on-surface);
+    }
+    .db-field-list {
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .db-field-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .db-field-btn:hover {
+      background: var(--surface-container);
+      transform: translateX(2px);
+    }
+    .db-field-btn.is-pk {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-fill-deep);
+      font-weight: 700;
+    }
+    .db-field-btn.is-fk {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      font-weight: 700;
+    }
+    .db-field-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    .db-field-btn.is-error {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .db-field-name {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .db-field-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .db-field-btn.is-pk .db-field-tag {
+      background: var(--tertiary-fill);
+      color: var(--on-surface);
+    }
+    .db-field-btn.is-fk .db-field-tag {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .relation-controls {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .cardinality-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .choice-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+    }
+    .choice-pill.is-chosen {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sapphire);
+    }
+
+    .dtype-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .dtype-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .dtype-card label {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      color: var(--primary);
+    }
+    .dtype-card small {
+      display: block;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .select-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       GAME 3: MASK & FILTER DETECTIVE STYLES
+       ===================================================================== */
+    .detective-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .detective-lab {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .code-banner {
+      background: var(--hero-bg-bottom);
+      color: var(--hero-gold);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: var(--space-md);
+      border-radius: var(--rounded-sm);
+      border-left: 4px solid var(--hero-turquoise);
+      overflow-x: auto;
+    }
+    .option-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      transform: translateX(3px);
+      border-color: var(--secondary);
+    }
+    .option-btn.is-chosen {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-secondary-container);
+    }
+
+    .pair-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: none;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .feedback-box.is-visible {
+      display: flex;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-success {
+      background: var(--positive-container);
+      border: 2px solid var(--positive);
+      color: var(--on-positive-container);
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      border: 2px solid var(--error);
+      color: var(--error);
+    }
+    .feedback-box.is-info {
+      background: var(--tertiary-container);
+      border: 2px solid var(--tertiary-fill-deep);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-body h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 900;
+    }
+    .feedback-body p {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    .trap-callout {
+      margin-top: var(--space-md);
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-fill-deep);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-tertiary-container);
+      font-size: 0.9rem;
+    }
+
+    /* Footer source note */
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      padding: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-top-row,
+      .mode-switcher,
+      .sql-workspace,
+      .detective-split {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .hero-banner,
+      .arena-panel {
+        padding: var(--space-md);
+      }
+      .hud-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .mission-box {
+        grid-template-columns: 1fr;
+      }
+      .pair-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-grid">
+
+    <!-- HERO HEADER WITH 3D SAPPHIRE-GOLD-TURQUOISE PALETTE & KAZAKH ORNAMENT -->
+    <header class="hero-banner">
+      <!-- Kazakh "Qoshqar Muyiz" ornamental top border -->
+      <svg class="ornament-strip" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="qoshqar-pattern" x="0" y="0" width="120" height="28" patternUnits="userSpaceOnUse">
+            <path d="M 0 14 L 18 14 C 24 14 26 4 18 4 C 12 4 12 10 17 11 M 60 14 L 42 14 C 36 14 34 4 42 4 C 48 4 48 10 43 11" fill="none" stroke="var(--hero-gold)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M 60 14 L 78 14 C 84 14 86 24 78 24 C 72 24 72 18 77 17 M 120 14 L 102 14 C 96 14 94 24 102 24 C 108 24 108 18 103 17" fill="none" stroke="var(--hero-turquoise)" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="60,8 65,14 60,20 55,14" fill="var(--hero-gold)"/>
+            <circle cx="30" cy="14" r="2.2" fill="var(--hero-turquoise)"/>
+            <circle cx="90" cy="14" r="2.2" fill="var(--hero-gold)"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1200" height="28" fill="url(#qoshqar-pattern)"/>
+      </svg>
+
+      <div class="hero-top-row">
+        <div>
+          <span class="hero-kicker">Подготовка к ОЗП · Информатика · День 8 из 14</span>
+          <h1 class="hero-title">Лаборатория <span class="accent-gold">Баз Данных и SQL</span></h1>
+          <p class="hero-subtitle">Три интерактивных тренажёра по реляционной модели, ключам и связям, маскам поиска, фильтрации и SQL-запросам на реальной базе «Ученики» и «Школьная библиотека».</p>
+        </div>
+
+        <section class="hud-panel" aria-label="Прогресс тренировки">
+          <div class="hud-stat">
+            <span class="hud-stat-label">Баллы XP</span>
+            <span class="hud-stat-value" id="hud-score">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Серия</span>
+            <span class="hud-stat-value" id="hud-streak">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Пройдено</span>
+            <span class="hud-stat-value" id="hud-done">0 / 18</span>
+          </div>
+          <div class="hud-actions">
+            <button type="button" class="btn btn-ghost-light" id="toggle-ref-btn" onclick="toggleReferenceDrawer()">
+              Открыть таблицу «Ученики» и шпаргалку
+            </button>
+            <button type="button" class="btn btn-ghost-light" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              Сбросить прогресс
+            </button>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <!-- COLLAPSIBLE REFERENCE DRAWER -->
+    <section class="ref-drawer" id="ref-drawer" aria-label="Справочные материалы">
+      <div class="ref-header">
+        <div class="ref-tabs">
+          <button type="button" class="choice-pill is-chosen" id="ref-tab-students" onclick="switchRefTab('students')">Таблица «Ученики» (12 записей)</button>
+          <button type="button" class="choice-pill" id="ref-tab-library" onclick="switchRefTab('library')">Контекст «Библиотека»</button>
+          <button type="button" class="choice-pill" id="ref-tab-cheatsheet" onclick="switchRefTab('cheatsheet')">Шпаргалка Дня 8</button>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="toggleReferenceDrawer()">Скрыть справочник</button>
+      </div>
+      <div id="ref-content"></div>
+    </section>
+
+    <!-- 3 GAME MODE CARDS WITH 3D CARTOON SVG ICONS -->
+    <nav class="mode-switcher" aria-label="Выбор игрового формата">
+      <button type="button" class="mode-card mode-sql is-active" id="tab-mode-sql" onclick="switchGameMode('sql')">
+        <div class="mode-icon-box" aria-hidden="true">
+          <!-- 3D Educational Cartoon SVG: SQL Cube & Golden Key -->
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <defs>
+              <linearGradient id="g-sql-cube" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="stop-sapphire-light"/>
+                <stop offset="100%" class="stop-sapphire-dark"/>
+              </linearGradient>
+              <linearGradient id="g-sql-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="stop-gold-light"/>
+                <stop offset="55%" class="stop-gold-mid"/>
+                <stop offset="100%" class="stop-gold-dark"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="10" width="52" height="46" rx="14" fill="url(#g-sql-cube)"/>
+            <rect x="10" y="14" width="44" height="10" rx="5" fill="url(#g-sql-gold)"/>
+            <rect x="12" y="28" width="24" height="6" rx="3" fill="url(#g-sql-gold)" opacity="0.9"/>
+            <rect x="12" y="38" width="36" height="6" rx="3" fill="url(#g-sql-cube)" stroke="url(#g-sql-gold)" stroke-width="2"/>
+            <circle cx="48" cy="19" r="3" fill="url(#g-sql-cube)"/>
+          </svg>
+        </div>
+        <div class="mode-meta">
+          <span class="mode-badge" id="badge-sql">0 / 6</span>
+          <h2 class="mode-title">1. Конструктор SQL</h2>
+          <p class="mode-desc">Порядок операторов, GROUP BY, агрегаты и JOIN</p>
+        </div>
+      </button>
+
+      <button type="button" class="mode-card mode-architect" id="tab-mode-architect" onclick="switchGameMode('architect')">
+        <div class="mode-icon-box" aria-hidden="true">
+          <!-- 3D Educational Cartoon SVG: Linked Tables & Key -->
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <defs>
+              <linearGradient id="g-arch-turq" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="stop-turquoise-light"/>
+                <stop offset="100%" class="stop-turquoise-dark"/>
+              </linearGradient>
+              <linearGradient id="g-arch-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="stop-gold-light"/>
+                <stop offset="100%" class="stop-gold-dark"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="10" width="26" height="30" rx="8" fill="url(#g-arch-turq)"/>
+            <rect x="34" y="24" width="26" height="30" rx="8" fill="url(#g-sql-cube)"/>
+            <path d="M 26 24 C 34 24, 30 38, 38 38" fill="none" stroke="url(#g-arch-gold)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="17" cy="21" r="5" fill="url(#g-arch-gold)"/>
+            <circle cx="47" cy="39" r="5" fill="url(#g-arch-turq)"/>
+          </svg>
+        </div>
+        <div class="mode-meta">
+          <span class="mode-badge" id="badge-architect">0 / 6</span>
+          <h2 class="mode-title">2. Архитектор БД</h2>
+          <p class="mode-desc">Первичные и внешние ключи, связи 1:1, 1:М, М:М</p>
+        </div>
+      </button>
+
+      <button type="button" class="mode-card mode-detective" id="tab-mode-detective" onclick="switchGameMode('detective')">
+        <div class="mode-icon-box" aria-hidden="true">
+          <!-- 3D Educational Cartoon SVG: Magnifier & Wildcard -->
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <defs>
+              <linearGradient id="g-det-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="stop-gold-light"/>
+                <stop offset="55%" class="stop-gold-mid"/>
+                <stop offset="100%" class="stop-gold-dark"/>
+              </linearGradient>
+              <linearGradient id="g-det-glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" class="stop-pearl"/>
+                <stop offset="100%" class="stop-ice"/>
+              </linearGradient>
+            </defs>
+            <circle cx="27" cy="26" r="18" fill="url(#g-det-gold)"/>
+            <circle cx="27" cy="26" r="13" fill="url(#g-det-glass)"/>
+            <path d="M 39 39 L 54 54" stroke="url(#g-arch-turq)" stroke-width="8" stroke-linecap="round"/>
+            <text x="27" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="var(--primary)">%_</text>
+          </svg>
+        </div>
+        <div class="mode-meta">
+          <span class="mode-badge" id="badge-detective">0 / 6</span>
+          <h2 class="mode-title">3. Детектив масок</h2>
+          <p class="mode-desc">Маски LIKE и * ?, логика AND/OR/NOT, ловушки ОЗП</p>
+        </div>
+      </button>
+    </nav>
+
+    <!-- MAIN INTERACTIVE GAME ARENA -->
+    <section class="arena-panel" id="game-arena" aria-live="polite"></section>
+
+    <footer class="footer-note">
+      Материалы, таблицы и задания основаны на конспекте Дня 8 («Базы данных и SQL», спецификация ОЗП по информатике). Все запросы проверены на таблице «Ученики» (12 записей, 6 полей) и контексте «Школьная библиотека».
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // SOURCE GROUNDED DATASETS (День 8: Ученики, Оценки, Библиотека)
+    // =========================================================================
+    const STUDENTS = [
+      { Код: 1, Фамилия: `Ахметов`, Имя: `Ерлан`, Класс: `9А`, Год_рождения: 2011, Средний_балл: 4.6 },
+      { Код: 2, Фамилия: `Иванова`, Имя: `Мария`, Класс: `9Б`, Год_рождения: 2011, Средний_балл: 4.2 },
+      { Код: 3, Фамилия: `Касымова`, Имя: `Айгерим`, Класс: `9А`, Год_рождения: 2010, Средний_балл: 4.9 },
+      { Код: 4, Фамилия: `Петров`, Имя: `Илья`, Класс: `10А`, Год_рождения: 2010, Средний_балл: 3.7 },
+      { Код: 5, Фамилия: `Сериков`, Имя: `Данияр`, Класс: `9Б`, Год_рождения: 2011, Средний_балл: 4.5 },
+      { Код: 6, Фамилия: `Абенова`, Имя: `Дана`, Класс: `10А`, Год_рождения: 2009, Средний_балл: 4.7 },
+      { Код: 7, Фамилия: `Смирнов`, Имя: `Артур`, Класс: `9А`, Год_рождения: 2011, Средний_балл: 3.5 },
+      { Код: 8, Фамилия: `Жумабаев`, Имя: `Алихан`, Класс: `10А`, Год_рождения: 2010, Средний_балл: 4.0 },
+      { Код: 9, Фамилия: `Нурланова`, Имя: `Аружан`, Класс: `9Б`, Год_рождения: 2011, Средний_балл: 5.0 },
+      { Код: 10, Фамилия: `Ким`, Имя: `Виктория`, Класс: `9А`, Год_рождения: 2010, Средний_балл: 4.3 },
+      { Код: 11, Фамилия: `Ким`, Имя: `Денис`, Класс: `10А`, Год_рождения: 2009, Средний_балл: 4.4 },
+      { Код: 12, Фамилия: `Тулегенова`, Имя: `Асель`, Класс: `9Б`, Год_рождения: 2010, Средний_балл: 3.9 }
+    ];
+
+    const GRADES_SAMPLE = [
+      { Код_оценки: 1, Код_ученика: 1, Предмет: `Информатика`, Оценка: 5, Дата: `2026-10-05` },
+      { Код_оценки: 2, Код_ученика: 1, Предмет: `Математика`, Оценка: 4, Дата: `2026-10-07` },
+      { Код_оценки: 3, Код_ученика: 3, Предмет: `Информатика`, Оценка: 5, Дата: `2026-10-05` },
+      { Код_оценки: 4, Код_ученика: 5, Предмет: `Информатика`, Оценка: 5, Дата: `2026-10-08` },
+      { Код_оценки: 5, Код_ученика: 9, Предмет: `Информатика`, Оценка: 5, Дата: `2026-10-09` }
+    ];
+
+    const BOOKS = [
+      { Код_книги: 1, Название: `Путь Абая`, Автор: `М. Ауэзов`, Год_издания: 2020, Экземпляров: 5 },
+      { Код_книги: 2, Название: `Капитанская дочка`, Автор: `А. Пушкин`, Год_издания: 2019, Экземпляров: 4 },
+      { Код_книги: 3, Название: `Белый пароход`, Автор: `Ч. Айтматов`, Год_издания: 2021, Экземпляров: 6 },
+      { Код_книги: 4, Название: `Слова назидания`, Автор: `А. Кунанбаев`, Год_издания: 2022, Экземпляров: 8 },
+      { Код_книги: 5, Название: `Кочевники`, Автор: `И. Есенберлин`, Год_издания: 2018, Экземпляров: 3 }
+    ];
+
+    const ISSUES = [
+      { Номер_выдачи: 1, Код_книги: 3, Читатель: `Ахметов`, Класс: `9А`, Дата_выдачи: `2026-09-15` },
+      { Номер_выдачи: 2, Код_книги: 2, Читатель: `Иванова`, Класс: `9Б`, Дата_выдачи: `2026-09-20` },
+      { Номер_выдачи: 3, Код_книги: 3, Читатель: `Касымова`, Класс: `9А`, Дата_выдачи: `2026-10-02` },
+      { Номер_выдачи: 4, Код_книги: 4, Читатель: `Сериков`, Класс: `9Б`, Дата_выдачи: `2026-10-05` },
+      { Номер_выдачи: 5, Код_книги: 1, Читатель: `Абенова`, Класс: `10А`, Дата_выдачи: `2026-10-10` },
+      { Номер_выдачи: 6, Код_книги: 3, Читатель: `Ким`, Класс: `9А`, Дата_выдачи: `2026-10-14` },
+      { Номер_выдачи: 7, Код_книги: 5, Читатель: `Жумабаев`, Класс: `10А`, Дата_выдачи: `2026-10-19` },
+      { Номер_выдачи: 8, Код_книги: 2, Читатель: `Нурланова`, Класс: `9Б`, Дата_выдачи: `2026-10-25` },
+      { Номер_выдачи: 9, Код_книги: 4, Читатель: `Петров`, Класс: `10А`, Дата_выдачи: `2026-11-01` },
+      { Номер_выдачи: 10, Код_книги: 3, Читатель: `Смирнов`, Класс: `9А`, Дата_выдачи: `2026-11-03` }
+    ];
+
+    // =========================================================================
+    // GAME 1 LEVELS: SQL CONSTRUCTOR
+    // =========================================================================
+    const SQL_LEVELS = [
+      {
+        id: `sql_1`,
+        title: `Порядок операторов и базовая выборка`,
+        mission: `Соберите запрос, который выведет Фамилию и Имя учеников 9А класса в алфавитном порядке, а затем расставьте этапы выполнения запроса СУБД.`,
+        hint: `В SQL пишем SELECT → FROM → WHERE → ORDER BY, но СУБД выполняет запрос иначе: сначала берёт таблицу (FROM), затем фильтрует строки (WHERE).`,
+        needPipelineOrder: true,
+        pipelineTarget: [`FROM`, `WHERE`, `SELECT`, `ORDER BY`],
+        tokens: [
+          { text: `SELECT`, kw: true },
+          { text: `Фамилия, Имя`, kw: false },
+          { text: `FROM`, kw: true },
+          { text: `Ученики`, kw: false },
+          { text: `WHERE`, kw: true },
+          { text: `Класс = '9А'`, kw: false },
+          { text: `ORDER BY`, kw: true },
+          { text: `Фамилия ASC`, kw: false }
+        ],
+        distractors: [
+          { text: `GROUP BY`, kw: true },
+          { text: `Класс DESC`, kw: false }
+        ],
+        expectedTokens: [`SELECT`, `Фамилия, Имя`, `FROM`, `Ученики`, `WHERE`, `Класс = '9А'`, `ORDER BY`, `Фамилия ASC`],
+        trap: `Ловушка ОЗП: SELECT пишется первым, но выполняется третьим (FROM → WHERE → SELECT → ORDER BY). SELECT выбирает столбцы, WHERE — строки!`,
+        evalRows: function () {
+          return STUDENTS
+            .filter(function (r) { return r.Класс === `9А`; })
+            .sort(function (a, b) { return a.Фамилия.localeCompare(b.Фамилия, `ru`); })
+            .map(function (r) { return { Фамилия: r.Фамилия, Имя: r.Имя }; });
+        }
+      },
+      {
+        id: `sql_2`,
+        title: `Диапазон BETWEEN и сортировка DESC`,
+        mission: `Выведите Фамилию и Средний_балл учеников с баллом от 4.0 до 4.5 включительно, отсортировав от большего балла к меньшему.`,
+        hint: `BETWEEN a AND b включает обе границы (и 4.0, и 4.5). Десятичный разделитель в SQL — точка!`,
+        needPipelineOrder: false,
+        tokens: [
+          { text: `SELECT`, kw: true },
+          { text: `Фамилия, Средний_балл`, kw: false },
+          { text: `FROM`, kw: true },
+          { text: `Ученики`, kw: false },
+          { text: `WHERE`, kw: true },
+          { text: `Средний_балл BETWEEN 4.0 AND 4.5`, kw: false },
+          { text: `ORDER BY`, kw: true },
+          { text: `Средний_балл DESC`, kw: false }
+        ],
+        distractors: [
+          { text: `Средний_балл ASC`, kw: false },
+          { text: `HAVING`, kw: true }
+        ],
+        expectedTokens: [`SELECT`, `Фамилия, Средний_балл`, `FROM`, `Ученики`, `WHERE`, `Средний_балл BETWEEN 4.0 AND 4.5`, `ORDER BY`, `Средний_балл DESC`],
+        trap: `В SQL дробные числа пишутся через точку (4.0 и 4.5), а BETWEEN включает обе границы: Жумабаев (4.0) и Сериков (4.5) входят в результат (всего 5 записей).`,
+        evalRows: function () {
+          return STUDENTS
+            .filter(function (r) { return r.Средний_балл >= 4.0 && r.Средний_балл <= 4.5; })
+            .sort(function (a, b) { return b.Средний_балл - a.Средний_балл; })
+            .map(function (r) { return { Фамилия: r.Фамилия, Средний_балл: r.Средний_балл }; });
+        }
+      },
+      {
+        id: `sql_3`,
+        title: `Многоуровневая сортировка и ловушка текста`,
+        mission: `Соберите запрос из Задания 3 ОЗП: вывести Фамилию и Класс всех учеников, отсортировав по Классу по возрастанию, а внутри класса — по Среднему баллу по убыванию.`,
+        hint: `Поле «Класс» текстовое, поэтому посмотрите на первую строку результата: кто окажется первым — 10А или 9А?`,
+        needPipelineOrder: false,
+        tokens: [
+          { text: `SELECT`, kw: true },
+          { text: `Фамилия, Класс, Средний_балл`, kw: false },
+          { text: `FROM`, kw: true },
+          { text: `Ученики`, kw: false },
+          { text: `ORDER BY`, kw: true },
+          { text: `Класс ASC, Средний_балл DESC`, kw: false }
+        ],
+        distractors: [
+          { text: `WHERE`, kw: true },
+          { text: `Класс DESC, Средний_балл ASC`, kw: false }
+        ],
+        expectedTokens: [`SELECT`, `Фамилия, Класс, Средний_балл`, `FROM`, `Ученики`, `ORDER BY`, `Класс ASC, Средний_балл DESC`],
+        trap: `Ловушка ОЗП: текст сравнивается посимвольно! Символ «1» меньше «9», поэтому «10А» стоит раньше «9А», а первой строкой станет Абенова (10А, 4.7).`,
+        evalRows: function () {
+          return STUDENTS.slice().sort(function (a, b) {
+            if (a.Класс < b.Класс) return -1;
+            if (a.Класс > b.Класс) return 1;
+            return b.Средний_балл - a.Средний_балл;
+          }).map(function (r) { return { Фамилия: r.Фамилия, Класс: r.Класс, Средний_балл: r.Средний_балл }; });
+        }
+      },
+      {
+        id: `sql_4`,
+        title: `Агрегатные функции с фильтром WHERE`,
+        mission: `Решите Запрос из Задания 6 ОЗП: найдите количество учеников, максимальный и средний балл только для класса '9Б'.`,
+        hint: `Функции COUNT(*), MAX(...) и AVG(...) вычисляются только по строкам, прошедшим фильтр WHERE.`,
+        needPipelineOrder: false,
+        tokens: [
+          { text: `SELECT`, kw: true },
+          { text: `COUNT(*), MAX(Средний_балл), AVG(Средний_балл)`, kw: false },
+          { text: `FROM`, kw: true },
+          { text: `Ученики`, kw: false },
+          { text: `WHERE`, kw: true },
+          { text: `Класс = '9Б'`, kw: false }
+        ],
+        distractors: [
+          { text: `GROUP BY`, kw: true },
+          { text: `SUM(Средний_балл)`, kw: false }
+        ],
+        expectedTokens: [`SELECT`, `COUNT(*), MAX(Средний_балл), AVG(Средний_балл)`, `FROM`, `Ученики`, `WHERE`, `Класс = '9Б'`],
+        trap: `Ловушка ОЗП: без WHERE агрегаты посчитались бы по всем 12 ученикам (AVG ≈ 4.31). С фильтром 9Б: 4 ученика, MAX = 5.0, AVG = 4.4.`,
+        evalRows: function () {
+          const rows = STUDENTS.filter(function (r) { return r.Класс === `9Б`; });
+          const max = Math.max.apply(null, rows.map(function (r) { return r.Средний_балл; }));
+          const sum = rows.reduce(function (acc, r) { return acc + r.Средний_балл; }, 0);
+          return [{ 'COUNT(*)': rows.length, 'MAX(Средний_балл)': max.toFixed(1), 'AVG(Средний_балл)': (sum / rows.length).toFixed(1) }];
+        }
+      },
+      {
+        id: `sql_5`,
+        title: `Группировка GROUP BY, SUM и MIN/MAX`,
+        mission: `Сгруппируйте учеников по полю Класс и для каждого класса выведите количество, сумму баллов, минимум и максимум, отсортировав по Классу.`,
+        hint: `Секция GROUP BY идёт после FROM (и WHERE), но до ORDER BY.`,
+        needPipelineOrder: false,
+        tokens: [
+          { text: `SELECT`, kw: true },
+          { text: `Класс, COUNT(*), SUM(Средний_балл), MIN(Средний_балл), MAX(Средний_балл)`, kw: false },
+          { text: `FROM`, kw: true },
+          { text: `Ученики`, kw: false },
+          { text: `GROUP BY`, kw: true },
+          { text: `Класс`, kw: false },
+          { text: `ORDER BY`, kw: true },
+          { text: `Класс ASC`, kw: false }
+        ],
+        distractors: [
+          { text: `WHERE`, kw: true },
+          { text: `Фамилия`, kw: false }
+        ],
+        expectedTokens: [`SELECT`, `Класс, COUNT(*), SUM(Средний_балл), MIN(Средний_балл), MAX(Средний_балл)`, `FROM`, `Ученики`, `GROUP BY`, `Класс`, `ORDER BY`, `Класс ASC`],
+        trap: `GROUP BY «сворачивает» строки с одинаковым классом в 3 группы (10А, 9А, 9Б), считая COUNT, SUM, MIN и MAX отдельно для каждой группы.`,
+        evalRows: function () {
+          const map = {};
+          STUDENTS.forEach(function (r) {
+            if (!map[r.Класс]) map[r.Класс] = [];
+            map[r.Класс].push(r.Средний_балл);
+          });
+          return Object.keys(map).sort().map(function (cls) {
+            const arr = map[cls];
+            const sum = arr.reduce(function (a, b) { return a + b; }, 0);
+            return {
+              Класс: cls,
+              'COUNT(*)': arr.length,
+              'SUM': sum.toFixed(1),
+              'MIN': Math.min.apply(null, arr).toFixed(1),
+              'MAX': Math.max.apply(null, arr).toFixed(1)
+            };
+          });
+        }
+      },
+      {
+        id: `sql_6`,
+        title: `JOIN связанных таблиц и подсчёт выдач (Задание 10 ОЗП)`,
+        mission: `Соедините таблицы «Книги» и «Выдача» по ключу Код_книги, сгруппируйте по названию книги и выведите число выдач по убыванию.`,
+        hint: `Связь задаётся в ON: Книги.Код_книги = Выдача.Код_книги. После GROUP BY по 5 книгам в ответе будет 5 строк!`,
+        needPipelineOrder: false,
+        tokens: [
+          { text: `SELECT`, kw: true },
+          { text: `Книги.Название, COUNT(*) AS Выдач`, kw: false },
+          { text: `FROM`, kw: true },
+          { text: `Книги`, kw: false },
+          { text: `JOIN Выдача ON Книги.Код_книги = Выдача.Код_книги`, kw: false },
+          { text: `GROUP BY`, kw: true },
+          { text: `Книги.Название`, kw: false },
+          { text: `ORDER BY`, kw: true },
+          { text: `Выдач DESC`, kw: false }
+        ],
+        distractors: [
+          { text: `WHERE`, kw: true },
+          { text: `Выдач ASC`, kw: false }
+        ],
+        expectedTokens: [`SELECT`, `Книги.Название, COUNT(*) AS Выдач`, `FROM`, `Книги`, `JOIN Выдача ON Книги.Код_книги = Выдача.Код_книги`, `GROUP BY`, `Книги.Название`, `ORDER BY`, `Выдач DESC`],
+        trap: `Ловушка ОЗП: в таблице «Выдача» 10 строк, но GROUP BY сворачивает их по 5 книгам! Первая строка — «Белый пароход» (4 выдачи), всего 5 строк.`,
+        evalRows: function () {
+          const counts = {};
+          ISSUES.forEach(function (iss) {
+            const bk = BOOKS.find(function (b) { return b.Код_книги === iss.Код_книги; });
+            if (bk) {
+              counts[bk.Название] = (counts[bk.Название] || 0) + 1;
+            }
+          });
+          return Object.keys(counts)
+            .map(function (name) { return { Название: name, Выдач: counts[name] }; })
+            .sort(function (a, b) { return b.Выдач - a.Выдач; });
+        }
+      }
+    ];
+
+    // =========================================================================
+    // GAME 2 MISSIONS: ARCHITECT OF RELATIONAL DB
+    // =========================================================================
+    const ARCH_MISSIONS = [
+      {
+        id: `arch_1`,
+        type: `pk_select`,
+        title: `Миссия 1: Выбор первичного ключа (PRIMARY KEY)`,
+        mission: `Кликните на те поля таблицы «Ученики», которые гарантированно подходят на роль Первичного ключа (уникальность + NOT NULL для любых будущих записей).`,
+        hint: `Помните ловушку ОЗП: нельзя выбирать ключ «по текущим данным»! Проверьте, могут ли значения совпасть у будущих учеников.`,
+        fields: [
+          { name: `Код`, sample: `1, 2, 3 … 12`, good: true, diag: `Счётчик: всегда уникален и автоматически заполняется СУБД (NOT NULL).` },
+          { name: `ИИН`, sample: `12 цифр (гражданина РК)`, good: true, diag: `Индивидуальный идентификационный номер уникален для каждого человека и обязателен.` },
+          { name: `Фамилия`, sample: `Ким, Ким, Ахметов…`, good: false, diag: `Уже сейчас повторяется в таблице (два ученика Ким)!` },
+          { name: `Имя`, sample: `Ерлан, Мария, Дана…`, good: false, diag: `Сейчас имена случайно разные, но у новых учеников имена легко совпадут.` },
+          { name: `Класс`, sample: `9А, 9Б, 10А`, good: false, diag: `В каждом классе учится много учеников — уникальности нет.` },
+          { name: `Средний_балл`, sample: `4.6, 4.9, 5.0…`, good: false, diag: `Балл изменяется со временем и может совпадать у разных учеников.` }
+        ],
+        trap: `Типичная ловушка ОЗП: «Имя» и «Средний_балл» в наших 12 строках случайно не повторяются, но это НЕ делает их первичным ключом!`
+      },
+      {
+        id: `arch_2`,
+        type: `composite_and_types`,
+        title: `Миссия 2: Составной ключ и типы данных полей`,
+        mission: `1) Отметьте минимальный набор полей для составного первичного ключа таблицы «Расписание». 2) Укажите верные типы данных для 4 полей ниже.`,
+        hint: `В один день у одного класса не может быть двух первых уроков! А для телефона и ИИН нужен тип, сохраняющий ведущий ноль.`,
+        scheduleFields: [
+          { name: `Класс`, sample: `9А` },
+          { name: `День`, sample: `Понедельник` },
+          { name: `Номер_урока`, sample: `1` },
+          { name: `Предмет`, sample: `Информатика` },
+          { name: `Кабинет`, sample: `204` }
+        ],
+        expectedComposite: [`Класс`, `День`, `Номер_урока`],
+        typeQuestions: [
+          { field: `Телефон`, desc: `Пример: 87010054321`, options: [`Числовой`, `Текстовый`, `Счётчик`, `Логический`], answer: `Текстовый` },
+          { field: `Код_ученика`, desc: `Автоувеличение +1`, options: [`Числовой`, `Текстовый`, `Счётчик`, `Логический`], answer: `Счётчик` },
+          { field: `Средний_балл`, desc: `Пример: 4,6 (считают среднее)`, options: [`Числовой`, `Текстовый`, `Счётчик`, `Логический`], answer: `Числовой` },
+          { field: `Сдал_нормативы`, desc: `Истина / Ложь`, options: [`Числовой`, `Текстовый`, `Счётчик`, `Логический`], answer: `Логический` }
+        ],
+        trap: `Номера телефонов, ИИН и почтовые индексы всегда хранят в Текстовом типе: с ними не считают, а в Числовом типе потеряется ведущий ноль!`
+      },
+      {
+        id: `arch_3`,
+        type: `link_tables`,
+        title: `Миссия 3: Связь таблиц «Ученики» и «Оценки»`,
+        mission: `Свяжите таблицы: 1) Выберите Первичный ключ главной таблицы «Ученики». 2) Выберите Внешний ключ подчинённой таблицы «Оценки». 3) Укажите тип связи.`,
+        hint: `У одного ученика (Код = 1) в таблице «Оценки» может быть 2 и более оценок — внешний ключ может повторяться!`,
+        leftTable: { name: `Ученики (Главная)`, fields: [`Код`, `Фамилия`, `Имя`, `Класс`, `Средний_балл`] },
+        rightTable: { name: `Оценки (Подчинённая)`, fields: [`Код_оценки`, `Код_ученика`, `Предмет`, `Оценка`, `Дата`] },
+        expectedPK: `Код`,
+        expectedFK: `Код_ученика`,
+        expectedCard: `1:М`,
+        trap: `Внешний ключ (Код_ученика) может повторяться в подчинённой таблице и не обязан быть первичным ключом своей таблицы.`
+      },
+      {
+        id: `arch_4`,
+        type: `link_tables_integrity`,
+        title: `Миссия 4: Библиотека — «Книги» и «Выдача» (Задание 8 ОЗП)`,
+        mission: `Укажите первичный ключ «Книг», внешний ключ «Выдачи», тип связи и проверьте целостность данных при попытке выдать книгу с несуществующим кодом 7.`,
+        hint: `В «Выдаче» 10 записей, но всего 5 книг («Белый пароход» с кодом 3 выдавался 4 раза).`,
+        leftTable: { name: `Книги`, fields: [`Код_книги`, `Название`, `Автор`, `Год_издания`, `Экземпляров`] },
+        rightTable: { name: `Выдача`, fields: [`Номер_выдачи`, `Код_книги`, `Читатель`, `Класс`, `Дата_выдачи`] },
+        expectedPK: `Код_книги`,
+        expectedFK: `Код_книги`,
+        expectedCard: `1:М`,
+        integrityQuestion: `Что сделает СУБД (с проверкой внешних ключей), если попытаться добавить выдачу с Код_книги = 7 (в «Книгах» коды 1–5)?`,
+        integrityOptions: [
+          `Отклонит запись из-за нарушения ссылочной целостности`,
+          `Автоматически создаст новую книгу с кодом 7`,
+          `Удалит все записи из таблицы «Книги»`
+        ],
+        integrityAnswer: `Отклонит запись из-за нарушения ссылочной целостности`,
+        trap: `Ловушка ОЗП: одноимённое поле Код_книги не является первичным ключом обеих таблиц! В «Выдаче» первичный ключ — Номер_выдачи, а Код_книги — внешний ключ.`
+      },
+      {
+        id: `arch_5`,
+        type: `many_to_many`,
+        title: `Миссия 5: Разрешение связи «Многие ко многим» (М:М)`,
+        mission: `У одного ученика может быть много кружков, а в кружок ходят много учеников. Выберите способ реализации связи М:М и два внешних ключа связующей таблицы.`,
+        hint: `Связь М:М в реляционной БД нельзя сделать напрямую между двумя таблицами — нужна третья таблица!`,
+        bridgeOptions: [
+          `Создать третью связующую таблицу «Запись_в_кружки» с двумя внешними ключами`,
+          `Перечислить все кружки через запятую в одном текстовом поле таблицы «Ученики»`,
+          `Сделать Код_кружка первичным ключом таблицы «Ученики»`
+        ],
+        bridgeAnswer: `Создать третью связующую таблицу «Запись_в_кружки» с двумя внешними ключами`,
+        bridgeFields: [`Код_записи`, `Код_ученика`, `Код_кружка`, `Дата_записи`],
+        expectedBridgeFKs: [`Код_ученика`, `Код_кружка`],
+        trap: `Прямую связь М:М реляционная модель не поддерживает. Её разбивают на две связи 1:М через связующую таблицу!`
+      },
+      {
+        id: `arch_6`,
+        type: `concepts_match`,
+        title: `Миссия 6: Запись, Поле, Индекс и Связи 1:1 / 1:М / М:М`,
+        mission: `Проверьте базовые понятия реляционной модели и определите цену ускорения поиска с помощью индекса.`,
+        hint: `Индекс работает как алфавитный указатель в конце книги: искать быстрее, но при добавлении новых строк нужно обновлять и сам указатель.`,
+        pairs: [
+          { label: `Лист Excel A1:F13 (строка 1 — заголовки)`, options: [`13 записей и 6 полей`, `12 записей и 6 полей`, `6 записей и 12 полей`], answer: `12 записей и 6 полей` },
+          { label: `Связь «Ученик — его личное дело (паспортные данные)»`, options: [`1:1 (один к одному)`, `1:М (один ко многим)`, `М:М (многие ко многим)`], answer: `1:1 (один к одному)` },
+          { label: `Что делает INDEX (индекс) по полю Фамилия?`, options: [`Ускоряет поиск и сортировку, но замедляет INSERT/UPDATE и требует памяти`, `Удаляет повторяющиеся фамилии`, `Заменяет первичный ключ`], answer: `Ускоряет поиск и сортировку, но замедляет INSERT/UPDATE и требует памяти` },
+          { label: `MS Access / SQLite vs файл «Школа»`, options: [`MS Access — СУБД (программа), «Школа» — база данных`, `Оба — базы данных`, `MS Access — таблица, SQLite — запись`], answer: `MS Access — СУБД (программа), «Школа» — база данных` }
+        ],
+        trap: `Строка заголовков — не запись! И не путайте БД (сами данные) с СУБД (программой вроде MS Access или SQLite).`
+      }
+    ];
+
+    // =========================================================================
+    // GAME 3 CASES: DETECTIVE OF WILDCARDS & FILTERING
+    // =========================================================================
+    const DETECTIVE_CASES = [
+      {
+        id: `det_1`,
+        type: `wildcard_match`,
+        title: `Дело №1: Маски SQL (% и _) vs Электронные таблицы (* и ?)`,
+        mission: `Сопоставьте каждой маске из Excel / MS Access её точный эквивалент в SQL и посмотрите, какие записи «Учеников» она находит.`,
+        hint: `* соответствует %, а ? соответствует _ (ровно один любой символ!).`,
+        pairs: [
+          { id: `p1`, sheet: `*ова`, desc: `Фамилия оканчивается на «ова»`, sqlOptions: [`LIKE '%ова'`, `LIKE '_ова'`, `LIKE 'ова%'`], expected: `LIKE '%ова'`, previewCount: 5 },
+          { id: `p2`, sheet: `?им`, desc: `3 буквы, вторая и третья — «им»`, sqlOptions: [`LIKE '%им'`, `LIKE '_им'`, `LIKE '_им_'`], expected: `LIKE '_им'`, previewCount: 2 },
+          { id: `p3`, sheet: `К*`, desc: `Начинается на «К», далее любое число символов`, sqlOptions: [`LIKE 'К_'`, `LIKE '%К%'`, `LIKE 'К%'`], expected: `LIKE 'К%'`, previewCount: 3 },
+          { id: `p4`, sheet: `?и*`, desc: `Вторая буква — «и»`, sqlOptions: [`LIKE '_и%'`, `LIKE '%и%'`, `LIKE '?и*'`], expected: `LIKE '_и%'`, previewCount: 2 }
+        ],
+        trap: `Ловушка ОЗП: путать маски Excel/Access (* и ?) с SQL (% и _). Символ «?» и «_» означает РОВНО один символ, а не «ноль или один»!`
+      },
+      {
+        id: `det_2`,
+        type: `table_click_mask`,
+        title: `Дело №2: Сканер таблицы по маске LIKE '_и%' (Задание 5 ОЗП)`,
+        mission: `Кликните в таблице «Ученики» ровно на те строки, которые вернёт запрос: SELECT * FROM Ученики WHERE Фамилия LIKE '_и%';`,
+        code: `SELECT * FROM Ученики WHERE Фамилия LIKE '_и%';`,
+        hint: `«_» — ровно ОДИН любой символ на 1-м месте, затем буква «и» на 2-м месте, «%» — всё что угодно дальше.`,
+        expectedIds: [10, 11],
+        trap: `Ловушка ОЗП: не перепутайте '_и%' (вторая буква «и» — только Ким Виктория и Ким Денис, 2 записи) с '%и%' (содержит «и» где угодно — тогда попали бы и Сериков, и Смирнов)!`
+      },
+      {
+        id: `det_3`,
+        type: `logic_and_or`,
+        title: `Дело №3: Связки И vs ИЛИ и формула множеств (Задание 4 ОЗП)`,
+        mission: `Исследуйте в живом сканере таблицы условия «Класс = 9А» и «Средний_балл >= 4.5». Укажите точное количество записей для И и для ИЛИ.`,
+        hint: `|А ИЛИ В| = |А| + |В| − |А И В|. Помните: И сужает выборку, ИЛИ расширяет!`,
+        condALabel: `Класс = '9А'`,
+        condBLabel: `Средний_балл >= 4.5`,
+        expectedAnd: 2,
+        expectedOr: 7,
+        trap: `Ловушка ОЗП: 4 + 5 = 9 — ошибка, если забыть вычесть 2 общие записи (Ахметов и Касымова)! И даёт 2, ИЛИ даёт 4 + 5 − 2 = 7.`
+      },
+      {
+        id: `det_4`,
+        type: `priority_not_and_or`,
+        title: `Дело №4: Ловушка приоритета NOT → AND → OR (Задание 7 ОЗП)`,
+        mission: `Переключайте скобки в симуляторе и ответьте: сколько строк вернёт запрос БЕЗ скобок и сколько СО скобками?`,
+        codeNoParen: `WHERE Класс = '10А' OR Класс = '9Б' AND Средний_балл > 4.4`,
+        codeWithParen: `WHERE (Класс = '10А' OR Класс = '9Б') AND Средний_балл > 4.4`,
+        hint: `Без скобок AND выполняется раньше OR! Значит сначала отберётся «9Б с баллом > 4.4» (2 ученика), а затем OR добавит ВСЕХ из 10А (4 ученика).`,
+        expectedNoParen: 6,
+        expectedWithParen: 3,
+        trap: `Ловушка ОЗП: считать операции слева направо (тогда получится 3). В логике и SQL строгий приоритет: NOT → AND → OR!`
+      },
+      {
+        id: `det_5`,
+        type: `null_and_delete_traps`,
+        title: `Дело №5: Охота на NULL и опасный DELETE`,
+        mission: `Разберите три частые ловушки ОЗП в SQL: сравнение с пустотой (NULL), работу COUNT и удаление строк без WHERE.`,
+        hint: `В SQL пустое значение проверяется только оператором IS NULL. А DELETE без WHERE очистит всю таблицу!`,
+        questions: [
+          {
+            q: `В таблице 3 ученика, у одного не заполнен Телефон (NULL). Сколько строк вернёт запрос WHERE Телефон = NULL и сколько WHERE Телефон IS NULL?`,
+            opts: [`0 и 1`, `1 и 1`, `0 и 0`],
+            ans: `0 и 1`
+          },
+          {
+            q: `В той же таблице из 3 строк (у 2 учеников телефон заполнен, у 1 — NULL) что вернут COUNT(*) и COUNT(Телефон)?`,
+            opts: [`3 и 2`, `3 и 3`, `2 и 2`],
+            ans: `3 и 2`
+          },
+          {
+            q: `Что произойдёт, если выполнить команду DELETE FROM Копия; без условия WHERE?`,
+            opts: [`Удалятся все строки, но сама структура таблицы останется`, `Удалятся только пустые строки`, `Таблица полностью исчезнет (как при DROP TABLE)`],
+            ans: `Удалятся все строки, но сама структура таблицы останется`
+          }
+        ],
+        trap: `Для проверки пустоты в SQL всегда пишут IS NULL (а не = NULL). DELETE без WHERE удаляет все записи, но сохраняет таблицу.`
+      },
+      {
+        id: `det_6`,
+        type: `library_filter_sort`,
+        title: `Дело №6: Фильтрация по дате в «Выдаче» (Задание 9 ОЗП)`,
+        mission: `Примените к таблице «Выдача» условие WHERE Класс = '9А' AND Дата_выдачи >= '2026-10-01' ORDER BY Дата_выдачи DESC. Выберите в таблице подходящие строки и укажите первую строку результата.`,
+        code: `SELECT Читатель, Дата_выдачи FROM Выдача\nWHERE Класс = '9А' AND Дата_выдачи >= '2026-10-01'\nORDER BY Дата_выдачи DESC;`,
+        hint: `У 9А класса 4 выдачи, но Ахметов брал книгу в сентябре (2026-09-15). При сортировке DESC новые даты идут первыми!`,
+        expectedIssueIds: [3, 6, 10],
+        firstReaderOptions: [`Смирнов (2026-11-03)`, `Касымова (2026-10-02)`, `Ахметов (2026-09-15)`, `Ким (2026-10-14)`],
+        expectedFirstReader: `Смирнов (2026-11-03)`,
+        trap: `Ловушка ОЗП: забыть про дату (будет 4 строки), заменить И на ИЛИ (будет 9 строк) или отсортировать по возрастанию (первой окажется Касымова).`
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      activeMode: `sql`,
+      sqlIndex: 0,
+      archIndex: 0,
+      detIndex: 0,
+      solvedIds: [],
+      score: 0,
+      streak: 0,
+      refOpen: false,
+      refTab: `students`
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+
+    // Transient per-level interaction state
+    let sqlPlaced = [];
+    let sqlPipelineOrder = [`SELECT`, `FROM`, `WHERE`, `ORDER BY`];
+    let sqlLastResult = null;
+    let feedbackState = null; // { kind: 'success'|'error'|'info', title: '', msg: '' }
+
+    let archSelectedPKs = [];
+    let archCompositePicks = [];
+    let archTypePicks = {};
+    let archLinkPK = null;
+    let archLinkFK = null;
+    let archLinkCard = null;
+    let archIntegrityPick = null;
+    let archBridgeWay = null;
+    let archBridgeFKs = [];
+    let archConcepts = {};
+
+    let detWildcardPicks = {};
+    let detClickedRowIds = [];
+    let detAndGuess = ``;
+    let detOrGuess = ``;
+    let detLogicPreview = `both`;
+    let detNoParenGuess = ``;
+    let detWithParenGuess = ``;
+    let detShowParen = false;
+    let detNullPicks = {};
+    let detIssueIds = [];
+    let detFirstReaderPick = ``;
+
+    function resetTransientForLevel() {
+      feedbackState = null;
+      sqlPlaced = [];
+      sqlLastResult = null;
+      sqlPipelineOrder = [`SELECT`, `FROM`, `WHERE`, `ORDER BY`];
+
+      archSelectedPKs = [];
+      archCompositePicks = [];
+      archTypePicks = {};
+      archLinkPK = null;
+      archLinkFK = null;
+      archLinkCard = null;
+      archIntegrityPick = null;
+      archBridgeWay = null;
+      archBridgeFKs = [];
+      archConcepts = {};
+
+      detWildcardPicks = {};
+      detClickedRowIds = [];
+      detAndGuess = ``;
+      detOrGuess = ``;
+      detLogicPreview = `both`;
+      detNoParenGuess = ``;
+      detWithParenGuess = ``;
+      detShowParen = false;
+      detNullPicks = {};
+      detIssueIds = [];
+      detFirstReaderPick = ``;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeMode: appState.activeMode,
+            sqlIndex: appState.sqlIndex,
+            archIndex: appState.archIndex,
+            detIndex: appState.detIndex,
+            solvedIds: appState.solvedIds,
+            score: appState.score,
+            streak: appState.streak,
+            refOpen: appState.refOpen,
+            refTab: appState.refTab
+          });
+        }
+      } catch (err) {
+        // Safe fallback when previewed outside host
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+            if (!Array.isArray(appState.solvedIds)) appState.solvedIds = [];
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function markLevelSolved(id, points) {
+      if (appState.solvedIds.indexOf(id) === -1) {
+        appState.solvedIds.push(id);
+        appState.score += points;
+      }
+      appState.streak += 1;
+      persistState();
+      updateHUD();
+    }
+
+    function markAttemptWrong() {
+      appState.streak = 0;
+      persistState();
+      updateHUD();
+    }
+
+    function updateHUD() {
+      const scoreEl = document.getElementById(`hud-score`);
+      const streakEl = document.getElementById(`hud-streak`);
+      const doneEl = document.getElementById(`hud-done`);
+      if (scoreEl) scoreEl.textContent = String(appState.score);
+      if (streakEl) streakEl.textContent = String(appState.streak);
+      if (doneEl) doneEl.textContent = appState.solvedIds.length + ` / 18`;
+
+      const sqlDone = SQL_LEVELS.filter(function (l) { return appState.solvedIds.indexOf(l.id) !== -1; }).length;
+      const archDone = ARCH_MISSIONS.filter(function (l) { return appState.solvedIds.indexOf(l.id) !== -1; }).length;
+      const detDone = DETECTIVE_CASES.filter(function (l) { return appState.solvedIds.indexOf(l.id) !== -1; }).length;
+
+      const bSql = document.getElementById(`badge-sql`);
+      const bArch = document.getElementById(`badge-architect`);
+      const bDet = document.getElementById(`badge-detective`);
+      if (bSql) bSql.textContent = sqlDone + ` / 6`;
+      if (bArch) bArch.textContent = archDone + ` / 6`;
+      if (bDet) bDet.textContent = detDone + ` / 6`;
+
+      [`sql`, `architect`, `detective`].forEach(function (m) {
+        const card = document.getElementById(`tab-mode-` + m);
+        if (card) {
+          if (appState.activeMode === m) card.classList.add(`is-active`);
+          else card.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    // =========================================================================
+    // REFERENCE DRAWER
+    // =========================================================================
+    function toggleReferenceDrawer() {
+      appState.refOpen = !appState.refOpen;
+      renderReferenceDrawer();
+      persistState();
+    }
+
+    function switchRefTab(tab) {
+      appState.refTab = tab;
+      renderReferenceDrawer();
+      persistState();
+    }
+
+    function renderReferenceDrawer() {
+      const drawer = document.getElementById(`ref-drawer`);
+      const btn = document.getElementById(`toggle-ref-btn`);
+      const content = document.getElementById(`ref-content`);
+      if (!drawer || !btn || !content) return;
+
+      if (appState.refOpen) {
+        drawer.classList.add(`is-open`);
+        btn.textContent = `Скрыть таблицу «Ученики»`;
+      } else {
+        drawer.classList.remove(`is-open`);
+        btn.textContent = `Открыть таблицу «Ученики» и шпаргалку`;
+        return;
+      }
+
+      [`students`, `library`, `cheatsheet`].forEach(function (t) {
+        const tabBtn = document.getElementById(`ref-tab-` + t);
+        if (tabBtn) {
+          if (appState.refTab === t) tabBtn.classList.add(`is-chosen`);
+          else tabBtn.classList.remove(`is-chosen`);
+        }
+      });
+
+      if (appState.refTab === `students`) {
+        let html = `<p class="mission-hint-note" style="margin-bottom: var(--space-sm);">Таблица <strong>«Ученики»</strong> (строки 1–13 на листе ЭТ, столбцы A–F: 12 записей, 6 полей). SUM(Средний_балл) = 51,7; AVG ≈ 4,31; MIN = 3,5; MAX = 5,0.</p>`;
+        html += `<div class="table-scroll"><table class="data-table"><thead><tr><th>Код</th><th>Фамилия</th><th>Имя</th><th>Класс</th><th>Год_рождения</th><th>Средний_балл</th></tr></thead><tbody>`;
+        STUDENTS.forEach(function (s) {
+          html += `<tr><td>` + s.Код + `</td><td>` + escapeHtml(s.Фамилия) + `</td><td>` + escapeHtml(s.Имя) + `</td><td>` + escapeHtml(s.Класс) + `</td><td>` + s.Год_рождения + `</td><td>` + s.Средний_балл.toFixed(1).replace(`.`, `,`) + `</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+        content.innerHTML = html;
+      } else if (appState.refTab === `library`) {
+        let html = `<div class="architect-grid">`;
+        html += `<div><p class="mission-hint-note"><strong>Таблица «Книги»</strong> (PK: Код_книги)</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Код_книги</th><th>Название</th><th>Автор</th><th>Экз.</th></tr></thead><tbody>`;
+        BOOKS.forEach(function (b) {
+          html += `<tr><td>` + b.Код_книги + `</td><td>` + escapeHtml(b.Название) + `</td><td>` + escapeHtml(b.Автор) + `</td><td>` + b.Экземпляров + `</td></tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+
+        html += `<div><p class="mission-hint-note"><strong>Таблица «Выдача»</strong> (PK: Номер_выдачи, FK: Код_книги)</p><div class="table-scroll"><table class="data-table"><thead><tr><th>№</th><th>Код_книги</th><th>Читатель</th><th>Класс</th><th>Дата_выдачи</th></tr></thead><tbody>`;
+        ISSUES.forEach(function (i) {
+          html += `<tr><td>` + i.Номер_выдачи + `</td><td>` + i.Код_книги + `</td><td>` + escapeHtml(i.Читатель) + `</td><td>` + escapeHtml(i.Класс) + `</td><td>` + escapeHtml(i.Дата_выдачи) + `</td></tr>`;
+        });
+        html += `</tbody></table></div></div></div>`;
+        content.innerHTML = html;
+      } else {
+        content.innerHTML = `
+          <div class="architect-grid">
+            <div class="dtype-card">
+              <strong>Ключи и связи</strong>
+              <p class="mission-hint-note">Первичный ключ (PK): уникальность + NOT NULL. Внешний ключ (FK) ссылается на PK другой таблицы и может повторяться. Связь М:М строится только через 3-ю связующую таблицу.</p>
+            </div>
+            <div class="dtype-card">
+              <strong>Порядок SQL и приоритет</strong>
+              <p class="mission-hint-note">Пишем: SELECT → FROM → WHERE → GROUP BY → ORDER BY. Выполняем: FROM → WHERE → SELECT → ORDER BY. Приоритет логики: NOT → AND → OR.</p>
+            </div>
+            <div class="dtype-card">
+              <strong>Маски и пустота</strong>
+              <p class="mission-hint-note">В Excel/Access: «*» и «?». В SQL (LIKE): «%» (любые символы) и «_» (ровно 1 символ). Пустоту проверяют только через IS NULL (а не = NULL).</p>
+            </div>
+          </div>`;
+      }
+    }
+
+    // =========================================================================
+    // MODE & LEVEL SWITCHERS
+    // =========================================================================
+    function switchGameMode(mode) {
+      appState.activeMode = mode;
+      resetTransientForLevel();
+      persistState();
+      updateHUD();
+      renderArena();
+    }
+
+    function selectLevel(mode, idx) {
+      if (mode === `sql`) appState.sqlIndex = idx;
+      else if (mode === `architect`) appState.archIndex = idx;
+      else if (mode === `detective`) appState.detIndex = idx;
+      resetTransientForLevel();
+      persistState();
+      renderArena();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Точно сбросить всё?`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      appState = Object.assign({}, DEFAULT_STATE);
+      resetTransientForLevel();
+      persistState();
+      updateHUD();
+      renderReferenceDrawer();
+      renderArena();
+    }
+
+    function renderFeedbackHTML(trapText) {
+      if (!feedbackState) return ``;
+      const cls = feedbackState.kind === `success` ? `is-success` : (feedbackState.kind === `error` ? `is-error` : `is-info`);
+      let html = `<div class="feedback-box is-visible ` + cls + `" role="status">`;
+      html += `<div class="feedback-body"><h4>` + escapeHtml(feedbackState.title) + `</h4><p>` + escapeHtml(feedbackState.msg) + `</p>`;
+      if (feedbackState.kind === `success` && trapText) {
+        html += `<div class="trap-callout"><strong>На заметку для ОЗП:</strong> ` + escapeHtml(trapText) + `</div>`;
+      }
+      html += `</div></div>`;
+      return html;
+    }
+
+    // =========================================================================
+    // RENDER GAME 1: SQL CONSTRUCTOR
+    // =========================================================================
+    function getSqlTokenPool(lvl) {
+      const combined = lvl.tokens.concat(lvl.distractors);
+      // Deterministic shuffle per level id so chips stay stable while clicking
+      const arr = combined.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = (i * 7 + lvl.id.charCodeAt(lvl.id.length - 1)) % (i + 1);
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function addSqlToken(poolIdx) {
+      const lvl = SQL_LEVELS[appState.sqlIndex];
+      const pool = getSqlTokenPool(lvl);
+      if (poolIdx < 0 || poolIdx >= pool.length) return;
+      if (sqlPlaced.indexOf(poolIdx) !== -1) return;
+      sqlPlaced.push(poolIdx);
+      feedbackState = null;
+      renderArena();
+    }
+
+    function removeSqlToken(placedPos) {
+      if (placedPos < 0 || placedPos >= sqlPlaced.length) return;
+      sqlPlaced.splice(placedPos, 1);
+      feedbackState = null;
+      renderArena();
+    }
+
+    function clearSqlTray() {
+      sqlPlaced = [];
+      sqlLastResult = null;
+      feedbackState = null;
+      renderArena();
+    }
+
+    function swapPipelineStep(idx) {
+      if (idx < 0 || idx >= sqlPipelineOrder.length - 1) return;
+      const tmp = sqlPipelineOrder[idx];
+      sqlPipelineOrder[idx] = sqlPipelineOrder[idx + 1];
+      sqlPipelineOrder[idx + 1] = tmp;
+      feedbackState = null;
+      renderArena();
+    }
+
+    function runSqlBuilder() {
+      const lvl = SQL_LEVELS[appState.sqlIndex];
+      const pool = getSqlTokenPool(lvl);
+      const assembled = sqlPlaced.map(function (idx) { return pool[idx].text; });
+
+      if (assembled.length === 0) {
+        feedbackState = { kind: `info`, title: `Конструктор пуст`, msg: `Нажмите на SQL-блоки в банке ниже, чтобы собрать запрос.` };
+        renderArena();
+        return;
+      }
+
+      if (lvl.needPipelineOrder) {
+        const okPipe = sqlPipelineOrder.join(`|`) === lvl.pipelineTarget.join(`|`);
+        if (!okPipe) {
+          markAttemptWrong();
+          feedbackState = {
+            kind: `error`,
+            title: `Проверьте порядок выполнения СУБД!`,
+            msg: `Нажимая на стрелки между этапами, выстройте логический порядок работы СУБД: сначала откуда брать данные (FROM), затем фильтр строк (WHERE), выбор столбцов (SELECT) и сортировка (ORDER BY).`
+          };
+          renderArena();
+          return;
+        }
+      }
+
+      const isMatch = assembled.length === lvl.expectedTokens.length && assembled.every(function (t, i) { return t === lvl.expectedTokens[i]; });
+
+      if (isMatch) {
+        sqlLastResult = lvl.evalRows();
+        markLevelSolved(lvl.id, 100);
+        feedbackState = {
+          kind: `success`,
+          title: `Запрос выполнен верно! +100 XP`,
+          msg: `Синтаксис и порядок операторов точны. Справа показан реальный результат выполнения в SQLite.`
+        };
+      } else {
+        markAttemptWrong();
+        let reason = `Порядок или состав блоков отличается от требуемого. `;
+        if (assembled[0] !== `SELECT`) {
+          reason += `SQL-запрос на выборку всегда начинается со слова SELECT.`;
+        } else if (assembled.indexOf(`FROM`) === -1) {
+          reason += `Не указан источник данных (FROM).`;
+        } else if (assembled.length !== lvl.expectedTokens.length) {
+          reason += `Ожидается ${lvl.expectedTokens.length} блоков, сейчас выбрано ${assembled.length}. Проверьте, нет ли лишних блоков-ловушек.`;
+        } else {
+          reason += `Проверьте последовательность: SELECT [поля] → FROM [таблица] → WHERE / GROUP BY → ORDER BY.`;
+        }
+        feedbackState = { kind: `error`, title: `Ошибка в конструкции запроса`, msg: reason };
+      }
+      renderArena();
+    }
+
+    function autoFillSqlHint() {
+      const lvl = SQL_LEVELS[appState.sqlIndex];
+      const pool = getSqlTokenPool(lvl);
+      const nextIdx = sqlPlaced.length;
+      if (nextIdx >= lvl.expectedTokens.length) return;
+      const targetText = lvl.expectedTokens[nextIdx];
+      // Find matching pool index not yet placed
+      for (let i = 0; i < pool.length; i++) {
+        if (pool[i].text === targetText && sqlPlaced.indexOf(i) === -1) {
+          sqlPlaced.push(i);
+          break;
+        }
+      }
+      renderArena();
+    }
+
+    function renderSqlArena(container) {
+      const lvl = SQL_LEVELS[appState.sqlIndex];
+      const pool = getSqlTokenPool(lvl);
+
+      let html = `<div class="arena-header">
+        <div class="arena-title-group">
+          <h2>Конструктор SQL-запросов</h2>
+          <p>Собирайте SQL-блоки в верном порядке и наблюдайте, как СУБД исполняет запрос.</p>
+        </div>
+        <div class="level-pills" role="navigation" aria-label="Уровни конструктора SQL">`;
+
+      SQL_LEVELS.forEach(function (l, idx) {
+        const isCur = idx === appState.sqlIndex ? `is-current` : ``;
+        const isSol = appState.solvedIds.indexOf(l.id) !== -1 ? `is-solved` : ``;
+        html += `<button type="button" class="level-pill ` + isCur + ` ` + isSol + `" onclick="selectLevel('sql', ` + idx + `)">` + (idx + 1) + (isSol ? ` ✓` : ``) + `</button>`;
+      });
+
+      html += `</div></div>`;
+
+      html += `<div class="mission-box">
+        <div>
+          <span class="mission-kicker">Задание ` + (appState.sqlIndex + 1) + ` из ` + SQL_LEVELS.length + ` · ` + escapeHtml(lvl.title) + `</span>
+          <p class="mission-text">` + escapeHtml(lvl.mission) + `</p>
+          <p class="mission-hint-note">Подсказка: ` + escapeHtml(lvl.hint) + `</p>
+        </div>
+      </div>`;
+
+      // Execution Pipeline Widget
+      html += `<div class="pipeline-box">
+        <p class="pipeline-title">` + (lvl.needPipelineOrder ? `Шаг 1. Установите правильный порядок ВЫПОЛНЕНИЯ запроса СУБД (нажмите «⇄», чтобы поменять соседние блоки):` : `Порядок выполнения запроса в СУБД:`) + `</p>
+        <div class="pipeline-steps">`;
+
+      const stepDescs = {
+        'FROM': `1. Берётся таблица`,
+        'WHERE': `2. Фильтр строк`,
+        'SELECT': `3. Выбор столбцов`,
+        'ORDER BY': `4. Сортировка`
+      };
+
+      if (lvl.needPipelineOrder) {
+        sqlPipelineOrder.forEach(function (stepName, idx) {
+          html += `<div class="pipeline-step ` + (sqlLastResult ? `is-lit` : ``) + `">
+            <span class="pipeline-step-num">` + (idx + 1) + `</span>
+            <span class="pipeline-step-code">` + escapeHtml(stepName) + `</span>`;
+          if (idx < sqlPipelineOrder.length - 1) {
+            html += `<button type="button" class="btn btn-soft" style="min-height: 32px; padding: 2px 10px; margin-top: var(--space-xs); font-size: 0.78rem;" onclick="swapPipelineStep(` + idx + `)" aria-label="Поменять местами ` + escapeHtml(stepName) + ` и ` + escapeHtml(sqlPipelineOrder[idx + 1]) + `">⇄ Сдвинуть</button>`;
+          }
+          html += `</div>`;
+        });
+      } else {
+        [`FROM`, `WHERE`, `SELECT`, `ORDER BY`].forEach(function (stepName, idx) {
+          html += `<div class="pipeline-step ` + (sqlLastResult ? `is-lit` : ``) + `">
+            <span class="pipeline-step-num">` + (idx + 1) + `</span>
+            <span class="pipeline-step-code">` + stepName + `</span>
+            <span class="pipeline-step-desc">` + stepDescs[stepName].slice(3) + `</span>
+          </div>`;
+        });
+      }
+      html += `</div></div>`;
+
+      // Two-column workspace: Builder left, Live Output Table right
+      html += `<div class="sql-workspace"><div>`;
+      html += `<div class="sql-tray-label"><span>Область сборки SQL-запроса (нажмите на блок, чтобы убрать)</span><span>Блоков: ` + sqlPlaced.length + ` / ` + lvl.expectedTokens.length + `</span></div>`;
+      html += `<div class="sql-dropzone">`;
+      if (sqlPlaced.length === 0) {
+        html += `<div class="sql-dropzone-empty">Нажимайте на блоки ниже, чтобы построить запрос…</div>`;
+      } else {
+        sqlPlaced.forEach(function (poolIdx, pos) {
+          const tok = pool[poolIdx];
+          html += `<button type="button" class="sql-chip is-placed ` + (tok.kw ? `is-keyword` : ``) + `" onclick="removeSqlToken(` + pos + `)">` + escapeHtml(tok.text) + ` ×</button>`;
+        });
+      }
+      html += `</div>`;
+
+      html += `<div class="sql-tray-label"><span>Банк SQL-блоков (осторожно, есть ловушки!)</span></div>`;
+      html += `<div class="sql-bank">`;
+      pool.forEach(function (tok, idx) {
+        const used = sqlPlaced.indexOf(idx) !== -1;
+        html += `<button type="button" class="sql-chip ` + (tok.kw ? `is-keyword` : ``) + `" ` + (used ? `disabled` : ``) + ` onclick="addSqlToken(` + idx + `)">` + escapeHtml(tok.text) + `</button>`;
+      });
+      html += `</div>`;
+
+      html += `<div class="action-bar">
+        <button type="button" class="btn btn-primary" onclick="runSqlBuilder()">Выполнить запрос</button>
+        <button type="button" class="btn btn-gold" onclick="autoFillSqlHint()">Подсказать следующий блок</button>
+        <button type="button" class="btn btn-soft" onclick="clearSqlTray()">Очистить</button>`;
+      if (appState.sqlIndex < SQL_LEVELS.length - 1) {
+        html += `<button type="button" class="btn btn-secondary" onclick="selectLevel('sql', ` + (appState.sqlIndex + 1) + `)">Следующий уровень →</button>`;
+      }
+      html += `</div>`;
+      html += `</div>`;
+
+      // Right column: Output Preview
+      html += `<div>
+        <div class="sql-tray-label"><span>Результат выполнения (таблица-вывод)</span></div>`;
+      if (sqlLastResult && sqlLastResult.length > 0) {
+        const cols = Object.keys(sqlLastResult[0]);
+        html += `<div class="table-scroll"><table class="data-table"><thead><tr>`;
+        cols.forEach(function (c) { html += `<th>` + escapeHtml(c) + `</th>`; });
+        html += `</tr></thead><tbody>`;
+        sqlLastResult.forEach(function (row) {
+          html += `<tr class="row-match">`;
+          cols.forEach(function (c) {
+            const val = row[c];
+            html += `<td>` + escapeHtml(typeof val === `number` && !Number.isInteger(val) ? val.toFixed(1).replace(`.`, `,`) : String(val)) + `</td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody></table></div>`;
+        html += `<p class="mission-hint-note">Отобрано строк: <strong>` + sqlLastResult.length + `</strong></p>`;
+      } else {
+        html += `<div class="dtype-card" style="text-align: center; padding: var(--space-xl) var(--space-md);">
+          <p style="margin: 0 0 var(--space-xs); font-weight: 700; color: var(--on-surface);">Ожидание запуска запроса</p>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">Соберите запрос слева и нажмите «Выполнить запрос», чтобы увидеть реальную выборку данных.</p>
+        </div>`;
+      }
+      html += `</div></div>`;
+
+      html += renderFeedbackHTML(lvl.trap);
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // RENDER GAME 2: ARCHITECT OF RELATIONAL DB
+    // =========================================================================
+    function toggleArchPK(fieldName) {
+      const idx = archSelectedPKs.indexOf(fieldName);
+      if (idx === -1) archSelectedPKs.push(fieldName);
+      else archSelectedPKs.splice(idx, 1);
+      feedbackState = null;
+      renderArena();
+    }
+
+    function toggleCompositeField(fieldName) {
+      const idx = archCompositePicks.indexOf(fieldName);
+      if (idx === -1) archCompositePicks.push(fieldName);
+      else archCompositePicks.splice(idx, 1);
+      feedbackState = null;
+      renderArena();
+    }
+
+    function setArchTypePick(fieldName, val) {
+      archTypePicks[fieldName] = val;
+      feedbackState = null;
+      renderArena();
+    }
+
+    function setArchLinkPK(field) { archLinkPK = field; feedbackState = null; renderArena(); }
+    function setArchLinkFK(field) { archLinkFK = field; feedbackState = null; renderArena(); }
+    function setArchLinkCard(card) { archLinkCard = card; feedbackState = null; renderArena(); }
+    function setArchIntegrityPick(opt) { archIntegrityPick = opt; feedbackState = null; renderArena(); }
+    function setArchBridgeWay(opt) { archBridgeWay = opt; feedbackState = null; renderArena(); }
+
+    function toggleBridgeFK(field) {
+      const idx = archBridgeFKs.indexOf(field);
+      if (idx === -1) archBridgeFKs.push(field);
+      else archBridgeFKs.splice(idx, 1);
+      feedbackState = null;
+      renderArena();
+    }
+
+    function setArchConcept(idx, val) {
+      archConcepts[idx] = val;
+      feedbackState = null;
+      renderArena();
+    }
+
+    function checkArchMission() {
+      const m = ARCH_MISSIONS[appState.archIndex];
+      if (m.type === `pk_select`) {
+        const expected = m.fields.filter(function (f) { return f.good; }).map(function (f) { return f.name; }).sort();
+        const picked = archSelectedPKs.slice().sort();
+        if (picked.length === expected.length && picked.every(function (v, i) { return v === expected[i]; })) {
+          markLevelSolved(m.id, 100);
+          feedbackState = { kind: `success`, title: `Верно! Вы нашли оба надёжных ключа (+100 XP)`, msg: `Только Код (счётчик) и ИИН (12 цифр) гарантируют уникальность и отсутствие пустот для любых будущих учеников.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте свойства первичного ключа`, msg: `Посмотрите подсказки под полями: Фамилия уже дублируется (Ким), а Имя и Средний_балл могут совпасть у новых записей. Отметьте ровно 2 надёжных поля.` };
+        }
+      } else if (m.type === `composite_and_types`) {
+        const expComp = m.expectedComposite.slice().sort();
+        const gotComp = archCompositePicks.slice().sort();
+        const compOk = gotComp.length === expComp.length && gotComp.every(function (v, i) { return v === expComp[i]; });
+        const typesOk = m.typeQuestions.every(function (q) { return archTypePicks[q.field] === q.answer; });
+        if (compOk && typesOk) {
+          markLevelSolved(m.id, 100);
+          feedbackState = { kind: `success`, title: `Безупречная схема! +100 XP`, msg: `Составной ключ (Класс, День, Номер_урока) однозначно задаёт урок, а Телефон сохранён как Текстовый, чтобы не потерять ведущий ноль.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Нужна корректировка`, msg: !compOk ? `Для расписания составной ключ состоит из 3 полей: Класс + День + Номер_урока.` : `Проверьте типы данных: с телефоном не считают (Текстовый), счётчик сам прибавляет +1, логический хранит да/нет.` };
+        }
+      } else if (m.type === `link_tables`) {
+        if (archLinkPK === m.expectedPK && archLinkFK === m.expectedFK && archLinkCard === m.expectedCard) {
+          markLevelSolved(m.id, 100);
+          feedbackState = { kind: `success`, title: `Связь 1:М построена! +100 XP`, msg: `Первичный ключ Ученики.Код соединён с внешним ключом Оценки.Код_ученика. У одного ученика может быть много оценок.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Связь пока не сошлась`, msg: `Убедитесь, что в главной таблице выбран Код (PK), в подчинённой — Код_ученика (FK), а тип связи — «1:М».` };
+        }
+      } else if (m.type === `link_tables_integrity`) {
+        if (archLinkPK === m.expectedPK && archLinkFK === m.expectedFK && archLinkCard === m.expectedCard && archIntegrityPick === m.integrityAnswer) {
+          markLevelSolved(m.id, 100);
+          feedbackState = { kind: `success`, title: `Отлично! Вы решили Задание 8 ОЗП (+100 XP)`, msg: `Код_книги — PK в «Книгах» и FK в «Выдаче», связь 1:М, а попытку выдать несуществующую книгу 7 СУБД отклонит.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте ключи и целостность`, msg: `Подсказка: PK в «Книгах» — Код_книги; FK в «Выдаче» — Код_книги; связь 1:М; несуществующий код 7 СУБД отклоняет.` };
+        }
+      } else if (m.type === `many_to_many`) {
+        const expFK = m.expectedBridgeFKs.slice().sort();
+        const gotFK = archBridgeFKs.slice().sort();
+        const fkOk = gotFK.length === expFK.length && gotFK.every(function (v, i) { return v === expFK[i]; });
+        if (archBridgeWay === m.bridgeAnswer && fkOk) {
+          markLevelSolved(m.id, 100);
+          feedbackState = { kind: `success`, title: `Связь М:М успешно развязана! +100 XP`, msg: `Таблица «Запись_в_кружки» объединяет внешние ключи Код_ученика и Код_кружка через две связи 1:М.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте архитектуру М:М`, msg: `Выберите создание третьей связующей таблицы и отметьте в ней 2 внешних ключа: Код_ученика и Код_кружка.` };
+        }
+      } else if (m.type === `concepts_match`) {
+        const ok = m.pairs.every(function (p, i) { return archConcepts[i] === p.answer; });
+        if (ok) {
+          markLevelSolved(m.id, 100);
+          feedbackState = { kind: `success`, title: `Все понятия верны! +100 XP`, msg: `Вы уверенно различаете записи и поля, БД и СУБД, типы связей и работу индекса.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Есть неточность в определениях`, msg: `Перепроверьте: строка заголовков в A1:F13 не считается записью (12 записей, 6 полей), а индекс ускоряет поиск ценой замедления вставки.` };
+        }
+      }
+      renderArena();
+    }
+
+    function renderArchitectArena(container) {
+      const m = ARCH_MISSIONS[appState.archIndex];
+
+      let html = `<div class="arena-header">
+        <div class="arena-title-group">
+          <h2>Архитектор реляционных БД</h2>
+          <p>Проектируйте ключи, типы полей, связи 1:1 / 1:М / М:М и проверяйте ссылочную целостность.</p>
+        </div>
+        <div class="level-pills" role="navigation" aria-label="Миссии архитектора БД">`;
+
+      ARCH_MISSIONS.forEach(function (item, idx) {
+        const isCur = idx === appState.archIndex ? `is-current` : ``;
+        const isSol = appState.solvedIds.indexOf(item.id) !== -1 ? `is-solved` : ``;
+        html += `<button type="button" class="level-pill ` + isCur + ` ` + isSol + `" onclick="selectLevel('architect', ` + idx + `)">` + (idx + 1) + (isSol ? ` ✓` : ``) + `</button>`;
+      });
+
+      html += `</div></div>`;
+
+      html += `<div class="mission-box">
+        <div>
+          <span class="mission-kicker">Миссия ` + (appState.archIndex + 1) + ` из ` + ARCH_MISSIONS.length + ` · ` + escapeHtml(m.title) + `</span>
+          <p class="mission-text">` + escapeHtml(m.mission) + `</p>
+          <p class="mission-hint-note">Подсказка: ` + escapeHtml(m.hint) + `</p>
+        </div>
+      </div>`;
+
+      if (m.type === `pk_select`) {
+        html += `<div class="architect-grid"><div class="db-table-card"><div class="db-table-head"><span>Таблица «Ученики»</span><span>Выберите PK</span></div><div class="db-field-list">`;
+        m.fields.forEach(function (f) {
+          const picked = archSelectedPKs.indexOf(f.name) !== -1;
+          let cls = ``;
+          if (picked) cls = f.good ? `is-pk` : `is-error`;
+          html += `<button type="button" class="db-field-btn ` + cls + `" onclick="toggleArchPK('` + f.name + `')">
+            <div>
+              <div class="db-field-name">` + escapeHtml(f.name) + `</div>
+              <small style="color: var(--on-surface-variant);">` + escapeHtml(picked ? f.diag : `Значения: ` + f.sample) + `</small>
+            </div>
+            <span class="db-field-tag">` + (picked ? (f.good ? `PK ✓` : `Риск дубля!`) : `Выбрать`) + `</span>
+          </button>`;
+        });
+        html += `</div></div></div>`;
+      } else if (m.type === `composite_and_types`) {
+        html += `<div class="architect-grid">`;
+        html += `<div class="db-table-card"><div class="db-table-head"><span>Таблица «Расписание»</span><span>Составной ключ</span></div><div class="db-field-list">`;
+        m.scheduleFields.forEach(function (f) {
+          const picked = archCompositePicks.indexOf(f.name) !== -1;
+          html += `<button type="button" class="db-field-btn ` + (picked ? `is-pk` : ``) + `" onclick="toggleCompositeField('` + f.name + `')">
+            <div><div class="db-field-name">` + escapeHtml(f.name) + `</div><small style="color: var(--on-surface-variant);">Пример: ` + escapeHtml(f.sample) + `</small></div>
+            <span class="db-field-tag">` + (picked ? `В ключе` : `Отметить`) + `</span>
+          </button>`;
+        });
+        html += `</div></div>`;
+
+        html += `<div><div class="dtype-grid">`;
+        m.typeQuestions.forEach(function (q) {
+          html += `<div class="dtype-card">
+            <label for="dtype-` + q.field + `">` + escapeHtml(q.field) + `</label>
+            <small>` + escapeHtml(q.desc) + `</small>
+            <select id="dtype-` + q.field + `" class="select-control" onchange="setArchTypePick('` + q.field + `', this.value)">
+              <option value="">— Выберите тип —</option>`;
+          q.options.forEach(function (opt) {
+            const sel = archTypePicks[q.field] === opt ? `selected` : ``;
+            html += `<option value="` + escapeHtml(opt) + `" ` + sel + `>` + escapeHtml(opt) + `</option>`;
+          });
+          html += `</select></div>`;
+        });
+        html += `</div></div></div>`;
+      } else if (m.type === `link_tables` || m.type === `link_tables_integrity`) {
+        html += `<div class="architect-grid">`;
+        html += `<div class="db-table-card"><div class="db-table-head"><span>` + escapeHtml(m.leftTable.name) + `</span><span>Шаг 1: Выберите PK</span></div><div class="db-field-list">`;
+        m.leftTable.fields.forEach(function (f) {
+          const isSel = archLinkPK === f;
+          html += `<button type="button" class="db-field-btn ` + (isSel ? `is-pk` : ``) + `" onclick="setArchLinkPK('` + f + `')">
+            <span class="db-field-name">` + escapeHtml(f) + `</span>
+            <span class="db-field-tag">` + (isSel ? `PK` : `Выбрать`) + `</span>
+          </button>`;
+        });
+        html += `</div></div>`;
+
+        html += `<div class="db-table-card is-secondary"><div class="db-table-head"><span>` + escapeHtml(m.rightTable.name) + `</span><span>Шаг 2: Выберите FK</span></div><div class="db-field-list">`;
+        m.rightTable.fields.forEach(function (f) {
+          const isSel = archLinkFK === f;
+          html += `<button type="button" class="db-field-btn ` + (isSel ? `is-fk` : ``) + `" onclick="setArchLinkFK('` + f + `')">
+            <span class="db-field-name">` + escapeHtml(f) + `</span>
+            <span class="db-field-tag">` + (isSel ? `FK` : `Выбрать`) + `</span>
+          </button>`;
+        });
+        html += `</div></div></div>`;
+
+        // Visual Relationship Bridge Diagram
+        html += `<div class="pipeline-box" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap;">
+          <span class="db-field-tag" style="background: var(--tertiary-container); color: var(--on-tertiary-container); padding: var(--space-xs) var(--space-md);">PK: ` + escapeHtml(archLinkPK || `не выбран`) + `</span>
+          <svg viewBox="0 0 260 40" width="220" height="36" aria-hidden="true" style="flex: 1; min-width: 140px; max-width: 280px;">
+            <line x1="16" y1="20" x2="244" y2="20" stroke="` + (archLinkPK && archLinkFK ? `var(--secondary)` : `var(--outline)`) + `" stroke-width="4" stroke-dasharray="` + (archLinkPK && archLinkFK ? `none` : `6 6`) + `" stroke-linecap="round"/>
+            <circle cx="16" cy="20" r="7" fill="var(--tertiary-fill)"/>
+            <circle cx="244" cy="20" r="7" fill="var(--secondary)"/>
+            <rect x="98" y="6" width="64" height="28" rx="14" fill="var(--primary)"/>
+            <text x="130" y="25" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="13" fill="var(--on-primary)">` + escapeHtml(archLinkCard || `? : ?`) + `</text>
+          </svg>
+          <span class="db-field-tag" style="background: var(--secondary-container); color: var(--on-secondary-container); padding: var(--space-xs) var(--space-md);">FK: ` + escapeHtml(archLinkFK || `не выбран`) + `</span>
+        </div>`;
+
+        html += `<div class="relation-controls">
+          <div>
+            <strong style="display: block; margin-bottom: var(--space-sm);">Шаг 3: Тип связи между таблицами</strong>
+            <div class="cardinality-row">`;
+        [`1:1`, `1:М`, `М:М`].forEach(function (card) {
+          html += `<button type="button" class="choice-pill ` + (archLinkCard === card ? `is-chosen` : ``) + `" onclick="setArchLinkCard('` + card + `')">` + card + `</button>`;
+        });
+        html += `</div></div>`;
+
+        if (m.type === `link_tables_integrity`) {
+          html += `<div>
+            <strong style="display: block; margin-bottom: var(--space-sm);">Шаг 4: Проверка целостности данных — ` + escapeHtml(m.integrityQuestion) + `</strong>
+            <div class="option-stack">`;
+          m.integrityOptions.forEach(function (opt) {
+            html += `<button type="button" class="option-btn ` + (archIntegrityPick === opt ? `is-chosen` : ``) + `" onclick="setArchIntegrityPick('` + escapeHtml(opt) + `')">` + escapeHtml(opt) + `</button>`;
+          });
+          html += `</div></div>`;
+        }
+        html += `</div>`;
+      } else if (m.type === `many_to_many`) {
+        html += `<div class="relation-controls">
+          <strong style="display: block;">Шаг 1: Как реализовать связь «Ученики — Кружки» (М:М)?</strong>
+          <div class="option-stack">`;
+        m.bridgeOptions.forEach(function (opt) {
+          html += `<button type="button" class="option-btn ` + (archBridgeWay === opt ? `is-chosen` : ``) + `" onclick="setArchBridgeWay('` + escapeHtml(opt) + `')">` + escapeHtml(opt) + `</button>`;
+        });
+        html += `</div></div>`;
+
+        html += `<div class="architect-grid"><div class="db-table-card is-bridge"><div class="db-table-head"><span>Таблица «Запись_в_кружки»</span><span>Шаг 2: Отметьте 2 FK</span></div><div class="db-field-list">`;
+        m.bridgeFields.forEach(function (f) {
+          const isSel = archBridgeFKs.indexOf(f) !== -1;
+          html += `<button type="button" class="db-field-btn ` + (isSel ? `is-fk` : ``) + `" onclick="toggleBridgeFK('` + f + `')">
+            <span class="db-field-name">` + escapeHtml(f) + `</span>
+            <span class="db-field-tag">` + (isSel ? `FK ✓` : `Выбрать`) + `</span>
+          </button>`;
+        });
+        html += `</div></div></div>`;
+      } else if (m.type === `concepts_match`) {
+        html += `<div class="dtype-grid">`;
+        m.pairs.forEach(function (p, i) {
+          html += `<div class="dtype-card">
+            <label for="concept-` + i + `" style="font-family: var(--font-body); color: var(--on-surface);">` + escapeHtml(p.label) + `</label>
+            <select id="concept-` + i + `" class="select-control" onchange="setArchConcept(` + i + `, this.value)">
+              <option value="">— Выберите ответ —</option>`;
+          p.options.forEach(function (opt) {
+            const sel = archConcepts[i] === opt ? `selected` : ``;
+            html += `<option value="` + escapeHtml(opt) + `" ` + sel + `>` + escapeHtml(opt) + `</option>`;
+          });
+          html += `</select></div>`;
+        });
+        html += `</div>`;
+      }
+
+      html += `<div class="action-bar">
+        <button type="button" class="btn btn-secondary" onclick="checkArchMission()">Проверить архитектуру</button>`;
+      if (appState.archIndex < ARCH_MISSIONS.length - 1) {
+        html += `<button type="button" class="btn btn-primary" onclick="selectLevel('architect', ` + (appState.archIndex + 1) + `)">Следующая миссия →</button>`;
+      }
+      html += `</div>`;
+
+      html += renderFeedbackHTML(m.trap);
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // RENDER GAME 3: DETECTIVE OF WILDCARDS & FILTERING
+    // =========================================================================
+    function setWildcardPick(pairId, val) {
+      detWildcardPicks[pairId] = val;
+      feedbackState = null;
+      renderArena();
+    }
+
+    function toggleDetRow(id) {
+      const idx = detClickedRowIds.indexOf(id);
+      if (idx === -1) detClickedRowIds.push(id);
+      else detClickedRowIds.splice(idx, 1);
+      feedbackState = null;
+      renderArena();
+    }
+
+    function toggleDetIssueRow(id) {
+      const idx = detIssueIds.indexOf(id);
+      if (idx === -1) detIssueIds.push(id);
+      else detIssueIds.splice(idx, 1);
+      feedbackState = null;
+      renderArena();
+    }
+
+    function setDetLogicPreview(mode) { detLogicPreview = mode; renderArena(); }
+    function setDetAndGuess(val) { detAndGuess = val; feedbackState = null; }
+    function setDetOrGuess(val) { detOrGuess = val; feedbackState = null; }
+    function setDetNoParenGuess(val) { detNoParenGuess = val; feedbackState = null; }
+    function setDetWithParenGuess(val) { detWithParenGuess = val; feedbackState = null; }
+    function toggleDetParen(val) { detShowParen = val; renderArena(); }
+    function setDetNullPick(idx, val) { detNullPicks[idx] = val; feedbackState = null; renderArena(); }
+    function setDetFirstReader(val) { detFirstReaderPick = val; feedbackState = null; renderArena(); }
+
+    function checkDetectiveCase() {
+      const c = DETECTIVE_CASES[appState.detIndex];
+      if (c.type === `wildcard_match`) {
+        const ok = c.pairs.every(function (p) { return detWildcardPicks[p.id] === p.expected; });
+        if (ok) {
+          markLevelSolved(c.id, 100);
+          feedbackState = { kind: `success`, title: `Маски расшифрованы! +100 XP`, msg: `Вы точно перевели шаблоны Excel/Access (* и ?) на язык SQL (% и _).` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте символы маски`, msg: `Помните: «*» в ЭТ соответствует «%» в SQL, а «?» (ровно 1 символ) — «_» в SQL.` };
+        }
+      } else if (c.type === `table_click_mask`) {
+        const exp = c.expectedIds.slice().sort(function (a, b) { return a - b; });
+        const got = detClickedRowIds.slice().sort(function (a, b) { return a - b; });
+        if (got.length === exp.length && got.every(function (v, i) { return v === exp[i]; })) {
+          markLevelSolved(c.id, 100);
+          feedbackState = { kind: `success`, title: `Верно! Найдены 2 записи (Ким В. и Ким Д.) +100 XP`, msg: `Только у фамилии «Ким» буква «и» стоит ровно на втором месте.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте вторые буквы фамилий`, msg: `Выбрано строк: ${got.length}. Маска '_и%' требует ровно ОДИН символ перед «и» (например, Смирнов и Сериков не подходят, т.к. «и» не вторая!).` };
+        }
+      } else if (c.type === `logic_and_or`) {
+        if (Number(detAndGuess) === c.expectedAnd && Number(detOrGuess) === c.expectedOr) {
+          markLevelSolved(c.id, 100);
+          feedbackState = { kind: `success`, title: `Точный расчёт! И — 2, ИЛИ — 7 (+100 XP)`, msg: `Пересечение (И) содержит 2 строки (Ахметов, Касымова), а объединение (ИЛИ): 4 + 5 − 2 = 7.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте подсчёт по таблице`, msg: `Включите режим «И» и «ИЛИ» в сканере справа, чтобы посчитать подсвеченные строки.` };
+        }
+      } else if (c.type === `priority_not_and_or`) {
+        if (Number(detNoParenGuess) === c.expectedNoParen && Number(detWithParenGuess) === c.expectedWithParen) {
+          markLevelSolved(c.id, 100);
+          feedbackState = { kind: `success`, title: `Ловушка обезврежена! +100 XP`, msg: `Без скобок AND сильнее OR → 6 строк (весь 10А + 2 ученика из 9Б). Со скобками → 3 строки.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте приоритет операций`, msg: `Переключите тумблер скобок справа и посчитайте выделенные строки в обоих случаях.` };
+        }
+      } else if (c.type === `null_and_delete_traps`) {
+        const ok = c.questions.every(function (q, i) { return detNullPicks[i] === q.ans; });
+        if (ok) {
+          markLevelSolved(c.id, 100);
+          feedbackState = { kind: `success`, title: `Все 3 ловушки SQL пройдены! +100 XP`, msg: `IS NULL находит пустоту, COUNT(поле) пропускает NULL, а DELETE без WHERE удаляет все записи.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Есть ошибка в одном из правил`, msg: `Перепроверьте: = NULL всегда даёт 0 строк; COUNT(*) считает все строки (3), а COUNT(Телефон) только заполненные (2).` };
+        }
+      } else if (c.type === `library_filter_sort`) {
+        const exp = c.expectedIssueIds.slice().sort(function (a, b) { return a - b; });
+        const got = detIssueIds.slice().sort(function (a, b) { return a - b; });
+        const rowsOk = got.length === exp.length && got.every(function (v, i) { return v === exp[i]; });
+        if (rowsOk && detFirstReaderPick === c.expectedFirstReader) {
+          markLevelSolved(c.id, 100);
+          feedbackState = { kind: `success`, title: `Дело закрыто! 3 записи, первый — Смирнов (+100 XP)`, msg: `Ахметов (сентябрь) отсеялся по дате, а при сортировке DESC самая свежая дата (2026-11-03) стала первой.` };
+        } else {
+          markAttemptWrong();
+          feedbackState = { kind: `error`, title: `Проверьте фильтр по дате и DESC`, msg: !rowsOk ? `Выберите в таблице «Выдача» все строки, где Класс = 9А И Дата_выдачи >= 2026-10-01 (их 3).` : `При сортировке DESC даты идут от новых к старым!` };
+        }
+      }
+      renderArena();
+    }
+
+    function renderDetectiveArena(container) {
+      const c = DETECTIVE_CASES[appState.detIndex];
+
+      let html = `<div class="arena-header">
+        <div class="arena-title-group">
+          <h2>Детектив масок и фильтрации</h2>
+          <p>Распознавайте шаблоны LIKE vs * ?, логику AND/OR/NOT и главные ловушки ОЗП на живых таблицах.</p>
+        </div>
+        <div class="level-pills" role="navigation" aria-label="Дела детектива">`;
+
+      DETECTIVE_CASES.forEach(function (item, idx) {
+        const isCur = idx === appState.detIndex ? `is-current` : ``;
+        const isSol = appState.solvedIds.indexOf(item.id) !== -1 ? `is-solved` : ``;
+        html += `<button type="button" class="level-pill ` + isCur + ` ` + isSol + `" onclick="selectLevel('detective', ` + idx + `)">` + (idx + 1) + (isSol ? ` ✓` : ``) + `</button>`;
+      });
+      html += `</div></div>`;
+
+      html += `<div class="mission-box">
+        <div>
+          <span class="mission-kicker">Дело ` + (appState.detIndex + 1) + ` из ` + DETECTIVE_CASES.length + ` · ` + escapeHtml(c.title) + `</span>
+          <p class="mission-text">` + escapeHtml(c.mission) + `</p>
+          <p class="mission-hint-note">Подсказка: ` + escapeHtml(c.hint) + `</p>
+        </div>
+      </div>`;
+
+      if (c.type === `wildcard_match`) {
+        html += `<div class="dtype-grid">`;
+        c.pairs.forEach(function (p) {
+          html += `<div class="dtype-card">
+            <label for="wild-` + p.id + `">В таблице / Access: <code>` + escapeHtml(p.sheet) + `</code></label>
+            <small>` + escapeHtml(p.desc) + ` (находит ` + p.previewCount + ` зап.)</small>
+            <select id="wild-` + p.id + `" class="select-control" onchange="setWildcardPick('` + p.id + `', this.value)">
+              <option value="">— Эквивалент в SQL —</option>`;
+          p.sqlOptions.forEach(function (opt) {
+            const sel = detWildcardPicks[p.id] === opt ? `selected` : ``;
+            html += `<option value="` + escapeHtml(opt) + `" ` + sel + `>` + escapeHtml(opt) + `</option>`;
+          });
+          html += `</select></div>`;
+        });
+        html += `</div>`;
+      } else if (c.type === `table_click_mask`) {
+        html += `<div class="detective-split">
+          <div class="detective-lab">
+            <div class="code-banner">` + escapeHtml(c.code) + `</div>
+            <p style="margin: 0;">Кликните на подходящие строки в таблице «Ученики» справа. Сейчас отмечено строк: <strong>` + detClickedRowIds.length + `</strong>.</p>
+          </div>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Код</th><th>Фамилия</th><th>Имя</th><th>Класс</th></tr></thead><tbody>`;
+        STUDENTS.forEach(function (s) {
+          const sel = detClickedRowIds.indexOf(s.Код) !== -1;
+          html += `<tr class="is-clickable ` + (sel ? `row-selected` : ``) + `" onclick="toggleDetRow(` + s.Код + `)">
+            <td>` + s.Код + `</td><td>` + escapeHtml(s.Фамилия) + `</td><td>` + escapeHtml(s.Имя) + `</td><td>` + escapeHtml(s.Класс) + `</td>
+          </tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+      } else if (c.type === `logic_and_or`) {
+        html += `<div class="detective-split"><div class="detective-lab">
+          <div>
+            <strong style="display: block; margin-bottom: var(--space-xs);">Подсветка в сканере таблицы:</strong>
+            <div class="cardinality-row">
+              <button type="button" class="choice-pill ` + (detLogicPreview === `both` ? `is-chosen` : ``) + `" onclick="setDetLogicPreview('both')">Оба множества</button>
+              <button type="button" class="choice-pill ` + (detLogicPreview === `and` ? `is-chosen` : ``) + `" onclick="setDetLogicPreview('and')">И (AND)</button>
+              <button type="button" class="choice-pill ` + (detLogicPreview === `or` ? `is-chosen` : ``) + `" onclick="setDetLogicPreview('or')">ИЛИ (OR)</button>
+            </div>
+          </div>
+          <div class="dtype-card">
+            <label for="inp-and">Сколько записей при связке И (AND)?</label>
+            <input id="inp-and" type="number" min="0" max="12" class="select-control" value="` + escapeHtml(detAndGuess) + `" oninput="setDetAndGuess(this.value)">
+          </div>
+          <div class="dtype-card">
+            <label for="inp-or">Сколько записей при связке ИЛИ (OR)?</label>
+            <input id="inp-or" type="number" min="0" max="12" class="select-control" value="` + escapeHtml(detOrGuess) + `" oninput="setDetOrGuess(this.value)">
+          </div>
+        </div>`;
+
+        html += `<div class="table-scroll"><table class="data-table"><thead><tr><th>Фамилия</th><th>Класс</th><th>Балл</th><th>Условие</th></tr></thead><tbody>`;
+        STUDENTS.forEach(function (s) {
+          const is9A = s.Класс === `9А`;
+          const isHigh = s.Средний_балл >= 4.5;
+          let rowCls = ``;
+          let tag = `—`;
+          if (detLogicPreview === `and`) {
+            if (is9A && isHigh) { rowCls = `row-match-both`; tag = `И (оба)`; }
+          } else if (detLogicPreview === `or`) {
+            if (is9A || isHigh) { rowCls = `row-match`; tag = `ИЛИ (хотя бы 1)`; }
+          } else {
+            if (is9A && isHigh) { rowCls = `row-match-both`; tag = `9А и ≥ 4.5`; }
+            else if (is9A) { rowCls = `row-match`; tag = `Класс 9А`; }
+            else if (isHigh) { rowCls = `row-match-gold`; tag = `Балл ≥ 4.5`; }
+          }
+          html += `<tr class="` + rowCls + `"><td>` + escapeHtml(s.Фамилия) + `</td><td>` + escapeHtml(s.Класс) + `</td><td>` + s.Средний_балл.toFixed(1).replace(`.`, `,`) + `</td><td>` + tag + `</td></tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+      } else if (c.type === `priority_not_and_or`) {
+        html += `<div class="detective-split"><div class="detective-lab">
+          <div class="cardinality-row">
+            <button type="button" class="choice-pill ` + (!detShowParen ? `is-chosen` : ``) + `" onclick="toggleDetParen(false)">Без скобок (AND раньше OR)</button>
+            <button type="button" class="choice-pill ` + (detShowParen ? `is-chosen` : ``) + `" onclick="toggleDetParen(true)">Со скобками (… OR …) AND …</button>
+          </div>
+          <div class="code-banner">` + escapeHtml(detShowParen ? c.codeWithParen : c.codeNoParen) + `</div>
+          <div class="dtype-card">
+            <label for="inp-noparen">Записей БЕЗ скобок:</label>
+            <input id="inp-noparen" type="number" min="0" max="12" class="select-control" value="` + escapeHtml(detNoParenGuess) + `" oninput="setDetNoParenGuess(this.value)">
+          </div>
+          <div class="dtype-card">
+            <label for="inp-withparen">Записей СО скобками:</label>
+            <input id="inp-withparen" type="number" min="0" max="12" class="select-control" value="` + escapeHtml(detWithParenGuess) + `" oninput="setDetWithParenGuess(this.value)">
+          </div>
+        </div>`;
+
+        html += `<div class="table-scroll"><table class="data-table"><thead><tr><th>Фамилия</th><th>Класс</th><th>Балл</th><th>Попал?</th></tr></thead><tbody>`;
+        STUDENTS.forEach(function (s) {
+          const hit = detShowParen
+            ? ((s.Класс === `10А` || s.Класс === `9Б`) && s.Средний_балл > 4.4)
+            : (s.Класс === `10А` || (s.Класс === `9Б` && s.Средний_балл > 4.4));
+          html += `<tr class="` + (hit ? `row-match` : ``) + `"><td>` + escapeHtml(s.Фамилия) + `</td><td>` + escapeHtml(s.Класс) + `</td><td>` + s.Средний_балл.toFixed(1).replace(`.`, `,`) + `</td><td>` + (hit ? `Да ✓` : `—`) + `</td></tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+      } else if (c.type === `null_and_delete_traps`) {
+        html += `<div class="option-stack">`;
+        c.questions.forEach(function (q, i) {
+          html += `<div class="dtype-card">
+            <label for="null-q-` + i + `" style="font-family: var(--font-body); color: var(--on-surface); margin-bottom: var(--space-sm);">` + (i + 1) + `. ` + escapeHtml(q.q) + `</label>
+            <select id="null-q-` + i + `" class="select-control" onchange="setDetNullPick(` + i + `, this.value)">
+              <option value="">— Выберите ответ —</option>`;
+          q.opts.forEach(function (opt) {
+            const sel = detNullPicks[i] === opt ? `selected` : ``;
+            html += `<option value="` + escapeHtml(opt) + `" ` + sel + `>` + escapeHtml(opt) + `</option>`;
+          });
+          html += `</select></div>`;
+        });
+        html += `</div>`;
+      } else if (c.type === `library_filter_sort`) {
+        html += `<div class="detective-split"><div class="detective-lab">
+          <div class="code-banner" style="white-space: pre-wrap;">` + escapeHtml(c.code) + `</div>
+          <p style="margin: 0;">1) Кликните на подходящие строки в таблице «Выдача» справа (отмечено: <strong>` + detIssueIds.length + `</strong>).</p>
+          <div class="dtype-card">
+            <label for="sel-first-reader">2) Кто окажется в ПЕРВОЙ строке результата?</label>
+            <select id="sel-first-reader" class="select-control" onchange="setDetFirstReader(this.value)">
+              <option value="">— Выберите читателя —</option>`;
+        c.firstReaderOptions.forEach(function (opt) {
+          const sel = detFirstReaderPick === opt ? `selected` : ``;
+          html += `<option value="` + escapeHtml(opt) + `" ` + sel + `>` + escapeHtml(opt) + `</option>`;
+        });
+        html += `</select></div></div>`;
+
+        html += `<div class="table-scroll"><table class="data-table"><thead><tr><th>№</th><th>Читатель</th><th>Класс</th><th>Дата_выдачи</th></tr></thead><tbody>`;
+        ISSUES.forEach(function (iss) {
+          const sel = detIssueIds.indexOf(iss.Номер_выдачи) !== -1;
+          html += `<tr class="is-clickable ` + (sel ? `row-selected` : ``) + `" onclick="toggleDetIssueRow(` + iss.Номер_выдачи + `)">
+            <td>` + iss.Номер_выдачи + `</td><td>` + escapeHtml(iss.Читатель) + `</td><td>` + escapeHtml(iss.Класс) + `</td><td>` + escapeHtml(iss.Дата_выдачи) + `</td>
+          </tr>`;
+        });
+        html += `</tbody></table></div></div>`;
+      }
+
+      html += `<div class="action-bar">
+        <button type="button" class="btn btn-gold" onclick="checkDetectiveCase()">Проверить расследование</button>`;
+      if (appState.detIndex < DETECTIVE_CASES.length - 1) {
+        html += `<button type="button" class="btn btn-primary" onclick="selectLevel('detective', ` + (appState.detIndex + 1) + `)">Следующее дело →</button>`;
+      }
+      html += `</div>`;
+
+      html += renderFeedbackHTML(c.trap);
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // MAIN RENDER & BOOTSTRAP
+    // =========================================================================
+    function renderArena() {
+      const container = document.getElementById(`game-arena`);
+      if (!container) return;
+      if (appState.activeMode === `sql`) renderSqlArena(container);
+      else if (appState.activeMode === `architect`) renderArchitectArena(container);
+      else renderDetectiveArena(container);
+    }
+
+    async function initApp() {
+      await loadSavedState();
+      updateHUD();
+      renderReferenceDrawer();
+      renderArena();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
