@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="aurora">
+  <title>Интерактивная студия ОЗП: Компьютерные системы и медиаконтент</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora base adapted to Deep Navy, Rich Turquoise, White & Noble Gold */
+      --background: #081426;
+      --surface-container-low: #0e1e38;
+      --surface-container: #13284a;
+      --surface-container-high: #1a355e;
+      --surface-recessed: #06101e;
+      --surface-white: #f7fbff;
+
+      /* Text */
+      --on-surface: #f2f7fc;
+      --on-surface-variant: #b3c9de;
+      --on-white: #0c1c33;
+
+      /* Borders & outlines */
+      --outline: #2b527a;
+      --outline-variant: #1e3b5c;
+
+      /* Accents: Turquoise & Noble Gold */
+      --primary: #22d3ee;
+      --primary-deep: #0b95a8;
+      --on-primary: #061726;
+      --primary-container: #0f3d52;
+      --on-primary-container: #bdf4fc;
+
+      --secondary: #5e819d;
+      --tertiary: #34d399;
+      --gold: #f2c94c;
+      --gold-deep: #b8871c;
+      --on-gold: #1f1402;
+      --error: #fb7185;
+      --on-error: #26060d;
+
+      /* Data series */
+      --data-1: #22d3ee;
+      --data-2: #34d399;
+      --data-3: #f2c94c;
+      --data-4: #fb7185;
+      --data-context: #3b5878;
+
+      /* Semantic */
+      --positive: #34d399;
+      --warning: #f2c94c;
+      --focus: #22d3ee;
+
+      /* Fonts */
+      --font-headline: 'Rubik', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.3rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape (Premium 3D Educational Cartoon soft volumetric radii) */
+      --rounded: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Volumetric 3D Effects & Surface Gradients */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      --hero-gradient: linear-gradient(145deg, #102648 0%, #09172e 55%, #0c2b3d 100%);
+      --panel-gradient: linear-gradient(180deg, #152b4f 0%, #0e1e38 100%);
+      --panel-elevated: linear-gradient(165deg, #1b3864 0%, #112444 100%);
+      --turquoise-3d: linear-gradient(180deg, #3be0f7 0%, #14b8c4 100%);
+      --gold-3d: linear-gradient(180deg, #fae078 0%, #e0ab2b 100%);
+      --navy-3d: linear-gradient(180deg, #1d3c6b 0%, #12274a 100%);
+
+      --shadow-3d-panel: 0 14px 32px rgba(3, 9, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --shadow-3d-card: 0 8px 0 #071224, 0 14px 26px rgba(3, 9, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --shadow-3d-card-active: 0 8px 0 var(--gold-deep), 0 16px 30px rgba(3, 9, 20, 0.55), var(--glow-gold);
+      --shadow-inset-recessed: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-quest-card: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --shadow-option: 0 3px 0 rgba(5, 12, 24, 0.55);
+      --shadow-3d-btn-primary: 0 4px 0 #087280, 0 8px 18px rgba(14, 184, 196, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      --shadow-3d-btn-gold: 0 4px 0 #9a6e10, 0 8px 18px rgba(242, 201, 76, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      --shadow-3d-btn-navy: 0 4px 0 #081326, 0 6px 14px rgba(3, 9, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+      --tint-turquoise: color-mix(in srgb, var(--primary) 14%, transparent);
+      --tint-gold: color-mix(in srgb, var(--gold) 15%, transparent);
+      --tint-positive: color-mix(in srgb, var(--positive) 14%, transparent);
+      --tint-error: color-mix(in srgb, var(--error) 15%, transparent);
+      --glow-turquoise: 0 0 24px color-mix(in srgb, var(--primary) 24%, transparent);
+      --glow-gold: 0 0 20px color-mix(in srgb, var(--gold) 24%, transparent);
+      --focus-ring: 0 0 0 3px color-mix(in srgb, var(--focus) 55%, transparent);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Decorative Kazakh ornament divider & frame */
+    .ornament-band {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      width: 100%;
+      overflow: hidden;
+    }
+    .ornament-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--primary), transparent);
+      opacity: 0.65;
+    }
+    .ornament-svg {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Hero Banner */
+    .studio-hero {
+      position: relative;
+      background: var(--hero-gradient);
+      border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--outline));
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-3d-panel);
+      overflow: hidden;
+    }
+    .hero-corner-ornament {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .hero-corner-tl { top: var(--space-sm); left: var(--space-sm); }
+    .hero-corner-tr { top: var(--space-sm); right: var(--space-sm); transform: scaleX(-1); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 var(--space-xs);
+      font-weight: 600;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-title span {
+      color: var(--primary);
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-size: var(--body-size);
+    }
+
+    /* Studio Scoreboard */
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background: var(--surface-recessed);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-inset-recessed);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+    .stat-val.turquoise { color: var(--primary); }
+    .stat-val.positive { color: var(--positive); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* 3D Volumetric Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--turquoise-3d);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-3d-btn-primary);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--primary-deep); }
+
+    .btn-gold {
+      background: var(--gold-3d);
+      color: var(--on-gold);
+      box-shadow: var(--shadow-3d-btn-gold);
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-gold:active:not(:disabled) { box-shadow: 0 1px 0 var(--gold-deep); }
+
+    .btn-navy {
+      background: var(--navy-3d);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      box-shadow: var(--shadow-3d-btn-navy);
+    }
+    .btn-navy:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    /* 3-Game Switcher Deck */
+    .game-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .game-tab {
+      position: relative;
+      text-align: left;
+      background: var(--panel-gradient);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-3d-card);
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      min-height: 96px;
+    }
+    .game-tab:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .game-tab.active {
+      background: var(--panel-elevated);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-3d-card-active);
+    }
+    .game-tab-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .game-tab-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .game-tab.active .game-tab-kicker {
+      color: var(--gold);
+    }
+    .game-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .game-tab-meta {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Active Game Panel */
+    .game-stage {
+      background: var(--panel-gradient);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-3d-panel);
+      position: relative;
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .stage-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    .stage-subtitle {
+      margin: 2px 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+    .stage-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .badge-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--surface-recessed);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-chip.gold {
+      border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+      background: var(--tint-gold);
+      color: var(--gold);
+    }
+    .badge-chip.turquoise {
+      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+      background: var(--tint-turquoise);
+      color: var(--primary);
+    }
+    .badge-chip.positive {
+      border-color: color-mix(in srgb, var(--positive) 50%, transparent);
+      background: var(--tint-positive);
+      color: var(--positive);
+    }
+
+    /* Progress Dots */
+    .mission-progress-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .mission-pip {
+      flex: 1 1 36px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-recessed);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .mission-pip:hover { border-color: var(--primary); color: var(--on-surface); }
+    .mission-pip.current {
+      border-color: var(--gold);
+      background: var(--tint-gold);
+      color: var(--gold);
+    }
+    .mission-pip.solved {
+      border-color: var(--positive);
+      background: var(--tint-positive);
+      color: var(--positive);
+    }
+    .mission-pip.wrong {
+      border-color: var(--error);
+      background: var(--tint-error);
+      color: var(--error);
+    }
+
+    /* Workspace 2-column grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-single {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Question & Interaction Card */
+    .quest-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-quest-card);
+    }
+    .quest-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+    }
+    .quest-prompt {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .quest-context-box {
+      background: var(--surface-recessed);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .quest-context-box strong { color: var(--on-surface); }
+
+    /* Answer Options */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      box-shadow: var(--shadow-option);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-recessed);
+      border: 1px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+    .option-btn.correct {
+      border-color: var(--positive);
+      background: var(--tint-positive);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .option-btn.incorrect {
+      border-color: var(--error);
+      background: var(--tint-error);
+    }
+    .option-btn.incorrect .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Interactive Trainers & Simulators */
+    .simulator-card {
+      background: var(--surface-recessed);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .sim-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .sim-desc {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    .control-group {
+      display: grid;
+      gap: 6px;
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .control-label strong {
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.75rem;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+    }
+    .select-input { padding-right: 2rem; }
+
+    .readout-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .readout-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    .readout-row code {
+      font-family: var(--font-label);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Interactive Memory Hierarchy Pyramid Builder */
+    .pyramid-slots {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .pyramid-slot {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.75rem;
+    }
+    .pyramid-rank {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+    .pyramid-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .pyramid-spec {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .pyramid-controls {
+      display: flex;
+      gap: 4px;
+    }
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Audio Mixer Simulator in Game 2 */
+    .mixer-meters {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .meter-track {
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.voice { background: var(--primary); }
+    .meter-fill.music { background: var(--gold); }
+    .meter-fill.danger { background: var(--error); }
+
+    /* Feedback / Explanation Banner */
+    .feedback-panel {
+      margin-top: var(--space-md);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      animation: slideFadeIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.is-correct {
+      border-color: var(--positive);
+      background: var(--tint-positive);
+    }
+    .feedback-panel.is-wrong {
+      border-color: var(--error);
+      background: var(--tint-error);
+    }
+    .feedback-head {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-panel.is-correct .feedback-head { color: var(--positive); }
+    .feedback-panel.is-wrong .feedback-head { color: var(--error); }
+    .feedback-body {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+      font-size: 0.94rem;
+    }
+    .feedback-trap {
+      background: var(--surface-recessed);
+      border-left: 3px solid var(--gold);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .feedback-trap strong { color: var(--gold); }
+
+    /* Blitz Timer HUD */
+    .blitz-hud {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .blitz-tile {
+      background: var(--surface-recessed);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .blitz-tile.timer-critical {
+      border-color: var(--error);
+      background: var(--tint-error);
+    }
+    .timer-bar-wrap {
+      height: 10px;
+      background: var(--surface-recessed);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .timer-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      transition: width 250ms linear;
+    }
+
+    .blitz-review-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .review-item {
+      background: var(--surface-recessed);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .review-item.is-wrong { border-left-color: var(--error); }
+
+    /* Quick Reference Drawer / Cheat Sheet at Bottom */
+    .cheatsheet-section {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .cheat-card {
+      background: var(--surface-recessed);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .cheat-card h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+    .cheat-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.82rem;
+      padding: var(--space-sm) 0 var(--space-lg);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .game-switcher {
+        grid-template-columns: 1fr;
+      }
+      .blitz-hud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .studio-hero,
+      .game-stage {
+        padding: var(--space-md);
+      }
+      .scoreboard-grid,
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+      .game-tab {
+        grid-template-columns: 52px minmax(0, 1fr);
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HERO SECTION -->
+    <header class="studio-hero">
+      <!-- Kazakh Ornament "Қошқар мүйіз" Corners (SVG) -->
+      <svg class="hero-corner-ornament hero-corner-tl" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M12,88 L12,30 C12,16 24,10 36,12 C48,14 52,26 44,34 C38,40 28,36 30,27 C31,21 38,20 40,24 M12,56 C24,56 32,64 32,76 C32,84 24,88 18,84 C14,80 18,74 23,76 M38,12 L88,12 M56,12 C56,24 64,32 76,32 C84,32 88,24 84,18 C80,14 74,18 76,23"
+              fill="none" stroke="var(--gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="hero-corner-ornament hero-corner-tr" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M12,88 L12,30 C12,16 24,10 36,12 C48,14 52,26 44,34 C38,40 28,36 30,27 C31,21 38,20 40,24 M12,56 C24,56 32,64 32,76 C32,84 24,88 18,84 C14,80 18,74 23,76 M38,12 L88,12 M56,12 C56,24 64,32 76,32 C84,32 88,24 84,18 C80,14 74,18 76,23"
+              fill="none" stroke="var(--gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="hero-grid">
+        <div>
+          <p class="hero-eyebrow">Подготовка к ОЗП · Информатика · Дни 3 и 6</p>
+          <h1 class="hero-title">Студия тренажёров: <span>Компьютерные системы и медиаконтент</span></h1>
+          <p class="hero-sub">
+            Три интерактивные игры для закрепления архитектуры фон Неймана, шины адреса, иерархии памяти, расчётов графики и видеомонтажа с мгновенной проверкой и разбором ловушек ОЗП.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-gold btn-sm" onclick="exportProgressCsv()">
+              <i data-lucide="download" aria-hidden="true"></i>
+              Скачать отчёт (CSV)
+            </button>
+            <button type="button" class="btn btn-navy btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              Сбросить прогресс
+            </button>
+            <span id="reset-status-msg" class="badge-chip hidden" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="scoreboard-grid" aria-label="Общая статистика">
+          <div class="stat-tile">
+            <span class="stat-label">Общий счёт</span>
+            <span class="stat-val" id="global-score">0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Решено верно</span>
+            <span class="stat-val positive" id="global-accuracy">0 / 0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Прогресс квестов</span>
+            <span class="stat-val turquoise" id="global-progress">0%</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Рекорд блица</span>
+            <span class="stat-val" id="global-blitz-best">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ornament Band Divider -->
+      <div class="ornament-band" style="margin-top: var(--space-md);" aria-hidden="true">
+        <div class="ornament-line"></div>
+        <svg class="ornament-svg" width="160" height="28" viewBox="0 0 160 28">
+          <path d="M80,14 C72,4 58,4 54,12 C51,18 58,23 63,19 C66,16 64,12 60,13 M80,14 C88,4 102,4 106,12 C109,18 102,23 97,19 C94,16 96,12 100,13 M80,14 C72,24 58,24 54,16 M80,14 C88,24 102,24 106,16 M42,14 L12,14 C6,14 4,8 9,5 C13,3 17,7 14,10 M118,14 L148,14 C154,14 156,8 151,5 C147,3 143,7 146,10"
+                fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="80" cy="14" r="3.5" fill="var(--primary)" stroke="var(--gold)" stroke-width="1.5"/>
+        </svg>
+        <div class="ornament-line"></div>
+      </div>
+    </header>
+
+    <!-- 3-GAME NAVIGATION SWITCHER -->
+    <nav class="game-switcher" aria-label="Выбор игровой механики">
+      <button type="button" class="game-tab active" id="tab-game-1" onclick="switchGame('game1')">
+        <div class="game-tab-icon" aria-hidden="true">
+          <!-- 3D Volumetric Chip / Architect SVG -->
+          <svg width="60" height="60" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="g1-chip" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--primary)"/>
+                <stop offset="100%" stop-color="var(--primary-deep)"/>
+              </linearGradient>
+              <linearGradient id="g1-gold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--gold)"/>
+                <stop offset="100%" stop-color="var(--gold-deep)"/>
+              </linearGradient>
+            </defs>
+            <rect x="14" y="16" width="36" height="36" rx="9" fill="var(--surface-recessed)"/>
+            <rect x="14" y="12" width="36" height="36" rx="9" fill="url(#g1-chip)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="22" y="20" width="20" height="20" rx="5" fill="url(#g1-gold)"/>
+            <path d="M22,6 V12 M32,6 V12 M42,6 V12 M22,48 V54 M32,48 V54 M42,48 V54 M8,22 H14 M8,30 H14 M8,38 H14 M50,22 H56 M50,30 H56 M50,38 H56" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="26" cy="18" rx="7" ry="2.5" fill="var(--on-surface)" opacity="0.35"/>
+          </svg>
+        </div>
+        <div>
+          <span class="game-tab-kicker">Игра 1 · День 3</span>
+          <span class="game-tab-title">Системный архитектор</span>
+          <span class="game-tab-meta" id="tab-meta-1">Инженерный квест · 0 / 6 миссий</span>
+        </div>
+      </button>
+
+      <button type="button" class="game-tab" id="tab-game-2" onclick="switchGame('game2')">
+        <div class="game-tab-icon" aria-hidden="true">
+          <!-- 3D Volumetric Magnifier & Clapperboard SVG -->
+          <svg width="60" height="60" viewBox="0 0 64 64">
+            <defs>
+              <radialGradient id="g2-lens" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="var(--surface-white)"/>
+                <stop offset="55%" stop-color="var(--primary)"/>
+                <stop offset="100%" stop-color="var(--primary-deep)"/>
+              </radialGradient>
+              <linearGradient id="g2-frame" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--gold)"/>
+                <stop offset="100%" stop-color="var(--gold-deep)"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="16" width="34" height="28" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M8,22 H42" stroke="var(--gold)" stroke-width="3"/>
+            <circle cx="37" cy="33" r="14" fill="url(#g2-lens)" stroke="url(#g2-frame)" stroke-width="4.5"/>
+            <line x1="47" y1="43" x2="56" y2="52" stroke="url(#g2-frame)" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="32" cy="27" rx="5" ry="2.5" fill="var(--surface-white)" opacity="0.55" transform="rotate(-25 32 27)"/>
+          </svg>
+        </div>
+        <div>
+          <span class="game-tab-kicker">Игра 2 · День 6</span>
+          <span class="game-tab-title">Детектив медиафайлов</span>
+          <span class="game-tab-meta" id="tab-meta-2">Расследования · 0 / 7 дел</span>
+        </div>
+      </button>
+
+      <button type="button" class="game-tab" id="tab-game-3" onclick="switchGame('game3')">
+        <div class="game-tab-icon" aria-hidden="true">
+          <!-- 3D Volumetric Stopwatch & Lightning SVG -->
+          <svg width="60" height="60" viewBox="0 0 64 64">
+            <defs>
+              <radialGradient id="g3-watch" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="var(--gold)"/>
+                <stop offset="70%" stop-color="var(--gold-deep)"/>
+                <stop offset="100%" stop-color="var(--on-gold)"/>
+              </radialGradient>
+            </defs>
+            <rect x="27" y="6" width="10" height="6" rx="2" fill="var(--primary)"/>
+            <circle cx="32" cy="35" r="21" fill="url(#g3-watch)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="32" cy="35" r="15" fill="var(--surface-recessed)"/>
+            <polygon points="34,23 26,36 32,36 29,47 39,33 33,33" fill="var(--primary)"/>
+            <ellipse cx="24" cy="21" rx="6" ry="2.2" fill="var(--surface-white)" opacity="0.45" transform="rotate(-30 24 21)"/>
+          </svg>
+        </div>
+        <div>
+          <span class="game-tab-kicker">Игра 3 · Дни 3 и 6</span>
+          <span class="game-tab-title">Экспресс-блиц ОЗП</span>
+          <span class="game-tab-meta" id="tab-meta-3">Таймер-спринт · 12 вопросов</span>
+        </div>
+      </button>
+    </nav>
+
+    <!-- GAME 1: SYSTEM ARCHITECT -->
+    <main id="panel-game1" class="game-stage" aria-labelledby="g1-heading">
+      <div class="stage-header">
+        <div class="stage-title-wrap">
+          <div>
+            <h2 class="stage-title" id="g1-heading">Игра 1. Инженерный квест «Системный архитектор»</h2>
+            <p class="stage-subtitle">Принципы фон Неймана, шина адреса, лимит 4 Гбайт и пирамида иерархии памяти</p>
+          </div>
+        </div>
+        <div class="stage-badges">
+          <span class="badge-chip gold" id="g1-score-badge">Баллы: 0</span>
+          <span class="badge-chip turquoise" id="g1-progress-badge">Миссия 1 из 6</span>
+        </div>
+      </div>
+
+      <div class="mission-progress-bar" id="g1-pips" aria-label="Навигация по миссиям квеста"></div>
+
+      <div class="workspace-grid">
+        <!-- Left column: Active Engineering Mission -->
+        <section class="quest-card" id="g1-mission-area" aria-live="polite"></section>
+
+        <!-- Right column: Live Interactive Hardware Workbench -->
+        <aside class="simulator-card" aria-label="Инженерный симулятор шины и такта">
+          <h3 class="sim-title">
+            <i data-lucide="cpu" aria-hidden="true"></i>
+            Стендовый симулятор ЦП и шины
+          </h3>
+          <p class="sim-desc">Меняйте разрядность шины адреса и тактовую частоту, чтобы проверять расчёты прямо во время квеста.</p>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-addr-bits">
+              <span>Разрядность шины адреса (n)</span>
+              <strong id="sim-addr-bits-val">32 бит</strong>
+            </label>
+            <input type="range" id="sim-addr-bits" min="16" max="40" step="1" value="32" oninput="updateArchSimulator()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-ram-installed">
+              <span>Установлено ОЗУ в ПК (Гбайт)</span>
+              <strong id="sim-ram-val">16 Гбайт</strong>
+            </label>
+            <input type="range" id="sim-ram-installed" min="2" max="64" step="2" value="16" oninput="updateArchSimulator()">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-os-arch">Разрядность ОС</label>
+            <select id="sim-os-arch" class="select-input" onchange="updateArchSimulator()">
+              <option value="32">32-разрядная ОС (лимит 2³² = 4 Гбайт)</option>
+              <option value="64">64-разрядная ОС (лимит 2⁶⁴ = 16 Эбайт)</option>
+            </select>
+          </div>
+
+          <div class="readout-box" style="margin-bottom: var(--space-md);">
+            <div class="readout-row">
+              <span>Макс. адресов (2ⁿ байт):</span>
+              <code id="sim-addr-out">4 Гбайт</code>
+            </div>
+            <div class="readout-row">
+              <span>Доступно этой ОС:</span>
+              <code id="sim-ram-avail">4 Гбайт</code>
+            </div>
+            <div class="readout-row">
+              <span>Недоступно памяти:</span>
+              <code id="sim-ram-lost">12 Гбайт</code>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-cpu-freq">
+              <span>Тактовая частота (f)</span>
+              <strong id="sim-cpu-freq-val">2.5 ГГц</strong>
+            </label>
+            <input type="range" id="sim-cpu-freq" min="1.0" max="5.0" step="0.1" value="2.5" oninput="updateArchSimulator()">
+          </div>
+
+          <div class="readout-box">
+            <div class="readout-row">
+              <span>Длительность такта T = 1/f:</span>
+              <code id="sim-tick-out">0.400 нс</code>
+            </div>
+            <div class="readout-row">
+              <span>Тактов за 1 мкс (10⁻⁶ с):</span>
+              <code id="sim-ticks-us">2500 тактов</code>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- GAME 2: MEDIA FILE DETECTIVE -->
+    <section id="panel-game2" class="game-stage hidden" aria-labelledby="g2-heading">
+      <div class="stage-header">
+        <div>
+          <h2 class="stage-title" id="g2-heading">Игра 2. «Детектив медиафайлов»</h2>
+          <p class="stage-subtitle">Расследования по объёмам растровой графики, вектору, битрейту видео и правилу звука 15–25%</p>
+        </div>
+        <div class="stage-badges">
+          <span class="badge-chip gold" id="g2-score-badge">Баллы: 0</span>
+          <span class="badge-chip turquoise" id="g2-progress-badge">Дело 1 из 7</span>
+        </div>
+      </div>
+
+      <div class="mission-progress-bar" id="g2-pips" aria-label="Навигация по делам детектива"></div>
+
+      <div class="workspace-grid">
+        <!-- Left column: Active Detective Case -->
+        <section class="quest-card" id="g2-case-area" aria-live="polite"></section>
+
+        <!-- Right column: Detective Lab (Image/Video Calculator + Audio Ducking Mixer) -->
+        <aside class="simulator-card" aria-label="Лаборатория медиа-детектива">
+          <h3 class="sim-title">
+            <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+            Калькулятор-лупа и аудиомикшер
+          </h3>
+          <p class="sim-desc">Проверяйте объём растра I = W · H · i, битрейт ролика и баланс громкости речи и музыки.</p>
+
+          <div class="input-row" style="margin-bottom: var(--space-sm);">
+            <div class="control-group" style="margin-bottom: 0;">
+              <label class="control-label" for="det-width">Ширина W (px)</label>
+              <input type="number" id="det-width" class="text-input" value="1024" min="1" max="7680" oninput="updateMediaLab()">
+            </div>
+            <div class="control-group" style="margin-bottom: 0;">
+              <label class="control-label" for="det-height">Высота H (px)</label>
+              <input type="number" id="det-height" class="text-input" value="768" min="1" max="4320" oninput="updateMediaLab()">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="det-depth">Глубина цвета i (палитра N = 2ⁱ)</label>
+            <select id="det-depth" class="select-input" onchange="updateMediaLab()">
+              <option value="1">1 бит (2 цвета)</option>
+              <option value="4">4 бита (16 цветов)</option>
+              <option value="8">8 бит (256 цветов)</option>
+              <option value="16">16 бит (65 536 цветов)</option>
+              <option value="24" selected>24 бита (16,7 млн цветов)</option>
+            </select>
+          </div>
+
+          <div class="readout-box" style="margin-bottom: var(--space-md);">
+            <div class="readout-row">
+              <span>Пикселей (W · H):</span>
+              <code id="det-px-out">786 432</code>
+            </div>
+            <div class="readout-row">
+              <span>Объём (Кбайт / Мбайт):</span>
+              <code id="det-size-out">2304 Кбайт (2.25 Мбайт)</code>
+            </div>
+          </div>
+
+          <div class="input-row" style="margin-bottom: var(--space-sm);">
+            <div class="control-group" style="margin-bottom: 0;">
+              <label class="control-label" for="det-bitrate">Битрейт (Мбит/с)</label>
+              <input type="number" id="det-bitrate" class="text-input" value="6" min="1" max="100" oninput="updateMediaLab()">
+            </div>
+            <div class="control-group" style="margin-bottom: 0;">
+              <label class="control-label" for="det-duration">Длительность (с)</label>
+              <input type="number" id="det-duration" class="text-input" value="30" min="1" max="600" oninput="updateMediaLab()">
+            </div>
+          </div>
+
+          <div class="readout-box" style="margin-bottom: var(--space-md);">
+            <div class="readout-row">
+              <span>Объём видео (V = битрейт · t / 8):</span>
+              <code id="det-vid-out">22.5 Мбайт</code>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: var(--space-xs);">
+            <label class="control-label" for="det-music-pct">
+              <span>Тест микшера: громкость музыки под речью</span>
+              <strong id="det-music-val">20%</strong>
+            </label>
+            <input type="range" id="det-music-pct" min="0" max="100" step="5" value="20" oninput="updateMediaLab()">
+          </div>
+
+          <div class="mixer-meters">
+            <div>
+              <div class="readout-row" style="font-size: 0.8rem; margin-bottom: 3px;">
+                <span>Голос диктора (приоритет, −6…−12 дБ)</span>
+                <code>85%</code>
+              </div>
+              <div class="meter-track"><div class="meter-fill voice" style="width: 85%;"></div></div>
+            </div>
+            <div>
+              <div class="readout-row" style="font-size: 0.8rem; margin-bottom: 3px;">
+                <span>Фоновая музыка</span>
+                <code id="det-music-status">Норма (15–25%)</code>
+              </div>
+              <div class="meter-track"><div class="meter-fill music" id="det-music-bar" style="width: 20%;"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GAME 3: EXPRESS BLITZ OZP -->
+    <section id="panel-game3" class="game-stage hidden" aria-labelledby="g3-heading">
+      <div class="stage-header">
+        <div>
+          <h2 class="stage-title" id="g3-heading">Игра 3. «Экспресс-блиц ОЗП»</h2>
+          <p class="stage-subtitle">Скоростной спринт на время: поколения ЭВМ, устройства ввода-вывода и расчёт кадров видео</p>
+        </div>
+        <div class="stage-badges">
+          <span class="badge-chip gold" id="g3-score-badge">Баллы: 0</span>
+          <span class="badge-chip positive" id="g3-streak-badge">Серия: 0</span>
+        </div>
+      </div>
+
+      <div class="blitz-hud">
+        <div class="blitz-tile" id="g3-timer-tile">
+          <span class="stat-label">Осталось времени</span>
+          <span class="stat-val" id="g3-timer-val">90 с</span>
+        </div>
+        <div class="blitz-tile">
+          <span class="stat-label">Вопрос</span>
+          <span class="stat-val turquoise" id="g3-q-counter">0 / 12</span>
+        </div>
+        <div class="blitz-tile">
+          <span class="stat-label">Множитель серии</span>
+          <span class="stat-val" id="g3-mult-val">×1.0</span>
+        </div>
+        <div class="blitz-tile">
+          <span class="stat-label">Верных ответов</span>
+          <span class="stat-val positive" id="g3-correct-val">0</span>
+        </div>
+      </div>
+
+      <div class="timer-bar-wrap" aria-hidden="true">
+        <div class="timer-bar-fill" id="g3-timer-bar" style="width: 100%;"></div>
+      </div>
+
+      <div id="g3-stage-body" class="workspace-single" aria-live="polite"></div>
+    </section>
+
+    <!-- COMPACT REFERENCE CHEATSHEET -->
+    <section class="cheatsheet-section" aria-labelledby="cheat-heading">
+      <div class="ornament-band" style="margin-bottom: var(--space-sm);" aria-hidden="true">
+        <div class="ornament-line"></div>
+        <svg class="ornament-svg" width="90" height="20" viewBox="0 0 90 20">
+          <path d="M45,10 C39,2 28,2 25,8 C23,13 29,17 33,13 M45,10 C51,2 62,2 65,8 C67,13 61,17 57,13 M15,10 H3 M75,10 H87"
+                fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="45" cy="10" r="2.8" fill="var(--primary)"/>
+        </svg>
+        <div class="ornament-line"></div>
+      </div>
+      <h3 class="stage-title" id="cheat-heading" style="font-size: 1.12rem;">Шпаргалка формул и ключевых фактов (Дни 3 и 6)</h3>
+      <div class="cheatsheet-grid">
+        <div class="cheat-card">
+          <h4>Архитектура и шины</h4>
+          <p>Шина адреса n бит адресует 2ⁿ байт: 32 бит = 4 Гбайт, 64 бит = 16 Эбайт. Иерархия: Регистры → L1 → L2 → L3 → ОЗУ → SSD → HDD. Длительность такта T = 1 / f.</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Растр vs Вектор</h4>
+          <p>I = W · H · i (бит), N = 2ⁱ цветов. 256 цветов = 8 бит; 24 бита = 16 777 216. Вектор (SVG, AI, CDR, EPS) масштабируется без потерь; растр (JPEG, PNG, BMP, GIF) — пиксели.</p>
+        </div>
+        <div class="cheat-card">
+          <h4>Видео и монтаж</h4>
+          <p>Кадры K = FPS · t. Объём сжатого ролика V = битрейт · t / 8 (Мбайт). MP4 — контейнер, H.264 — кодек. Музыка под голосом: 15–25%, переходы — преимущественно склейка.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Материалы составлены на основе конспектов подготовки к ОЗП по информатике: День 3 («Компьютерные системы») и День 6 («Компьютерная графика, видеосъёмка и видеомонтаж»).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATA: GAME 1 — ИНЖЕНЕРНЫЙ КВЕСТ «СИСТЕМНЫЙ АРХИТЕКТОР» (6 МИССИЙ)
+       ===================================================================== */
+    const GAME1_MISSIONS = [
+      {
+        id: `m1`,
+        type: `mcq`,
+        tag: `Миссия 1 · Принципы Джона фон Неймана (1945)`,
+        prompt: `В первых ЭВМ вроде ENIAC (1946) для смены задачи приходилось перекоммутировать провода вручную. Какой принцип фон Неймана устранил это ограничение, позволив хранить команды в той же ОЗУ, что и числа?`,
+        context: `<strong>Диагностика узла:</strong> В задании ОЗП указано: «Команды и данные хранятся в одной и той же памяти, внешне неразличимы и различаются только способом использования».`,
+        options: [
+          `Принцип двоичного кодирования`,
+          `Принцип однородности памяти (и хранимой программы)`,
+          `Принцип адресности ячеек памяти`,
+          `Принцип конвейерной обработки команд`
+        ],
+        correctIndex: 1,
+        points: 100,
+        explanation: `Принцип однородности памяти означает, что и команды программы, и обрабатываемые данные хранятся в одной и той же памяти в двоичном виде и внешне неразличимы (различаются только способом использования). Над программой можно действовать как над данными — на этом основана работа трансляторов.`,
+        trap: `Частая ловушка ОЗП: выбирают «двоичное кодирование», потому что и команды, и данные действительно состоят из 0 и 1. Но ключевые слова «одна и та же память» и «внешне неразличимы» определяют именно однородность памяти.`
+      },
+      {
+        id: `m2`,
+        type: `mcq`,
+        tag: `Миссия 2 · Разрядность шины адреса и лимит 4 Гбайт`,
+        prompt: `На компьютер с 64-разрядным процессором и 16 Гбайт ОЗУ по ошибке установили 32-разрядную операционную систему. Сколько гигабайт ОЗУ теоретически останутся недоступными?`,
+        context: `<strong>Подсказка стенда:</strong> Проверьте этот сценарий в правом симуляторе: установите <code>n = 32 бит</code> и <code>ОЗУ = 16 Гбайт</code> для 32-разрядной ОС.`,
+        options: [
+          `4 Гбайт — именно столько теряется при установке`,
+          `8 Гбайт — система использует ровно половину планок`,
+          `12 Гбайт — так как предел 32-битной адресации равен 2³² байт = 4 Гбайт`,
+          `0 Гбайт — если процессор 64-разрядный, ОС увидит все 16 Гбайт`
+        ],
+        correctIndex: 2,
+        points: 120,
+        explanation: `Шина адреса разрядностью 32 бит адресует максимум 2³² байт = 4 294 967 296 байт = 4 Гбайт (при 1 ячейке = 1 байт). 32-разрядная ОС может работать на 64-разрядном процессоре, но не способна адресовать свыше 4 Гбайт. Значит, недоступно 16 − 4 = 12 Гбайт.`,
+        trap: `Типичная ловушка: выбирают «4 Гбайт» (путают доступный объём с недоступным) или считают, что 2³¹ байт — это 3 Гбайт. На самом деле каждый лишний разряд шины адреса удваивает адресуемый объём!`
+      },
+      {
+        id: `m3`,
+        type: `order`,
+        tag: `Миссия 3 · Сборка пирамиды иерархии памяти`,
+        prompt: `Расположите 7 уровней памяти строго по УБЫВАНИЮ скорости доступа (сверху — самая быстрая память внутри процессора, снизу — самая медленная внешняя).`,
+        context: `<strong>Инженерная задача:</strong> Используйте кнопки ▲ и ▼, чтобы расставить уровни от < 1 нс до десятков мс, затем нажмите «Проверить пирамиду».`,
+        correctOrder: [
+          { id: `reg`, name: `Регистры процессора`, spec: `< 1 нс · сотни байт — единицы Кбайт · энергозависимы` },
+          { id: `l1`, name: `Кэш-память L1`, spec: `~1 нс · 32–64 Кбайт на ядро · энергозависима` },
+          { id: `l2`, name: `Кэш-память L2`, spec: `несколько нс · 256 Кбайт – 2 Мбайт на ядро · энергозависима` },
+          { id: `l3`, name: `Кэш-память L3`, spec: `~10–20 нс · 8–64 Мбайт общий · энергозависима` },
+          { id: `ram`, name: `ОЗУ (RAM)`, spec: `60–100 нс · 8–64 Гбайт · энергозависима` },
+          { id: `ssd`, name: `SSD (твердотельный накопитель)`, spec: `десятки–сотни мкс · 256 Гбайт – 4 Тбайт · энергонезависим` },
+          { id: `hdd`, name: `HDD (жёсткий магнитный диск)`, spec: `единицы–десятки мс · 1–20 Тбайт · энергонезависим` }
+        ],
+        initialOrderIds: [`l2`, `ram`, `reg`, `ssd`, `l1`, `hdd`, `l3`],
+        points: 150,
+        explanation: `Чем ближе память к ядру процессора, тем выше её скорость, выше цена 1 байта и меньше объём. Точный порядок по убыванию скорости (и одновременно по возрастанию объёма): Регистры → L1 → L2 → L3 → ОЗУ → SSD → HDD.`,
+        trap: `Ловушка ОЗП: путают положение ОЗУ и кэша L3 (процессор обращается к L3 быстрее, чем к ОЗУ, хотя L3 общий для ядер), либо забывают, что SSD на флеш-микросхемах быстрее механического HDD.`
+      },
+      {
+        id: `m4`,
+        type: `mcq`,
+        tag: `Миссия 4 · Пропускная способность и три шины магистрали`,
+        prompt: `Шина данных имеет разрядность 64 бит и работает на частоте 100 МГц (одна передача за такт). Какова её пропускная способность?`,
+        context: `<strong>Схема магистрали:</strong> В системной магистрали 3 шины: данных (двунаправленная), адреса (однонаправленная от ЦП) и управления (чтение, запись, прерывание).`,
+        options: [
+          `6400 млн байт/с`,
+          `800 млн байт/с`,
+          `100 млн байт/с`,
+          `64 млн байт/с`
+        ],
+        correctIndex: 1,
+        points: 120,
+        explanation: `64 бита = 64 / 8 = 8 байт передаётся за один такт. При частоте 100 МГц = 100 000 000 тактов в секунду пропускная способность равна 8 × 100 000 000 = 800 000 000 байт/с (800 млн байт/с).`,
+        trap: `Ловушка ОЗП: забывают перевести биты в байты (64 × 100 = 6400 вместо 8 × 100 = 800), либо путают шину данных с шиной адреса (адресуемая память зависит именно от шины адреса, а не данных!).`
+      },
+      {
+        id: `m5`,
+        type: `mcq`,
+        tag: `Миссия 5 · Машинный цикл ЦП и тактовая частота`,
+        prompt: `Тактовая частота ядра процессора 3 ГГц, одна команда в среднем выполняется за 4 такта. Сколько команд выполнит это ядро за 1 мкс (10⁻⁶ с)?`,
+        context: `<strong>Машинный цикл:</strong> Выборка команды → Декодирование (УУ) → Выполнение (АЛУ) → Запись результата. Проверьте число тактов на 1 мкс в правом симуляторе при 3.0 ГГц!`,
+        options: [
+          `3000 команд`,
+          `12 000 команд`,
+          `750 команд`,
+          `0,75 команд`
+        ],
+        correctIndex: 2,
+        points: 140,
+        explanation: `Шаг 1: За 1 мкс = 10⁻⁶ с ядро с частотой 3 ГГц (3 · 10⁹ Гц) выполнит 3 · 10⁹ · 10⁻⁶ = 3000 тактов. Шаг 2: Так как одна команда занимает 4 такта, число команд = 3000 / 4 = 750.`,
+        trap: `Ловушка ОЗП: 3000 — это количество тактов, а не команд; 12 000 получается при ошибочном умножении на 4 вместо деления; также помните, что при 2,5 ГГц длительность такта T = 1 / 2,5 = 0,4 нс, а не 2,5 нс.`
+      },
+      {
+        id: `m6`,
+        type: `mcq`,
+        tag: `Миссия 6 · Загрузка ПК (BIOS/UEFI) и функции ОС`,
+        prompt: `В каком порядке происходит загрузка компьютера, и какое действие НЕ относится к функциям операционной системы?`,
+        context: `<strong>Анализ узла:</strong> Вспомните 6 функций ОС: процессы — память — файлы — устройства — интерфейс — защита.`,
+        options: [
+          `Питание → POST (BIOS/UEFI) → загрузчик → ядро ОС → интерфейс; лишнее: проверка орфографии в тексте`,
+          `Питание → загрузка ядра ОС → тест POST в ОС → интерфейс; лишнее: управление очередью печати`,
+          `Питание → BIOS/UEFI → перенос ОС из ОЗУ в ПЗУ → интерфейс; лишнее: распределение памяти`,
+          `Питание → POST → прикладные программы → ядро ОС; лишнее: файловая система`
+        ],
+        correctIndex: 0,
+        points: 110,
+        explanation: `Правильная последовательность: подача питания → самотестирование POST микропрограммой BIOS/UEFI из ПЗУ → поиск загрузочного устройства и запуск загрузчика → копирование ядра ОС с диска в ОЗУ → инициализация драйверов и оболочки. Проверка орфографии — функция прикладного ПО (текстового процессора), а не ОС.`,
+        trap: `Ловушка ОЗП: считают, что ПЗУ хранит саму ОС (на самом деле в ПЗУ хранится BIOS/UEFI, а ОС загружается с диска в ОЗУ), или сомневаются, что файловая система и очередь печати — задачи ОС.`
+      }
+    ];
+
+    /* =====================================================================
+       DATA: GAME 2 — «ДЕТЕКТИВ МЕДИАФАЙЛОВ» (7 ДЕЛ)
+       ===================================================================== */
+    const GAME2_CASES = [
+      {
+        id: `c1`,
+        tag: `Дело №1 · Улика «Растровый снимок 1024 × 768»`,
+        prompt: `На сервере найден несжатый файл изображения размером 1024 × 768 пикселей с глубиной цвета 24 бита (True Color). Чему равен его точный информационный объём и число цветов в палитре?`,
+        context: `<strong>Подсказка детектива:</strong> Введите <code>1024 × 768</code> и <code>24 бита</code> в калькулятор-лупу справа или рассчитайте по формуле <code>I = W · H · i</code>.`,
+        options: [
+          `2304 Кбайт (2,25 Мбайт); 16 777 216 цветов`,
+          `18 874 Кбайт (18,4 Мбайт); 24 цвета`,
+          `2359,3 Кбайт; 65 536 цветов`,
+          `768 Кбайт (0,75 Мбайт); 256 цветов`
+        ],
+        correctIndex: 0,
+        points: 110,
+        explanation: `Число пикселей: 1024 × 768 = 786 432. Глубина 24 бита = 3 байта на пиксель. Объём: 786 432 × 3 = 2 359 296 байт. Делим на 1024: 2304 Кбайт = 2,25 Мбайт. Число цветов: N = 2²⁴ = 16 777 216.`,
+        trap: `Ловушка ОЗП: деление на 1000 вместо 1024 даёт неверные «2359,3 Кбайт», а пропуск деления на 8 увеличивает ответ в 8 раз (18 Мбайт).`
+      },
+      {
+        id: `c2`,
+        tag: `Дело №2 · Растр против вектора (логотип школы)`,
+        prompt: `Школе нужен логотип, который одинаково чётко будет выглядеть как значок 32 × 32 на сайте, на бейджах и на уличном баннере 3 × 6 метров. Какой выбор и форматы верны?`,
+        context: `<strong>Досье форматов:</strong> Сравните свойства растровой графики (сетка пикселей) и векторной (кривые Безье и геометрические примитивы).`,
+        options: [
+          `Растровый JPEG — он сжимает фото без потерь при увеличении`,
+          `Растровый Paint — в нём есть инструмент «прямоугольник», значит линии векторные`,
+          `Векторный (SVG, AI, CDR, EPS; редактор Inkscape/CorelDRAW) — масштабируется без потери качества`,
+          `Фрактальный формат — потому что логотип всегда занимает меньше места в байтах`
+        ],
+        correctIndex: 2,
+        points: 100,
+        explanation: `Логотип состоит из контуров, фигур и текста. Векторная графика задаётся математическими формулами (кривые Безье, координаты, толщина контура), поэтому пересчитывается под любой размер без пикселизации. Главные векторные форматы: SVG, AI, CDR, EPS.`,
+        trap: `Двойная ловушка ОЗП: 1) Наличие инструментов «линия» и «прямоугольник» в Paint не делает его векторным — фигуры сразу растеризуются в пиксели; 2) PNG поддерживает прозрачность, но он тоже растровый!`
+      },
+      {
+        id: `c3`,
+        tag: `Дело №3 · Сжатие палитры: с 65 536 до 256 цветов`,
+        prompt: `Рисунок с палитрой 65 536 цветов занимает ровно 1,5 Мбайт. Его перекодировали в палитру 256 цветов без изменения размера в пикселях. Каким стал объём файла?`,
+        context: `<strong>Улика криминалиста:</strong> Вспомните формулу связи числа цветов и глубины: <code>N = 2ⁱ</code>. Объём пропорционален <code>i</code> (битам), а не <code>N</code> (цветам)!`,
+        options: [
+          `6 Кбайт (уменьшился в 256 раз)`,
+          `768 Кбайт (уменьшился в 2 раза)`,
+          `3 Мбайт (увеличился в 2 раза)`,
+          `384 Кбайт (уменьшился в 4 раза)`
+        ],
+        correctIndex: 1,
+        points: 130,
+        explanation: `65 536 = 2¹⁶ ⇒ глубина цвета i₁ = 16 бит. 256 = 2⁸ ⇒ глубина цвета i₂ = 8 бит. Глубина уменьшилась в 16 / 8 = 2 раза. 1,5 Мбайт = 1,5 × 1024 = 1536 Кбайт; 1536 / 2 = 768 Кбайт.`,
+        trap: `Классическая ловушка ОЗП: делят объём на 65 536 / 256 = 256 и получают «6 Кбайт». Но в формуле I = W · H · i участвует именно глубина цвета i в битах!`
+      },
+      {
+        id: `c4`,
+        tag: `Дело №4 · Видеоулика: лимит школьного чата 16 Мбайт`,
+        prompt: `Школьный ролик длительностью 30 секунд экспортирован в MP4 (H.264) с битрейтом 6 Мбит/с. Поместится ли файл в лимит чата 16 Мбайт, и что нужно сделать при превышении?`,
+        context: `<strong>Проверьте в калькуляторе-лупе:</strong> Задайте <code>битрейт = 6 Мбит/с</code>, <code>длительность = 30 с</code> (1 Мбит = 1024 Кбит, 1 Мбайт = 1024 Кбайт, 1 байт = 8 бит).`,
+        options: [
+          `Объём 180 Мбайт — не поместится; нужно сменить расширение .mp4 на .avi`,
+          `Объём 22,5 Мбайт — поместится, так как кодек H.264 сожмёт его автоматически`,
+          `Объём 22,5 Мбайт — не поместится; при снижении битрейта до 4 Мбит/с станет 15 Мбайт (поместится)`,
+          `Объём 15 Мбайт — поместится без изменений`
+        ],
+        correctIndex: 2,
+        points: 140,
+        explanation: `V = 6 Мбит/с × 30 с = 180 Мбит. Переводим мегабиты в мегабайты (делим на 8): 180 / 8 = 22,5 Мбайт > 16 Мбайт — не поместится! Чтобы уложиться (предел 16 × 8 / 30 ≈ 4,27 Мбит/с), достаточно снизить битрейт до 4 Мбит/с: 4 × 30 / 8 = 15 Мбайт ≤ 16 Мбайт.`,
+        trap: `Ловушки ОЗП: 1) путают Мбит и Мбайт (получают 180 Мбайт); 2) считают, что простое переименование файла .avi → .mp4 меняет кодек — MP4 это контейнер, а сжимает кодек (например, H.264) при рендеринге.`
+      },
+      {
+        id: `c5`,
+        tag: `Дело №5 · Ревизия съёмки: «тёмный силуэт» и формат 9:16`,
+        prompt: `Ученики сняли интервью с директором, сидящим спиной к яркому солнечному окну, — лицо превратилось в тёмный силуэт. А ролик 16:9 планируют смотреть вертикально на телефонах. Как исправить обе ошибки правильно?`,
+        context: `<strong>Принципы видеосъёмки:</strong> Оцените свет, ракурс, ось 180° и соотношение сторон без потери пропорций.`,
+        options: [
+          `Повысить разрешение до 4K и частоту до 60 кадров/с, а затем растянуть 16:9 в 9:16`,
+          `Это контровой свет: развернуть директора лицом к окну (камера спиной к окну); снимать вертикально 9:16 или аккуратно кадрировать`,
+          `Осветлить лицо фильтром «яркость +100%» при монтаже и повернуть видео на 90°`,
+          `Включить хромакей прямо в коридоре без дополнительного света`
+        ],
+        correctIndex: 1,
+        points: 120,
+        explanation: `Источник света за спиной объекта называется контровым светом: камера экспонирует яркое окно, а лицо уходит в тень. Это ошибка съёмки, которую исправляют постановкой света перед объектом. Для просмотра на вертикальном экране снимают сразу 9:16 (1080 × 1920) или кадрируют с учётом безопасных полей.`,
+        trap: `Ловушка ОЗП: выбирают «технические» ответы вроде 4K, 60 fps или фильтра яркости — но они не убирают контровой силуэт и лишь усиливают цифровой шум.`
+      },
+      {
+        id: `c6`,
+        tag: `Дело №6 · Аудиомикшер монтажёра и правило 15–25%`,
+        prompt: `В школьном клипе между всеми 15 сценами вставлены переходы «куб» и «вихрь», а фоновая музыка звучит громче диктора. Какое правило звукового баланса и переходов соответствует стандарту монтажа?`,
+        context: `<strong>Проверьте на аудиопульте справа:</strong> Подвигайте ползунок громкости музыки и посмотрите, когда индикатор показывает зелёную зону нормы под речью.`,
+        options: [
+          `Громкость музыки под речью снизить до 15–25% (на 15–20 дБ ниже голоса), а большинство стыков заменить прямой склейкой`,
+          `Увеличить громкость музыки до 80–90% для динамики, добавить ещё больше 3D-переходов`,
+          `Удалить голос диктора, оставив только субтитры и музыку на 100%`,
+          `Экспортировать проект как файл настроек без рендеринга, чтобы звук не сжался`
+        ],
+        correctIndex: 0,
+        points: 120,
+        explanation: `Золотое правило монтажа: голос диктора всегда главный (уровень −6…−12 дБ без перегруза > 0 дБ), а фоновая музыка под речью приглушается ключевыми кадрами до 15–25% (на 15–20 дБ тише). Основной способ соединения кадров — прямая склейка (cut); растворение и затемнение оставляют для смены места/времени.`,
+        trap: `Ловушка ОЗП: считают, что обилие спецэффектов и громкая музыка делают ролик «профессиональнее». Также помните: файл проекта редактора — это не видео; готовый ролик появляется только после экспорта (рендеринга).`
+      },
+      {
+        id: `c7`,
+        tag: `Дело №7 · Печатный постер: RGB vs CMYK и 300 DPI`,
+        prompt: `Макет школьного плаката размером 4 × 6 дюймов готовят для печати в типографии с плотностью 300 DPI. Какую цветовую модель и разрешение в пикселях нужно выбрать?`,
+        context: `<strong>Экспертиза цветопробы:</strong> Вспомните отличие аддитивной модели экрана от субтрактивной модели красок на бумаге.`,
+        options: [
+          `RGB; 600 × 400 пикселей (хватит для любого отпечатка)`,
+          `CMYK; 1200 × 1800 пикселей (4 · 300 на 6 · 300)`,
+          `HSB; 72 × 96 пикселей`,
+          `RGB; 300 × 300 пикселей`
+        ],
+        correctIndex: 1,
+        points: 120,
+        explanation: `Для печати (принтер, типография) используется субтрактивная модель CMYK (Cyan, Magenta, Yellow, Key/чёрный), иначе яркие экранные цвета RGB на бумаге станут тусклыми. При 300 DPI фото 4 × 6 дюймов требует (4 × 300) × (6 × 300) = 1200 × 1800 пикселей.`,
+        trap: `Ловушка ОЗП: увеличение числа DPI в свойствах маленького файла (например, 600 × 400) не добавляет деталей — просто уменьшает физический размер отпечатка до 2 × 1,33 дюйма.`
+      }
+    ];
+
+    /* =====================================================================
+       DATA: GAME 3 — «ЭКСПРЕСС-БЛИЦ ОЗП» (12 БЫСТРЫХ ВОПРОСОВ)
+       ===================================================================== */
+    const GAME3_QUESTIONS = [
+      {
+        id: `b1`,
+        category: `Поколения ЭВМ`,
+        prompt: `Какая элементная база определяла ЭВМ II поколения (1955–1965, например БЭСМ-6 и «Минск-2»)?`,
+        options: [`Электронные лампы`, `Транзисторы`, `Интегральные схемы`, `Микропроцессоры (СБИС)`],
+        correctIndex: 1,
+        explanation: `Цепочка поколений: I — электронные лампы (ENIAC, МЭСМ), II — транзисторы и ферритовая память (БЭСМ-6, Минск-2), III — интегральные схемы (IBM System/360, ЕС ЭВМ), IV — БИС/СБИС и микропроцессор.`
+      },
+      {
+        id: `b2`,
+        category: `Устройства ввода-вывода`,
+        prompt: `Какое устройство относится строго к устройствам ВВОДА-ВЫВОДА (работает в обе стороны)?`,
+        options: [`Планшетный сканер`, `Лазерный проектор`, `Сенсорный экран`, `Веб-камера`],
+        correctIndex: 2,
+        explanation: `Сенсорный экран одновременно выводит изображение (вывод) и считывает касания (ввод). Сканер и веб-камера — только ввод; проектор — только вывод.`
+      },
+      {
+        id: `b3`,
+        category: `Расчёт кадров видео`,
+        prompt: `Видеоролик длится 30 секунд с частотой 30 кадров/с (FPS). Сколько всего кадров в ролике?`,
+        options: [`750 кадров`, `900 кадров`, `1800 кадров`, `180 кадров`],
+        correctIndex: 1,
+        explanation: `По формуле K = FPS · t: 30 · 30 = 900 кадров. (750 получилось бы при 25 fps, 1800 — за 60 секунд).`
+      },
+      {
+        id: `b4`,
+        category: `История ВТ`,
+        prompt: `Кто в 1673 году создал арифмометр для всех четырёх арифметических действий и описал двоичную систему?`,
+        options: [`Блез Паскаль`, `Готфрид Вильгельм Лейбниц`, `Чарльз Бэббидж`, `Герман Холлерит`],
+        correctIndex: 1,
+        explanation: `«Паскалина» Б. Паскаля (1642) выполняла только сложение и вычитание, а ступенчатый вычислитель Г. В. Лейбница (1673) — все 4 действия. Это самая частая пара на соответствие в ОЗП.`
+      },
+      {
+        id: `b5`,
+        category: `Поколения ЭВМ`,
+        prompt: `Когда появился первый микропроцессор Intel 4004 и к какому поколению ЭВМ относят микропроцессоры?`,
+        options: [`1946 г., I поколение`, `1964 г., III поколение`, `1971 г., IV поколение`, `1982 г., V поколение`],
+        correctIndex: 2,
+        explanation: `Первый микропроцессор Intel 4004 появился в 1971 году; микропроцессоры и БИС/СБИС — элементная база IV поколения ЭВМ (персональный компьютер IBM PC вышел позже, в 1981 г.).`
+      },
+      {
+        id: `b6`,
+        category: `Устройства ввода-вывода`,
+        prompt: `Выберите группу, где ВСЕ устройства являются устройствами вывода информации:`,
+        options: [
+          `Монитор, плоттер, наушники без микрофона, 3D-принтер`,
+          `Принтер, МФУ, микрофон, динамики`,
+          `Проектор, гарнитура с микрофоном, сканер`,
+          `Клавиатура, мышь, графический планшет`
+        ],
+        correctIndex: 0,
+        explanation: `Монитор, плоттер, наушники (без микрофона) и 3D-принтер только выводят информацию из компьютера. МФУ и гарнитура — ввод-вывод, сканер и микрофон — ввод.`
+      },
+      {
+        id: `b7`,
+        category: `Расчёт кадров видео`,
+        prompt: `Телепередача стандарта PAL (25 кадров/с) идёт ровно 1 минуту. Сколько кадров передано за эту минуту?`,
+        options: [`1200 кадров`, `1500 кадров`, `1800 кадров`, `3600 кадров`],
+        correctIndex: 1,
+        explanation: `1 минута = 60 секунд. K = 25 · 60 = 1500 кадров. (25 кадров/с — телевизионный стандарт Казахстана и Европы).`
+      },
+      {
+        id: `b8`,
+        category: `Поколения и перспективы`,
+        prompt: `С. А. Лебедев в 1951 году создал МЭСМ — первую ЭВМ в континентальной Европе. К какому поколению она относится?`,
+        options: [`I поколение (электронные лампы)`, `II поколение (транзисторы)`, `III поколение (ИС)`, `Механический этап`],
+        correctIndex: 0,
+        explanation: `МЭСМ (1951, Киев, С. А. Лебедев) работала на электронных лампах и относится к I поколению ЭВМ, как и ENIAC (1946).`
+      },
+      {
+        id: `b9`,
+        category: `Расчёт кадров видео`,
+        prompt: `Спортивный эпизод снят с частотой 60 кадров/с для плавного замедления и длится 15 секунд. Сколько в нём кадров?`,
+        options: [`360 кадров`, `600 кадров`, `900 кадров`, `3600 кадров`],
+        correctIndex: 2,
+        explanation: `K = 60 · 15 = 900 кадров. Заметим, что частота кадров влияет на плавность движения, но не меняет разрешение (чёткость) каждого отдельного кадра.`
+      },
+      {
+        id: `b10`,
+        category: `Квантовые вычисления`,
+        prompt: `Сколько состояний одновременно описывает квантовый регистр из 10 кубитов?`,
+        options: [`20 состояний`, `100 состояний`, `1024 состояния (2¹⁰)`, `256 состояний`],
+        correctIndex: 2,
+        explanation: `Система из n кубитов благодаря суперпозиции описывается 2ⁿ состояниями: 3 кубита — 8, 10 кубитов — 2¹⁰ = 1024.`
+      },
+      {
+        id: `b11`,
+        category: `Устройства и память`,
+        prompt: `К какой категории в тестах ОЗП обычно относят внешний SSD-накопитель или USB-флешку?`,
+        options: [
+          `Только устройство ввода`,
+          `Только устройство вывода`,
+          `Запоминающее устройство (внешняя энергонезависимая память)`,
+          `Арифметико-логическое устройство`
+        ],
+        correctIndex: 2,
+        explanation: `Флеш-накопители, внешние SSD и HDD в заданиях ОЗП относят к запоминающим устройствам (внешняя энергонезависимая память), а не к чистому вводу или выводу.`
+      },
+      {
+        id: `b12`,
+        category: `История ВТ`,
+        prompt: `Кто создал проект Аналитической машины (1834) и кто написал для неё первую программу (1843)?`,
+        options: [
+          `Ж. Жаккар и Б. Паскаль`,
+          `Чарльз Бэббидж и Ада Лавлейс`,
+          `Джон фон Нейман и С. Лебедев`,
+          `Герман Холлерит и Г. Лейбниц`
+        ],
+        correctIndex: 1,
+        explanation: `Чарльз Бэббидж (1834) разработал проект Аналитической машины со «складом» (памятью) и «мельницей» (АЛУ), а Ада Лавлейс (1843) написала первую программу (вычисление чисел Бернулли) и ввела понятия цикла и подпрограммы.`
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE
+       ===================================================================== */
+    const DEFAULT_STATE = {
+      activeGame: `game1`,
+      g1Index: 0,
+      g1Answers: {}, // { m1: { chosen: 1, correct: true } }
+      g1OrderCurrent: [`l2`, `ram`, `reg`, `ssd`, `l1`, `hdd`, `l3`],
+      g2Index: 0,
+      g2Answers: {},
+      g3BestScore: 0,
+      g3LastScore: 0,
+      g3LastCorrect: 0,
+      g3History: [] // last blitz review items
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    // Ephemeral runtime state for Blitz timer
+    let blitzRuntime = {
+      phase: `idle`, // idle | running | finished
+      duration: 90,
+      timeLeft: 90,
+      timerId: null,
+      qIndex: 0,
+      score: 0,
+      streak: 0,
+      correctCount: 0,
+      answersLog: []
+    };
+
+    /* =====================================================================
+       STATE PERSISTENCE HELPERS (notebookAppApi)
+       ===================================================================== */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback in preview
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+            if (!Array.isArray(appState.g1OrderCurrent) || appState.g1OrderCurrent.length !== 7) {
+              appState.g1OrderCurrent = [`l2`, `ram`, `reg`, `ssd`, `l1`, `hdd`, `l3`];
+            }
+          }
+        }
+      } catch (e) {
+        // Use defaults
+      }
+    }
+
+    /* =====================================================================
+       NAVIGATION & SCOREBOARD
+       ===================================================================== */
+    function applyActiveGame(gameKey) {
+      appState.activeGame = gameKey;
+      const tabs = [`game1`, `game2`, `game3`];
+      tabs.forEach(function (key) {
+        const tabBtn = document.getElementById(`tab-` + (key === `game1` ? `game-1` : key === `game2` ? `game-2` : `game-3`));
+        const panel = document.getElementById(`panel-` + key);
+        if (tabBtn) tabBtn.classList.toggle(`active`, key === gameKey);
+        if (panel) panel.classList.toggle(`hidden`, key !== gameKey);
+      });
+      if (gameKey !== `game3` && blitzRuntime.phase === `running`) {
+        pauseBlitzTimer();
+      }
+      renderAll();
+    }
+
+    function switchGame(gameKey) {
+      applyActiveGame(gameKey);
+      saveState();
+    }
+
+    function computeScores() {
+      let g1Score = 0;
+      let g1Solved = 0;
+      let g1Correct = 0;
+      GAME1_MISSIONS.forEach(function (m) {
+        const ans = appState.g1Answers[m.id];
+        if (ans) {
+          g1Solved++;
+          if (ans.correct) {
+            g1Correct++;
+            g1Score += m.points;
+          }
+        }
+      });
+
+      let g2Score = 0;
+      let g2Solved = 0;
+      let g2Correct = 0;
+      GAME2_CASES.forEach(function (c) {
+        const ans = appState.g2Answers[c.id];
+        if (ans) {
+          g2Solved++;
+          if (ans.correct) {
+            g2Correct++;
+            g2Score += c.points;
+          }
+        }
+      });
+
+      const blitzBest = Number(appState.g3BestScore) || 0;
+      const blitzCorrect = Number(appState.g3LastCorrect) || 0;
+      const blitzAnswered = Array.isArray(appState.g3History) ? appState.g3History.length : 0;
+
+      const totalScore = g1Score + g2Score + blitzBest;
+      const totalCorrect = g1Correct + g2Correct + blitzCorrect;
+      const totalAttempts = g1Solved + g2Solved + blitzAnswered;
+      const totalItems = GAME1_MISSIONS.length + GAME2_CASES.length + (blitzBest > 0 ? 1 : 0);
+      const completedItems = g1Correct + g2Correct + (blitzBest > 0 ? 1 : 0);
+      const pct = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+
+      return {
+        g1Score, g1Solved, g1Correct,
+        g2Score, g2Solved, g2Correct,
+        blitzBest, totalScore, totalCorrect, totalAttempts, pct
+      };
+    }
+
+    function updateScoreboardUI() {
+      const s = computeScores();
+      const elScore = document.getElementById(`global-score`);
+      const elAcc = document.getElementById(`global-accuracy`);
+      const elProg = document.getElementById(`global-progress`);
+      const elBlitz = document.getElementById(`global-blitz-best`);
+
+      if (elScore) elScore.textContent = String(s.totalScore);
+      if (elAcc) elAcc.textContent = `${s.totalCorrect} / ${s.totalAttempts}`;
+      if (elProg) elProg.textContent = `${s.pct}%`;
+      if (elBlitz) elBlitz.textContent = String(s.blitzBest);
+
+      const m1 = document.getElementById(`tab-meta-1`);
+      const m2 = document.getElementById(`tab-meta-2`);
+      const m3 = document.getElementById(`tab-meta-3`);
+      if (m1) m1.textContent = `Инженерный квест · ${s.g1Correct} / ${GAME1_MISSIONS.length} миссий`;
+      if (m2) m2.textContent = `Расследования · ${s.g2Correct} / ${GAME2_CASES.length} дел`;
+      if (m3) m3.textContent = s.blitzBest > 0 ? `Рекорд блица: ${s.blitzBest} б.` : `Таймер-спринт · 12 вопросов`;
+
+      const g1Badge = document.getElementById(`g1-score-badge`);
+      const g2Badge = document.getElementById(`g2-score-badge`);
+      if (g1Badge) g1Badge.textContent = `Баллы: ${s.g1Score}`;
+      if (g2Badge) g2Badge.textContent = `Баллы: ${s.g2Score}`;
+    }
+
+    /* =====================================================================
+       GAME 1: RENDER & INTERACTION
+       ===================================================================== */
+    function renderGame1() {
+      const pipsEl = document.getElementById(`g1-pips`);
+      const areaEl = document.getElementById(`g1-mission-area`);
+      const progBadge = document.getElementById(`g1-progress-badge`);
+      if (!pipsEl || !areaEl) return;
+
+      const idx = Math.max(0, Math.min(appState.g1Index, GAME1_MISSIONS.length - 1));
+      appState.g1Index = idx;
+      const mission = GAME1_MISSIONS[idx];
+
+      if (progBadge) progBadge.textContent = `Миссия ${idx + 1} из ${GAME1_MISSIONS.length}`;
+
+      let pipsHtml = ``;
+      GAME1_MISSIONS.forEach(function (m, i) {
+        const ans = appState.g1Answers[m.id];
+        let cls = `mission-pip`;
+        let mark = ``;
+        if (i === idx) cls += ` current`;
+        if (ans) {
+          cls += ans.correct ? ` solved` : ` wrong`;
+          mark = ans.correct ? ` ✓` : ` ✕`;
+        }
+        pipsHtml += `<button type="button" class="${cls}" onclick="selectG1Mission(${i})">М${i + 1}${mark}</button>`;
+      });
+      pipsEl.innerHTML = pipsHtml;
+
+      const savedAns = appState.g1Answers[mission.id];
+      let html = `<span class="quest-tag">${mission.tag} · +${mission.points} баллов</span>`;
+      html += `<h3 class="quest-prompt">${mission.prompt}</h3>`;
+      html += `<div class="quest-context-box">${mission.context}</div>`;
+
+      if (mission.type === `mcq`) {
+        const letters = [`А`, `Б`, `В`, `Г`];
+        html += `<div class="options-list">`;
+        mission.options.forEach(function (opt, i) {
+          let cls = `option-btn`;
+          if (savedAns) {
+            if (i === mission.correctIndex) cls += ` correct`;
+            else if (i === savedAns.chosen && !savedAns.correct) cls += ` incorrect`;
+          }
+          const disabledAttr = savedAns ? `disabled` : ``;
+          html += `<button type="button" class="${cls}" ${disabledAttr} onclick="answerG1Mcq(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>`;
+        });
+        html += `</div>`;
+      } else if (mission.type === `order`) {
+        const byId = {};
+        mission.correctOrder.forEach(function (item) { byId[item.id] = item; });
+        html += `<div class="pyramid-slots">`;
+        appState.g1OrderCurrent.forEach(function (itemId, pos) {
+          const item = byId[itemId];
+          if (!item) return;
+          const upDisabled = (pos === 0 || Boolean(savedAns)) ? `disabled` : ``;
+          const dnDisabled = (pos === appState.g1OrderCurrent.length - 1 || Boolean(savedAns)) ? `disabled` : ``;
+          html += `<div class="pyramid-slot">
+            <span class="pyramid-rank">#${pos + 1}</span>
+            <div>
+              <span class="pyramid-name">${item.name}</span>
+              <span class="pyramid-spec">${item.spec}</span>
+            </div>
+            <div class="pyramid-controls">
+              <button type="button" class="icon-btn" ${upDisabled} onclick="moveG1Order(${pos}, -1)" aria-label="Поднять ${item.name} выше">▲</button>
+              <button type="button" class="icon-btn" ${dnDisabled} onclick="moveG1Order(${pos}, 1)" aria-label="Опустить ${item.name} ниже">▼</button>
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+        if (!savedAns) {
+          html += `<button type="button" class="btn btn-primary" onclick="checkG1Order()">Проверить пирамиду памяти</button>`;
+        }
+      }
+
+      if (savedAns) {
+        const fbCls = savedAns.correct ? `is-correct` : `is-wrong`;
+        const fbTitle = savedAns.correct ? `Верно! Узел настроен (+${mission.points} б.)` : `Обнаружена инженерная ошибка`;
+        html += `<div class="feedback-panel ${fbCls}">
+          <div class="feedback-head">${fbTitle}</div>
+          <p class="feedback-body">${mission.explanation}</p>
+          <div class="feedback-trap"><strong>Ловушка ОЗП:</strong> ${mission.trap}</div>
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">`;
+        if (idx < GAME1_MISSIONS.length - 1) {
+          html += `<button type="button" class="btn btn-gold btn-sm" onclick="selectG1Mission(${idx + 1})">Следующая миссия →</button>`;
+        } else {
+          html += `<button type="button" class="btn btn-gold btn-sm" onclick="switchGame('game2')">Перейти к Игре 2: Детектив →</button>`;
+        }
+        if (!savedAns.correct) {
+          html += `<button type="button" class="btn btn-navy btn-sm" onclick="retryG1Mission()">Перепройти миссию</button>`;
+        }
+        html += `</div></div>`;
+      }
+
+      areaEl.innerHTML = html;
+    }
+
+    function selectG1Mission(index) {
+      appState.g1Index = index;
+      saveState();
+      renderGame1();
+    }
+
+    function answerG1Mcq(chosenIdx) {
+      const m = GAME1_MISSIONS[appState.g1Index];
+      if (!m || appState.g1Answers[m.id]) return;
+      appState.g1Answers[m.id] = {
+        chosen: chosenIdx,
+        correct: chosenIdx === m.correctIndex
+      };
+      saveState();
+      updateScoreboardUI();
+      renderGame1();
+    }
+
+    function moveG1Order(pos, delta) {
+      const next = pos + delta;
+      if (next < 0 || next >= appState.g1OrderCurrent.length) return;
+      const arr = appState.g1OrderCurrent.slice();
+      const tmp = arr[pos];
+      arr[pos] = arr[next];
+      arr[next] = tmp;
+      appState.g1OrderCurrent = arr;
+      saveState();
+      renderGame1();
+    }
+
+    function checkG1Order() {
+      const m = GAME1_MISSIONS[appState.g1Index];
+      if (!m || m.type !== `order`) return;
+      const expected = m.correctOrder.map(function (x) { return x.id; });
+      let isMatch = true;
+      for (let i = 0; i < expected.length; i++) {
+        if (appState.g1OrderCurrent[i] !== expected[i]) {
+          isMatch = false;
+          break;
+        }
+      }
+      appState.g1Answers[m.id] = {
+        chosenOrder: appState.g1OrderCurrent.slice(),
+        correct: isMatch
+      };
+      saveState();
+      updateScoreboardUI();
+      renderGame1();
+    }
+
+    function retryG1Mission() {
+      const m = GAME1_MISSIONS[appState.g1Index];
+      if (!m) return;
+      delete appState.g1Answers[m.id];
+      if (m.type === `order`) {
+        appState.g1OrderCurrent = [`l2`, `ram`, `reg`, `ssd`, `l1`, `hdd`, `l3`];
+      }
+      saveState();
+      updateScoreboardUI();
+      renderGame1();
+    }
+
+    /* =====================================================================
+       GAME 1 HARDWARE SIMULATOR
+       ===================================================================== */
+    function formatBytesAddressable(bits) {
+      if (bits < 20) {
+        const kb = Math.pow(2, bits - 10);
+        return `${kb.toLocaleString('ru-RU')} Кбайт`;
+      }
+      if (bits < 30) {
+        const mb = Math.pow(2, bits - 20);
+        return `${mb.toLocaleString('ru-RU')} Мбайт`;
+      }
+      if (bits < 40) {
+        const gb = Math.pow(2, bits - 30);
+        return `${gb.toLocaleString('ru-RU')} Гбайт`;
+      }
+      const tb = Math.pow(2, bits - 40);
+      return `${tb.toLocaleString('ru-RU')} Тбайт`;
+    }
+
+    function updateArchSimulator() {
+      const bitsEl = document.getElementById(`sim-addr-bits`);
+      const ramEl = document.getElementById(`sim-ram-installed`);
+      const osEl = document.getElementById(`sim-os-arch`);
+      const freqEl = document.getElementById(`sim-cpu-freq`);
+      if (!bitsEl || !ramEl || !osEl || !freqEl) return;
+
+      const bits = Number(bitsEl.value);
+      const ramGb = Number(ramEl.value);
+      const osBits = Number(osEl.value);
+      const freqGhz = Number(freqEl.value);
+
+      const bitsVal = document.getElementById(`sim-addr-bits-val`);
+      const ramVal = document.getElementById(`sim-ram-val`);
+      const freqVal = document.getElementById(`sim-cpu-freq-val`);
+      if (bitsVal) bitsVal.textContent = `${bits} бит`;
+      if (ramVal) ramVal.textContent = `${ramGb} Гбайт`;
+      if (freqVal) freqVal.textContent = `${freqGhz.toFixed(1)} ГГц`;
+
+      const addrOut = document.getElementById(`sim-addr-out`);
+      const availOut = document.getElementById(`sim-ram-avail`);
+      const lostOut = document.getElementById(`sim-ram-lost`);
+      const tickOut = document.getElementById(`sim-tick-out`);
+      const ticksUsOut = document.getElementById(`sim-ticks-us`);
+
+      if (addrOut) addrOut.textContent = formatBytesAddressable(bits);
+
+      const busMaxGb = Math.pow(2, bits - 30);
+      const osMaxGb = osBits === 32 ? 4 : 16777216; // 4 GB vs 16 EB in GB
+      const effectiveMaxGb = Math.min(busMaxGb, osMaxGb);
+      const usableGb = Math.min(ramGb, effectiveMaxGb);
+      const lostGb = Math.max(0, ramGb - usableGb);
+
+      if (availOut) availOut.textContent = `${Number(usableGb.toFixed(2))} Гбайт`;
+      if (lostOut) lostOut.textContent = `${Number(lostGb.toFixed(2))} Гбайт`;
+
+      const tickNs = 1 / freqGhz;
+      const ticksInUs = Math.round(freqGhz * 1000);
+      if (tickOut) tickOut.textContent = `${tickNs.toFixed(3)} нс`;
+      if (ticksUsOut) ticksUsOut.textContent = `${ticksInUs} тактов`;
+    }
+
+    /* =====================================================================
+       GAME 2: MEDIA FILE DETECTIVE
+       ===================================================================== */
+    function renderGame2() {
+      const pipsEl = document.getElementById(`g2-pips`);
+      const areaEl = document.getElementById(`g2-case-area`);
+      const progBadge = document.getElementById(`g2-progress-badge`);
+      if (!pipsEl || !areaEl) return;
+
+      const idx = Math.max(0, Math.min(appState.g2Index, GAME2_CASES.length - 1));
+      appState.g2Index = idx;
+      const c = GAME2_CASES[idx];
+
+      if (progBadge) progBadge.textContent = `Дело ${idx + 1} из ${GAME2_CASES.length}`;
+
+      let pipsHtml = ``;
+      GAME2_CASES.forEach(function (item, i) {
+        const ans = appState.g2Answers[item.id];
+        let cls = `mission-pip`;
+        let mark = ``;
+        if (i === idx) cls += ` current`;
+        if (ans) {
+          cls += ans.correct ? ` solved` : ` wrong`;
+          mark = ans.correct ? ` ✓` : ` ✕`;
+        }
+        pipsHtml += `<button type="button" class="${cls}" onclick="selectG2Case(${i})">Д${i + 1}${mark}</button>`;
+      });
+      pipsEl.innerHTML = pipsHtml;
+
+      const savedAns = appState.g2Answers[c.id];
+      const letters = [`А`, `Б`, `В`, `Г`];
+      let html = `<span class="quest-tag">${c.tag} · +${c.points} баллов</span>`;
+      html += `<h3 class="quest-prompt">${c.prompt}</h3>`;
+      html += `<div class="quest-context-box">${c.context}</div>`;
+
+      html += `<div class="options-list">`;
+      c.options.forEach(function (opt, i) {
+        let cls = `option-btn`;
+        if (savedAns) {
+          if (i === c.correctIndex) cls += ` correct`;
+          else if (i === savedAns.chosen && !savedAns.correct) cls += ` incorrect`;
+        }
+        const disabledAttr = savedAns ? `disabled` : ``;
+        html += `<button type="button" class="${cls}" ${disabledAttr} onclick="answerG2Case(${i})">
+          <span class="option-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>`;
+      });
+      html += `</div>`;
+
+      if (savedAns) {
+        const fbCls = savedAns.correct ? `is-correct` : `is-wrong`;
+        const fbTitle = savedAns.correct ? `Дело раскрыто! (+${c.points} б.)` : `Неверная версия следствия`;
+        html += `<div class="feedback-panel ${fbCls}">
+          <div class="feedback-head">${fbTitle}</div>
+          <p class="feedback-body">${c.explanation}</p>
+          <div class="feedback-trap"><strong>Ловушка ОЗП:</strong> ${c.trap}</div>
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">`;
+        if (idx < GAME2_CASES.length - 1) {
+          html += `<button type="button" class="btn btn-gold btn-sm" onclick="selectG2Case(${idx + 1})">Следующее дело →</button>`;
+        } else {
+          html += `<button type="button" class="btn btn-gold btn-sm" onclick="switchGame('game3')">Перейти к Игре 3: Экспресс-блиц →</button>`;
+        }
+        if (!savedAns.correct) {
+          html += `<button type="button" class="btn btn-navy btn-sm" onclick="retryG2Case()">Пересмотреть дело</button>`;
+        }
+        html += `</div></div>`;
+      }
+
+      areaEl.innerHTML = html;
+    }
+
+    function selectG2Case(index) {
+      appState.g2Index = index;
+      saveState();
+      renderGame2();
+    }
+
+    function answerG2Case(chosenIdx) {
+      const c = GAME2_CASES[appState.g2Index];
+      if (!c || appState.g2Answers[c.id]) return;
+      appState.g2Answers[c.id] = {
+        chosen: chosenIdx,
+        correct: chosenIdx === c.correctIndex
+      };
+      saveState();
+      updateScoreboardUI();
+      renderGame2();
+    }
+
+    function retryG2Case() {
+      const c = GAME2_CASES[appState.g2Index];
+      if (!c) return;
+      delete appState.g2Answers[c.id];
+      saveState();
+      updateScoreboardUI();
+      renderGame2();
+    }
+
+    function updateMediaLab() {
+      const wEl = document.getElementById(`det-width`);
+      const hEl = document.getElementById(`det-height`);
+      const dEl = document.getElementById(`det-depth`);
+      const brEl = document.getElementById(`det-bitrate`);
+      const durEl = document.getElementById(`det-duration`);
+      const musEl = document.getElementById(`det-music-pct`);
+      if (!wEl || !hEl || !dEl || !brEl || !durEl || !musEl) return;
+
+      const w = Math.max(1, Number(wEl.value) || 0);
+      const h = Math.max(1, Number(hEl.value) || 0);
+      const i = Number(dEl.value) || 24;
+      const pixels = w * h;
+      const bytes = (pixels * i) / 8;
+      const kb = bytes / 1024;
+      const mb = kb / 1024;
+
+      const pxOut = document.getElementById(`det-px-out`);
+      const sizeOut = document.getElementById(`det-size-out`);
+      if (pxOut) pxOut.textContent = pixels.toLocaleString(`ru-RU`);
+      if (sizeOut) sizeOut.textContent = `${Number(kb.toFixed(3))} Кбайт (${Number(mb.toFixed(3))} Мбайт)`;
+
+      const br = Math.max(1, Number(brEl.value) || 1);
+      const dur = Math.max(1, Number(durEl.value) || 1);
+      const vidMb = (br * dur) / 8;
+      const vidOut = document.getElementById(`det-vid-out`);
+      if (vidOut) vidOut.textContent = `${Number(vidMb.toFixed(2))} Мбайт`;
+
+      const musPct = Number(musEl.value);
+      const musVal = document.getElementById(`det-music-val`);
+      const musBar = document.getElementById(`det-music-bar`);
+      const musStatus = document.getElementById(`det-music-status`);
+      if (musVal) musVal.textContent = `${musPct}%`;
+      if (musBar) {
+        musBar.style.width = `${musPct}%`;
+        musBar.className = `meter-fill ` + (musPct >= 15 && musPct <= 25 ? `voice` : musPct > 35 ? `danger` : `music`);
+      }
+      if (musStatus) {
+        if (musPct >= 15 && musPct <= 25) {
+          musStatus.textContent = `Идеал под речью (15–25%)`;
+        } else if (musPct < 15) {
+          musStatus.textContent = `Слишком тихо (< 15%)`;
+        } else if (musPct <= 35) {
+          musStatus.textContent = `Громковато (> 25%)`;
+        } else {
+          musStatus.textContent = `Заглушает голос!`;
+        }
+      }
+    }
+
+    /* =====================================================================
+       GAME 3: EXPRESS BLITZ OZP (TIMED QUIZ)
+       ===================================================================== */
+    function startBlitz(seconds) {
+      stopBlitzTimer();
+      blitzRuntime = {
+        phase: `running`,
+        duration: seconds || 90,
+        timeLeft: seconds || 90,
+        timerId: null,
+        qIndex: 0,
+        score: 0,
+        streak: 0,
+        correctCount: 0,
+        answersLog: []
+      };
+      blitzRuntime.timerId = setInterval(tickBlitzTimer, 1000);
+      renderGame3();
+    }
+
+    function pauseBlitzTimer() {
+      if (blitzRuntime.timerId) {
+        clearInterval(blitzRuntime.timerId);
+        blitzRuntime.timerId = null;
+      }
+    }
+
+    function stopBlitzTimer() {
+      pauseBlitzTimer();
+    }
+
+    function tickBlitzTimer() {
+      if (blitzRuntime.phase !== `running`) return;
+      blitzRuntime.timeLeft = Math.max(0, blitzRuntime.timeLeft - 1);
+      updateBlitzHud();
+      if (blitzRuntime.timeLeft <= 0) {
+        finishBlitz();
+      }
+    }
+
+    function finishBlitz() {
+      stopBlitzTimer();
+      blitzRuntime.phase = `finished`;
+      if (blitzRuntime.score > (appState.g3BestScore || 0)) {
+        appState.g3BestScore = blitzRuntime.score;
+      }
+      appState.g3LastScore = blitzRuntime.score;
+      appState.g3LastCorrect = blitzRuntime.correctCount;
+      appState.g3History = blitzRuntime.answersLog.slice();
+      saveState();
+      updateScoreboardUI();
+      renderGame3();
+    }
+
+    function answerBlitz(chosenIdx) {
+      if (blitzRuntime.phase !== `running`) return;
+      const q = GAME3_QUESTIONS[blitzRuntime.qIndex];
+      if (!q) return;
+
+      const isCorrect = chosenIdx === q.correctIndex;
+      let earned = 0;
+      if (isCorrect) {
+        blitzRuntime.streak += 1;
+        blitzRuntime.correctCount += 1;
+        const mult = 1 + Math.min(blitzRuntime.streak - 1, 4) * 0.25;
+        earned = Math.round(100 * mult);
+        blitzRuntime.score += earned;
+      } else {
+        blitzRuntime.streak = 0;
+      }
+
+      blitzRuntime.answersLog.push({
+        id: q.id,
+        category: q.category,
+        prompt: q.prompt,
+        chosenText: q.options[chosenIdx],
+        correctText: q.options[q.correctIndex],
+        correct: isCorrect,
+        earned: earned,
+        explanation: q.explanation
+      });
+
+      if (blitzRuntime.qIndex + 1 >= GAME3_QUESTIONS.length) {
+        // Time bonus for finishing early
+        const timeBonus = blitzRuntime.timeLeft * 2;
+        blitzRuntime.score += timeBonus;
+        finishBlitz();
+      } else {
+        blitzRuntime.qIndex += 1;
+        renderGame3();
+      }
+    }
+
+    function updateBlitzHud() {
+      const tVal = document.getElementById(`g3-timer-val`);
+      const tTile = document.getElementById(`g3-timer-tile`);
+      const tBar = document.getElementById(`g3-timer-bar`);
+      const qCounter = document.getElementById(`g3-q-counter`);
+      const multVal = document.getElementById(`g3-mult-val`);
+      const corrVal = document.getElementById(`g3-correct-val`);
+      const scoreBadge = document.getElementById(`g3-score-badge`);
+      const streakBadge = document.getElementById(`g3-streak-badge`);
+
+      if (tVal) tVal.textContent = `${blitzRuntime.timeLeft} с`;
+      if (tTile) tTile.classList.toggle(`timer-critical`, blitzRuntime.phase === `running` && blitzRuntime.timeLeft <= 15);
+      if (tBar) {
+        const pct = blitzRuntime.duration > 0 ? Math.round((blitzRuntime.timeLeft / blitzRuntime.duration) * 100) : 0;
+        tBar.style.width = `${pct}%`;
+      }
+      const shownQ = blitzRuntime.phase === `idle` ? 0 : Math.min(blitzRuntime.qIndex + (blitzRuntime.phase === `running` ? 1 : 0), GAME3_QUESTIONS.length);
+      if (qCounter) qCounter.textContent = `${blitzRuntime.phase === `finished` ? blitzRuntime.answersLog.length : shownQ} / ${GAME3_QUESTIONS.length}`;
+
+      const mult = 1 + Math.min(blitzRuntime.streak, 4) * 0.25;
+      if (multVal) multVal.textContent = `×${mult.toFixed(2).replace(`.00`, `.0`)}`;
+      if (corrVal) corrVal.textContent = String(blitzRuntime.correctCount);
+      if (scoreBadge) scoreBadge.textContent = `Баллы: ${blitzRuntime.score}`;
+      if (streakBadge) streakBadge.textContent = `Серия: ${blitzRuntime.streak}`;
+    }
+
+    function renderGame3() {
+      updateBlitzHud();
+      const body = document.getElementById(`g3-stage-body`);
+      if (!body) return;
+
+      if (blitzRuntime.phase === `idle`) {
+        let html = `<div class="quest-card">
+          <span class="quest-tag">Регламент скоростного блица</span>
+          <h3 class="quest-prompt">12 блиц-вопросов на время: поколения ЭВМ, устройства ввода-вывода и расчёт кадров видео</h3>
+          <p style="color: var(--on-surface-variant); margin-top: 0;">
+            За каждый верный ответ начисляется 100 баллов с растущим множителем серии (до ×2.0). За оставшиеся секунды при досрочном финише — бонус (+2 балла/сек). После финиша откроется полный разбор каждой ошибки.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="startBlitz(90)">Старт блица (90 секунд — стандарт)</button>
+            <button type="button" class="btn btn-gold" onclick="startBlitz(60)">Турбо-режим (60 секунд)</button>
+            <button type="button" class="btn btn-navy" onclick="startBlitz(120)">Спокойный темп (120 секунд)</button>
+          </div>
+        </div>`;
+
+        if (Array.isArray(appState.g3History) && appState.g3History.length > 0) {
+          html += renderBlitzReviewBlock(appState.g3History, appState.g3LastScore, appState.g3LastCorrect, `Результаты вашей предыдущей попытки`);
+        }
+        body.innerHTML = html;
+        return;
+      }
+
+      if (blitzRuntime.phase === `running`) {
+        const q = GAME3_QUESTIONS[blitzRuntime.qIndex];
+        if (!q) return;
+        const letters = [`А`, `Б`, `В`, `Г`];
+        let html = `<div class="quest-card">
+          <span class="quest-tag">Вопрос ${blitzRuntime.qIndex + 1} из ${GAME3_QUESTIONS.length} · ${q.category}</span>
+          <h3 class="quest-prompt">${q.prompt}</h3>
+          <div class="options-list">`;
+        q.options.forEach(function (opt, i) {
+          html += `<button type="button" class="option-btn" onclick="answerBlitz(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>`;
+        });
+        html += `</div>`;
+
+        if (blitzRuntime.answersLog.length > 0) {
+          const prev = blitzRuntime.answersLog[blitzRuntime.answersLog.length - 1];
+          const fbCls = prev.correct ? `is-correct` : `is-wrong`;
+          const headTxt = prev.correct ? `Прошлый ответ верный (+${prev.earned} б.)` : `Прошлый ответ ошибочен — верный: ${prev.correctText}`;
+          html += `<div class="feedback-panel ${fbCls}" style="margin-top: var(--space-md); padding: var(--space-sm) var(--space-md);">
+            <div class="feedback-head" style="font-size: 0.92rem;">${headTxt}</div>
+            <p class="feedback-body" style="margin: 0; font-size: 0.85rem;">${prev.explanation}</p>
+          </div>`;
+        }
+        html += `<div style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-navy btn-sm" onclick="finishBlitz()">Завершить досрочно и посмотреть разбор</button>
+        </div></div>`;
+        body.innerHTML = html;
+        return;
+      }
+
+      if (blitzRuntime.phase === `finished`) {
+        let html = `<div class="quest-card">
+          <span class="quest-tag">Блиц завершён!</span>
+          <h3 class="quest-prompt">Итоговый результат: ${blitzRuntime.score} баллов (${blitzRuntime.correctCount} из ${blitzRuntime.answersLog.length} верно)</h3>
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="startBlitz(90)">Пройти блиц заново (90 с)</button>
+            <button type="button" class="btn btn-gold" onclick="switchGame('game1')">Вернуться в Игру 1</button>
+          </div>
+        </div>`;
+        html += renderBlitzReviewBlock(blitzRuntime.answersLog, blitzRuntime.score, blitzRuntime.correctCount, `Подробный разбор вопросов и ошибок`);
+        body.innerHTML = html;
+      }
+    }
+
+    function renderBlitzReviewBlock(log, score, correctCount, heading) {
+      if (!log || log.length === 0) return ``;
+      let html = `<div class="quest-card">
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline); color: var(--gold);">${heading} (${correctCount}/${log.length}, ${score} б.)</h4>
+        <div class="blitz-review-list">`;
+      log.forEach(function (item, idx) {
+        html += `<div class="review-item ${item.correct ? `` : `is-wrong`}">
+          <div style="font-weight: 600; margin-bottom: 4px;">${idx + 1}. [${item.category}] ${item.prompt}</div>
+          <div style="font-size: 0.88rem; margin-bottom: 4px;">
+            Ваш ответ: <strong style="color: ${item.correct ? `var(--positive)` : `var(--error)`};">${item.chosenText}</strong>
+            ${item.correct ? `` : ` · Правильный: <strong style="color: var(--positive);">${item.correctText}</strong>`}
+          </div>
+          <div style="font-size: 0.85rem; color: var(--on-surface-variant);">${item.explanation}</div>
+        </div>`;
+      });
+      html += `</div></div>`;
+      return html;
+    }
+
+    /* =====================================================================
+       RESET & CSV EXPORT
+       ===================================================================== */
+    function handleResetAll(btn) {
+      const msgEl = document.getElementById(`reset-status-msg`);
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс?`;
+        if (msgEl) {
+          msgEl.textContent = `Нажмите ещё раз для сброса всех баллов`;
+          msgEl.classList.remove(`hidden`);
+        }
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Сбросить прогресс`;
+            if (window.lucide) window.lucide.createIcons();
+            if (msgEl) msgEl.classList.add(`hidden`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Сбросить прогресс`;
+      if (window.lucide) window.lucide.createIcons();
+      if (msgEl) {
+        msgEl.textContent = `Прогресс очищен`;
+        msgEl.classList.remove(`hidden`);
+        setTimeout(function () { msgEl.classList.add(`hidden`); }, 2500);
+      }
+
+      stopBlitzTimer();
+      blitzRuntime = {
+        phase: `idle`, duration: 90, timeLeft: 90, timerId: null,
+        qIndex: 0, score: 0, streak: 0, correctCount: 0, answersLog: []
+      };
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      switchGame(`game1`);
+    }
+
+    function exportProgressCsv() {
+      const s = computeScores();
+      const lines = [
+        `Игра;Показатель;Значение`,
+        `Игра 1: Системный архитектор;Верных миссий;${s.g1Correct} из ${GAME1_MISSIONS.length}`,
+        `Игра 1: Системный архитектор;Баллы;${s.g1Score}`,
+        `Игра 2: Детектив медиафайлов;Раскрытых дел;${s.g2Correct} из ${GAME2_CASES.length}`,
+        `Игра 2: Детектив медиафайлов;Баллы;${s.g2Score}`,
+        `Игра 3: Экспресс-блиц ОЗП;Рекорд баллов;${s.blitzBest}`,
+        `Итого;Общий счёт;${s.totalScore}`
+      ];
+      const csvContent = `\uFEFF` + lines.join(`\n`);
+      const msgEl = document.getElementById(`reset-status-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `ozp_studio_report.csv`
+        });
+        if (msgEl) {
+          msgEl.textContent = `Отчёт CSV сформирован`;
+          msgEl.classList.remove(`hidden`);
+          setTimeout(function () { msgEl.classList.add(`hidden`); }, 2500);
+        }
+      }
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    function renderAll() {
+      updateScoreboardUI();
+      renderGame1();
+      renderGame2();
+      renderGame3();
+      updateArchSimulator();
+      updateMediaLab();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initStudio() {
+      await loadState();
+      applyActiveGame(appState.activeGame || `game1`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initStudio);
+  </script>
+</body>
+</html>
